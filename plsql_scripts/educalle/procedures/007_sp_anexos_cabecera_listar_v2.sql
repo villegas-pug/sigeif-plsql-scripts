@@ -38,6 +38,12 @@ AS
    *             el ID y nombre del educador de calle (campos ID_EDUCADOR_CALLE
    *             y NOMBRE_EDUCADOR_CALLE). LEFT JOIN para preservar cabeceras
    *             sin educador asignado.
+   *
+   *             Adicionalmente, SEDE y ESP_INTERV_UBICACION (Departamento /
+   *             Provincia / Distrito) se resuelven mediante
+   *             AC.ID_ESP_INTERV -> SSI_ESP_INTERVENCION y
+   *             EI.ESP_UBIGEO -> SSI_UBIGEO_NOMBRES (LEFT JOIN). Ambos campos
+   *             son NULL si la cabecera no tiene espacio de intervención.
    */
 BEGIN
    OPEN p_cursor FOR
@@ -60,7 +66,7 @@ BEGIN
 
         /* CENTRO */
         NVL(AC.CENTRO, U.UORNOMBRE) AS NOMBRE_CENTRO, -- * Nuevo
-
+        
         /* ...  */
         AC.PERIODO,
         AC.TIPO,
@@ -115,12 +121,28 @@ BEGIN
          AC.ID_RESP_SUPERVISION AS ID_EDUCADOR_CALLE,
          per_resp.PERNOMBRE || ' ' ||
          per_resp.PERAPEPATERNO || ' ' ||
-         per_resp.PERAPEMATERNO AS NOMBRE_EDUCADOR_CALLE
+         per_resp.PERAPEMATERNO AS NOMBRE_EDUCADOR_CALLE,
+
+         /* ===== Código NNA ===== */
+         AC.CODIGO_NNA AS CODIGO_NNA,
+
+         /* ===== SEDE ===== */
+         EI.SEDE AS SEDE,
+         CASE
+            WHEN UN.U_ID_UBIGEO IS NULL THEN NULL
+            ELSE UN.U_DEPARTAMENTO || ' / ' || UN.U_PROVINCIA || ' / ' || UN.U_DISTRITO
+         END AS ESP_INTERV_UBICACION
+
       FROM SSI_ANEXOS_CABECERA AC
       LEFT JOIN SSI_ANEXO A
          ON A.ID_ANEXO = AC.ID_ANEXO
       LEFT JOIN TGUNIDADORGANICA U
          ON U.IDUNIDADORGANICA = AC.ID_CENTRO
+      /* ----- Espacio de intervención: SEDE y ubicación (Dep / Prov / Dist) ----- */
+      LEFT JOIN SSI_ESP_INTERVENCION EI
+         ON EI.ID_ESP_INTERV = AC.ID_ESP_INTERV
+      LEFT JOIN SSI_UBIGEO_NOMBRES UN
+         ON UN.U_ID_UBIGEO = EI.ESP_UBIGEO
       /* ----- Pregunta 4273: NOMBRES ----- */
       LEFT JOIN SSI_ANEXOS_RESPUESTAS_V2 R_NOM
          ON R_NOM.ID_ANEXO    = AC.ID_ANEXO
@@ -147,7 +169,7 @@ BEGIN
          ON R_FAB.ID_ANEXO    = AC.ID_ANEXO
         AND R_FAB.ID_CENTRO   = AC.ID_CENTRO
         AND R_FAB.CORRELATIVO = AC.CORRELATIVO
-        AND R_FAB.AP_ID_PREGUNTA = 4263
+        AND R_FAB.AP_ID_PREGUNTA = 4265
         AND R_FAB.AR_ELIMINADO   = 0
       /* ----- Pregunta 4264: FECHA DE INGRESO ----- */
       LEFT JOIN SSI_ANEXOS_RESPUESTAS_V2 R_FING

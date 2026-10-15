@@ -161,3 +161,7 @@ WHERE
          AND ap.AP_ID_PREGUNTA = r.AP_ID_PREGUNTA
    )
 /
+
+
+
+-- ! COMMIT;

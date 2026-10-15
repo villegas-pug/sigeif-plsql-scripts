@@ -101,6 +101,7 @@ BEGIN
    OPEN p_cursor_out FOR
       SELECT
          ROWNUM                                        AS NRO,
+         sub.PT_ID_PROG_TALLER AS ID_PROG_TALLER, -- ! Temporal
          sub.COD_ZON,
          sub.ZONA_INTERVENCION,
          sub.CODIGO_FAMILIA,
@@ -123,6 +124,7 @@ BEGIN
          sub.PARENTESCO_PARTICIPANTES
       FROM (
          SELECT
+            pt.PT_ID_PROG_TALLER, -- ! Temporal
             zi.ZO_ID_ZONA                                AS COD_ZON,
             zi.ZO_DESCRIPCION                            AS ZONA_INTERVENCION,
             
@@ -438,7 +440,10 @@ END;
 SELECT * FROM SSI_TALLERES
 /
 
-SELECT f.* FROM SSI_PROG_TALLER_FAMILIAS f
+SELECT 
+   -- f.* 
+   p.*
+FROM SSI_PROG_TALLER_FAMILIAS f
 JOIN SSI_PROG_TALLERES p ON p.PT_ID_PROG_TALLER = f.PT_ID_PROG_TALLER
 WHERE
    f.PD_ELIMINADO = 0

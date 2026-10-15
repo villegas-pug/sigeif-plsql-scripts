@@ -4,6 +4,16 @@
 -- Origen    : ddl_educalle.sql (reorganizado sin modificar código)
 -- =============================================================
 
+-- EBR – Educación Básica Regular 
+-- EBA – Educación Básica Alternativa 
+-- EBE – Educación Básica Especial
+-- SUPERIOR – Educación Superior (No Universitaria / Universitaria)
+
+-- NOTA: los IDs 9000-9030 de SUPERIOR son PROVISIONALES (sin colisión con los
+-- rangos 1277-1304, 3018-3036 y 5580-5596). Deben validarse contra TGCATALOGO
+-- (IDCATALOGO) antes de pasar a producción y reemplazarse por los IDs reales.
+
+
 CREATE OR REPLACE PROCEDURE PRC_SISEC_CATALOGO_LISTAR_NIVEL_EDU
 (
    p_id_tipo_edu   IN  NUMBER,
@@ -22,10 +32,12 @@ BEGIN
             t1.id_t1 AS idcatalogo,
             t1.nombre AS catdescripcion
          FROM (
-            SELECT 3018 AS id_t1, 'EBR' AS nombre FROM DUAL
-            UNION ALL SELECT 3019, 'EBA' FROM DUAL
-            UNION ALL SELECT 1277, 'EDA' FROM DUAL
-            UNION ALL SELECT 5580, 'EBE' FROM DUAL
+            SELECT 3018 AS id_t1, 'EBR - EDUCACIÓN BÁSICA REGULAR' AS nombre FROM DUAL
+            UNION ALL SELECT 3019, 'EBA - EDUCACIÓN BÁSICA ALTERNATIVA' FROM DUAL
+            -- UNION ALL SELECT 1277, 'EDA' FROM DUAL
+            UNION ALL SELECT 5580, 'EBE - EDUCACIÓN BÁSICA ESPECIAL' FROM DUAL
+            -- IDs 9000-9030 (SUPERIOR) provisionales: validar contra TGCATALOGO
+            UNION ALL SELECT 9000, 'SUPERIOR' FROM DUAL
          ) t1
          ORDER BY t1.id_t1
       ]';
@@ -51,6 +63,9 @@ BEGIN
             UNION ALL SELECT 5580, 5581, 'INICIAL' FROM DUAL
             UNION ALL SELECT 5580, 5582, 'PRIMARIA' FROM DUAL
             UNION ALL SELECT 5580, 5583, 'SECUNDARIA' FROM DUAL
+            -- IDs 9000-9030 (SUPERIOR) provisionales: validar contra TGCATALOGO
+            UNION ALL SELECT 9000, 9001, 'SUPERIOR NO UNIVERSITARIA' FROM DUAL
+            UNION ALL SELECT 9000, 9002, 'SUPERIOR UNIVERSITARIA' FROM DUAL
          ) t2
       ]';
 
@@ -111,6 +126,25 @@ BEGIN
             UNION ALL SELECT 5583, 5594, '3RO SEC' FROM DUAL
             UNION ALL SELECT 5583, 5595, '4TO SEC' FROM DUAL
             UNION ALL SELECT 5583, 5596, '5TO SEC' FROM DUAL
+            -- IDs 9000-9030 (SUPERIOR) provisionales: validar contra TGCATALOGO
+            UNION ALL SELECT 9001, 9010, 'CICLO I' FROM DUAL
+            UNION ALL SELECT 9001, 9011, 'CICLO II' FROM DUAL
+            UNION ALL SELECT 9001, 9012, 'CICLO III' FROM DUAL
+            UNION ALL SELECT 9001, 9013, 'CICLO IV' FROM DUAL
+            UNION ALL SELECT 9001, 9014, 'CICLO V' FROM DUAL
+            UNION ALL SELECT 9001, 9015, 'CICLO VI' FROM DUAL
+            UNION ALL SELECT 9001, 9016, 'NO APLICA/NO SABE' FROM DUAL
+            UNION ALL SELECT 9002, 9020, 'CICLO I' FROM DUAL
+            UNION ALL SELECT 9002, 9021, 'CICLO II' FROM DUAL
+            UNION ALL SELECT 9002, 9022, 'CICLO III' FROM DUAL
+            UNION ALL SELECT 9002, 9023, 'CICLO IV' FROM DUAL
+            UNION ALL SELECT 9002, 9024, 'CICLO V' FROM DUAL
+            UNION ALL SELECT 9002, 9025, 'CICLO VI' FROM DUAL
+            UNION ALL SELECT 9002, 9026, 'CICLO VII' FROM DUAL
+            UNION ALL SELECT 9002, 9027, 'CICLO VIII' FROM DUAL
+            UNION ALL SELECT 9002, 9028, 'CICLO IX' FROM DUAL
+            UNION ALL SELECT 9002, 9029, 'CICLO X' FROM DUAL
+            UNION ALL SELECT 9002, 9030, 'NO APLICA/NO SABE' FROM DUAL
          ) t3
       ]';
 
@@ -146,7 +180,7 @@ END PRC_SISEC_CATALOGO_LISTAR_NIVEL_EDU;
 DECLARE
    c_resultado_busqueda SYS_REFCURSOR;
 BEGIN
-   PRC_SISEC_CATALOGO_LISTAR_NIVEL_EDU(1277, NULL, c_resultado_busqueda);
+   PRC_SISEC_CATALOGO_LISTAR_NIVEL_EDU(9000, NULL, c_resultado_busqueda);
    DBMS_SQL.RETURN_RESULT(c_resultado_busqueda);
 END;
 /

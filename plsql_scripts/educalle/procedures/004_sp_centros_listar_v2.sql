@@ -2,6 +2,7 @@
 -- Archivo   : procedures/004_sp_centros_listar_v2.sql
 -- Propósito : SP SP_LISTAR_CENTROS_V2 (lista centros SIGES / EDUCALLE).
 -- Origen    : ddl_educalle.sql (reorganizado sin modificar código)
+-- Cambio    : el cursor incluye CENTROUBIGEO (lo lee CentroRepositoryImpl).
 -- =============================================================
 
 -- * 1.3.2 Actualizar `SP`
@@ -57,7 +58,9 @@ BEGIN
                         PER.PERAPEPATERNO || ' ' ||
                         PER.PERAPEMATERNO
                 END AS DIRECTOR,
-                E.ID_PERSONAL AS IDPERSONAL
+                E.ID_PERSONAL AS IDPERSONAL,
+                E.ESP_UBIGEO AS CENTROUBIGEO, -- * Nuevo
+                E.ID_ESP_INTERV AS IDESPINTERV -- * Nuevo
             FROM SSI_ESP_INTERVENCION E
             LEFT JOIN TGUBIGEO DEP
                    ON DEP.UBIDEPARTAMENTO = SUBSTR(E.ESP_UBIGEO, 1, 2)
@@ -115,7 +118,8 @@ BEGIN
                 PER.PERNOMBRE || ' ' ||
                 PER.PERAPEPATERNO || ' ' ||
                 PER.PERAPEMATERNO AS DIRECTOR,
-                TP.IDPERSONAL
+                TP.IDPERSONAL,
+                A.UOR_UBIGEO AS CENTROUBIGEO -- * Nuevo
             FROM TGUNIDADORGANICA A
             LEFT JOIN TGUBIGEO DEP
                    ON DEP.UBIDEPARTAMENTO = SUBSTR(A.UOR_UBIGEO, 1, 2)
@@ -185,7 +189,8 @@ BEGIN
                 CAST(NULL AS VARCHAR2(200)) AS PROVINCIA,
                 CAST(NULL AS VARCHAR2(200)) AS DISTRITO,
                 CAST(NULL AS VARCHAR2(500)) AS DIRECTOR,
-                CAST(NULL AS NUMBER) AS IDPERSONAL
+                CAST(NULL AS NUMBER) AS IDPERSONAL,
+                CAST(NULL AS NUMBER) AS CENTROUBIGEO -- * Nuevo
             FROM DUAL
             WHERE 1 = 0;
     END IF;

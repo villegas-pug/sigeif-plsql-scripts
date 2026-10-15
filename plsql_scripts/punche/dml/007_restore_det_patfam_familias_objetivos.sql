@@ -295,6 +295,7 @@ WHERE dp.DP_ELIMINADO = 1
    )
 GROUP BY pf.PF_ID_FAMILIA, TRUNC(dp.DP_FECHA_ELIMINA, 'MM')
 ORDER BY pf.PF_ID_FAMILIA, MES_ELIMINACION NULLS FIRST;
+/
 
 -- =============================================================
 -- FASE 2 - UPDATE: SOLO despues de aprobar todos los gates de Fase 1.
@@ -303,8 +304,8 @@ ORDER BY pf.PF_ID_FAMILIA, MES_ELIMINACION NULLS FIRST;
 -- =============================================================
 UPDATE SSI_DET_PATFAM dp
 SET DP_ELIMINADO = 0
-WHERE dp.DP_ELIMINADO = 1
-   AND dp.OE_ID_OBJETIVO IN (:p_id_objetivo_3, :p_id_objetivo_4)
+WHERE 
+   dp.DP_ELIMINADO = 1
    AND EXISTS (
       SELECT 1
       FROM SSI_PATFAM pa
@@ -319,18 +320,14 @@ WHERE dp.DP_ELIMINADO = 1
             WHERE cf.PF_ID_FAMILIA = pf.PF_ID_FAMILIA
                AND cf.CF_TIPO_CODIGO = 1
                AND cf.CF_CODIGO IN (
-            /* :p_cod_familia_01, :p_cod_familia_02, :p_cod_familia_03,
-            :p_cod_familia_04, :p_cod_familia_05, :p_cod_familia_06,
-            :p_cod_familia_07, :p_cod_familia_08, :p_cod_familia_09,
-            :p_cod_familia_10, :p_cod_familia_11, :p_cod_familia_12,
-            :p_cod_familia_13, :p_cod_familia_14, :p_cod_familia_15,
-            :p_cod_familia_16, :p_cod_familia_17, :p_cod_familia_18,*/
-            :p_cod_familia_19
-            
+                        '050101-1-0100'
                )
          )
    );
+/
 
+-- ! COMMIT;
+-- ? ROLLBACK;
 -- =============================================================
 -- FASE 3 - POSTVALIDACION en la MISMA sesion, antes de COMMIT/ROLLBACK.
 -- Esperado: RESTANTES_ELIMINADOS = 0 bajo el mismo predicado que 1.5.
@@ -341,8 +338,9 @@ WHERE dp.DP_ELIMINADO = 1
 -- =============================================================
 SELECT COUNT(*) AS RESTANTES_ELIMINADOS
 FROM SSI_DET_PATFAM dp
-WHERE dp.DP_ELIMINADO = 1
-   AND dp.OE_ID_OBJETIVO IN (:p_id_objetivo_3, :p_id_objetivo_4)
+WHERE 
+   dp.DP_ELIMINADO = 1
+   -- AND dp.OE_ID_OBJETIVO IN (:p_id_objetivo_3, :p_id_objetivo_4)
    AND EXISTS (
       SELECT 1
       FROM SSI_PATFAM pa
@@ -350,23 +348,18 @@ WHERE dp.DP_ELIMINADO = 1
          ON pf.PF_ID_FAMILIA = pa.PF_ID_FAMILIA
       WHERE pa.PA_ID_PATFAM = dp.PA_ID_PATFAM
          AND pf.SI_ID_SERVICIO = 2
-         AND pf.ZO_ID_ZONA = :p_id_zona
+         AND pf.ZO_ID_ZONA = 370 -- ? 370 | [AYACUCHO]
          AND EXISTS (
             SELECT 1
             FROM SSI_CODIGOS_FAMILIAS cf
             WHERE cf.PF_ID_FAMILIA = pf.PF_ID_FAMILIA
                AND cf.CF_TIPO_CODIGO = 1
                AND cf.CF_CODIGO IN (
-                  :p_cod_familia_01, :p_cod_familia_02, :p_cod_familia_03,
-                  :p_cod_familia_04, :p_cod_familia_05, :p_cod_familia_06,
-                  :p_cod_familia_07, :p_cod_familia_08, :p_cod_familia_09,
-                  :p_cod_familia_10, :p_cod_familia_11, :p_cod_familia_12,
-                  :p_cod_familia_13, :p_cod_familia_14, :p_cod_familia_15,
-                  :p_cod_familia_16, :p_cod_familia_17, :p_cod_familia_18,
-                  :p_cod_familia_19
+                  '050101-1-0100'
                )
          )
    );
+/
 
 -- Decidir una sola alternativa tras revision; ambas quedan comentadas.
 -- ROLLBACK;

@@ -594,6 +594,46 @@ INSERT INTO SSI_UBIGEO_NOMBRES
                   AND di.UBIDISTRITO = u.UBIDISTRITO
 /
 
+
+SELECT COUNT(1) FROM TGUBIGEO u
+/
+
+SELECT * FROM TGUBIGEO u
+WHERE
+   -- u.IDUBIGEO = '090000'
+   /* u.IDUBIGEO IN (
+      '020800'
+   ) */
+   u.UBILOCALIDAD = 'CASMA'
+/
+
+
+SELECT
+
+      u.IDUBIGEO,
+
+      /* d.UBIDEPARTAMENTO AS idDepartamento,
+      d.UBILOCALIDAD AS departamento,
+      
+      p.UBIPROVINCIA AS idProv,
+      p.UBILOCALIDAD AS provincia, */
+      
+      di.UBIDISTRITO AS idDist,
+      di.UBILOCALIDAD AS distrito
+
+   FROM TGUBIGEO u
+   /* JOIN TGUBIGEO d ON d.UBIDEPARTAMENTO = u.UBIDEPARTAMENTO
+                  AND d.UBIPROVINCIA = '00' 
+                  AND d.UBIDISTRITO = '00'
+   JOIN TGUBIGEO p ON p.UBIDEPARTAMENTO = u.UBIDEPARTAMENTO
+                  AND p.UBIPROVINCIA = u.UBIPROVINCIA
+                  AND p.UBIDISTRITO = '00' */
+   JOIN TGUBIGEO di ON di.UBIDEPARTAMENTO = u.UBIDEPARTAMENTO 
+                  AND di.UBIPROVINCIA = u.UBIPROVINCIA 
+                  AND di.UBIDISTRITO = u.UBIDISTRITO
+
+-- AND u.UBIPROVINCIA = '01'
+-- AND u.UBIDISTRITO = '01'
 -- ======================================================================================================
 
 

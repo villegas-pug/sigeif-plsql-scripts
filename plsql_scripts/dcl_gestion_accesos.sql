@@ -116,14 +116,28 @@ VALUES(
 UPDATE TSOPCION o
 SET
     -- o.OPCMODULO = 554
-   -- o.OPCORDEN = 9
-   o.OPCDESCRIPCION = 'Reportes generales'
+   o.OPCORDEN = 10
+   -- o.OPCDESCRIPCION = 'Reportes generales'
+   -- o.OPCIMAGEN = 'assignment'
 WHERE
-    o.IDOPCION = 2521
+    -- o.IDOPCION = 2544
+    -- o.IDOPCION = 2542 -- ADMINISTRACIÓN
+    o.IDOPCION = 2520 -- REPORTES
 /
 
 -- ! COMMIT;
 -- ? ROLLBACK;
+
+SELECT 
+   o.OPCIMAGEN, 
+   o.* 
+FROM TSOPCION o
+/* WHERE
+   o.OPCIMAGEN LIKE '%sup%' */
+ORDER BY
+   o.IDOPCION DESC
+/
+
 
 UPDATE TSOPCION o
 SET
@@ -502,20 +516,20 @@ DECLARE
 
 
    -- * 1. SISEC
-   /*v_sis_id            TSSISTEMA.IDSISTEMA%TYPE       := 324;
+   /* v_sis_id            TSSISTEMA.IDSISTEMA%TYPE       := 324;
    v_mod_id            TSMODULO.IDMODULO%TYPE         := 554;
-   v_opc_padre         TSOPCION.OPCPADRE%TYPE         := 2437;
-   v_opc_descripcion   TSOPCION.OPCDESCRIPCION%TYPE   := 'Usuario de NNA';
-   v_opc_enlace        TSOPCION.OPCENLACE%TYPE        := 'usuario-nna';
-   v_opc_orden         TSOPCION.OPCORDEN%TYPE         := 2;
-   v_opc_nivel         TSOPCION.OPCNIVEL%TYPE         := 2;*/
+   v_opc_padre         TSOPCION.OPCPADRE%TYPE         := 2523;
+   v_opc_descripcion   TSOPCION.OPCDESCRIPCION%TYPE   := 'Espacios de intervención';
+   v_opc_enlace        TSOPCION.OPCENLACE%TYPE        := 'espacios-intervencion';
+   v_opc_orden         TSOPCION.OPCORDEN%TYPE         := 1;
+   v_opc_nivel         TSOPCION.OPCNIVEL%TYPE         := 2; */
 
    -- * 2. SIGEIF
    v_sis_id            TSSISTEMA.IDSISTEMA%TYPE       := 126;
    v_mod_id            TSMODULO.IDMODULO%TYPE         := 511;
-   v_opc_padre         TSOPCION.OPCPADRE%TYPE         := 2520;
-   v_opc_descripcion   TSOPCION.OPCDESCRIPCION%TYPE   := 'Intervención';
-   v_opc_enlace        TSOPCION.OPCENLACE%TYPE        := 'reportes-intervencion';
+   v_opc_padre         TSOPCION.OPCPADRE%TYPE         := 2544;
+   v_opc_descripcion   TSOPCION.OPCDESCRIPCION%TYPE   := 'Cuestionario de Crianza Positiva';
+   v_opc_enlace        TSOPCION.OPCENLACE%TYPE        := 'cuestionario-crianza-positiva';
    v_opc_orden         TSOPCION.OPCORDEN%TYPE         := 1;
    v_opc_nivel         TSOPCION.OPCNIVEL%TYPE         := 2;
 
@@ -610,21 +624,27 @@ END;
 -- COMMIT (descomentar SOLO tras validar manualmente)
 -- =============================================================
 -- ! COMMIT;
+-- ? ROLLBACK;
 
 
 -- SCRIPT D — Verificación READ-ONLY (post-COMMIT)
 -- Reemplaza :p_id_opcion_new por el IDOPCION impreso por el SCRIPT C.
 -- D.1) Confirmar fila en TSOPCION
-SELECT o.IDOPCION, o.OPCDESCRIPCION, o.OPCMODULO, o.OPCPADRE,
-       o.OPCENLACE, o.OPCNIVEL, o.OPCORDEN, o.OPCESTADO,
-       o.OPCUSUREGISTRA, o.OPCFECHAREGISTRA
+SELECT 
+   o.*
+   /* o.IDOPCION, o.OPCDESCRIPCION, o.OPCMODULO, o.OPCPADRE,
+   o.OPCENLACE, o.OPCNIVEL, o.OPCORDEN, o.OPCESTADO,
+   o.OPCUSUREGISTRA, o.OPCFECHAREGISTRA */
 FROM TSOPCION o
-WHERE 
-   o.OPCDESCRIPCION = 'Promoción e Incidencia Comunitaria'
-   AND o.OPCMODULO      = 511
-   AND o.OPCPADRE       = 2240
-   AND o.OPCESTADO      = 1
-   AND o.OPCUSUELIMINA IS NULL
+/* WHERE 
+   o.OPCDESCRIPCION = 'Promoción e Incidencia Comunitaria' */
+   -- o.OPCDESCRIPCION = 'Espacios de intervención'
+   -- AND o.OPCMODULO      = 511
+   -- AND o.OPCPADRE       = 2240
+   -- AND o.OPCESTADO      = 1
+   -- AND o.OPCUSUELIMINA IS NULL
+   -- o.OPCIMAGEN LIKE '%user%'
+ORDER BY o.IDOPCION DESC
 /
 
 -- D.2) Confirmar fila en TSACCESO
@@ -645,6 +665,7 @@ WHERE
    o.IDOPCION = 2438
    -- AND a.ACCPERFIL = 221
 /
+
 
 -- D.4) Verificar que NO hay duplicados
 -- 4.1) Duplicados en TSOPCION (por tripleta módulo+padre+descripción)

@@ -112,17 +112,27 @@ GROUP BY
 
 -- * 1. SELECT de validacion previa (conteo de filas candidatas)
 SELECT
-   COUNT(1) AS total_a_eliminar
-   -- ar.*
+   -- COUNT(1) AS total_a_eliminar
+   ar.*
 FROM SSI_ANEXOS_RESPUESTAS ar
-WHERE ar.FI_ID_INTEGRANTE = 10214
-   AND EXISTS (
-      SELECT 1
+WHERE 
+   -- ar.FI_ID_INTEGRANTE = 10214
+   EXISTS (
+      SELECT ap.*
       FROM SSI_ANEXOS_PREGUNTAS ap
-      WHERE ap.AP_ID_PREGUNTA = ar.AP_ID_PREGUNTA
+      WHERE 
+         ap.AP_ID_PREGUNTA = ar.AP_ID_PREGUNTA
          AND ap.SI_ID_SERVICIO = 2
-         AND ap.AP_NUM_ANEXO  = 20
+         AND ap.AP_NUM_ANEXO  = 29
    )
+/
+
+
+-- * 1.2
+SELECT ap.*
+FROM SSI_ANEXOS_PREGUNTAS ap
+ORDER BY
+   ap.AP_ID_PREGUNTA DESC
 /
 
 -- * 2. DELETE objetivo (mismo predicado que el conteo previo)
@@ -827,3 +837,24 @@ END PRC_ANEXOS_RESP_ZONA_LISTAR;
 --    DBMS_SQL.RETURN_RESULT(v_cursor);
 -- END;
 -- /
+
+SELECT * FROM TGINSTITUCION
+/
+
+SELECT 
+   i.FI_EDAD,
+   i.FI_CUIDADOR,
+   i.* 
+FROM SSI_FAMILIA_INTEGRANTES i
+WHERE
+   i.FI_ID_INTEGRANTE = 64415
+/
+
+-- "idIntegrante": 64416
+
+
+ALTER TABLE SSI_PROG_TALLERES
+   MODIFY (PT_RESPONSABLES_DICTADO VARCHAR2(4000))
+/
+
+-- ! COMMIT;

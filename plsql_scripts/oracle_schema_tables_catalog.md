@@ -1,30 +1,30 @@
 # Catalogo de tablas Oracle - USRSEGURIDAD
 
-- Fecha generacion: 2026-09-24 13:33:25
+- Fecha generacion: 2026-10-12 14:56:19
 - Esquema origen: USRSEGURIDAD
 
 ## Resumen
 
-- Total tablas: 1126
-- Total columnas: 23354
+- Total tablas: 1143
+- Total columnas: 24879
 
 ### Distribucion por tipo de dato
 
 | Tipo | Cantidad |
 |---|---:|
 | BLOB | 97 |
-| CHAR | 635 |
-| CLOB | 41 |
-| DATE | 2768 |
+| CHAR | 674 |
+| CLOB | 67 |
+| DATE | 2833 |
 | FLOAT | 94 |
 | NCHAR | 4 |
 | NCLOB | 3 |
-| NUMBER | 7554 |
+| NUMBER | 8241 |
 | NVARCHAR2 | 31 |
-| RAW | 14 |
+| RAW | 40 |
 | TIMESTAMP(6) | 34 |
 | TIMESTAMP(9) | 2 |
-| VARCHAR2 | 12077 |
+| VARCHAR2 | 12759 |
 
 ## Detalle por tabla
 
@@ -9405,6 +9405,7 @@
 | LIE_FECHA_CSE_VERIFICACION | DATE | 7 |  |  | Y |  |
 | LIE_CSE_ACTUALIZADO | VARCHAR2 | 20 |  |  | Y |  |
 | LIE_MOTIVO_NO_ADMITIDO | NUMBER | 22 |  |  | Y |  |
+| LIE_PADRON_EN_PROCESO | NUMBER | 22 | 1 |  | N | 0 |
 
 ### SAE_MINEDU
 
@@ -10350,6 +10351,30 @@
 | FECHA_NACIMIENTO | DATE | 7 |  |  | Y |  |
 | A_PADRON | NUMBER | 22 |  |  | Y |  |
 
+### SAE_PADRON_NUEVOS_OCTUBRE2026
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| UBIGEO | VARCHAR2 | 100 |  |  | Y |  |
+| DNI_NNA | VARCHAR2 | 8 |  |  | Y |  |
+| SIGLAS_NNA | VARCHAR2 | 50 |  |  | Y |  |
+| DNI_SOLIC | VARCHAR2 | 50 |  |  | Y |  |
+| NOMBRE_SOL | VARCHAR2 | 1000 |  |  | Y |  |
+| CSE | VARCHAR2 | 50 |  |  | Y |  |
+| MONTO_D | VARCHAR2 | 50 |  |  | Y |  |
+| MONTO | NUMBER | 22 |  |  | Y |  |
+| ESTADO | VARCHAR2 | 50 |  |  | Y |  |
+| EXPEDIENTE | VARCHAR2 | 17 |  |  | Y |  |
+| UBIGEO_COD | VARCHAR2 | 6 |  |  | Y |  |
+| FECHA_EVALUACION | DATE | 7 |  |  | Y |  |
+| PUNTAJE | NUMBER | 22 |  |  | Y |  |
+| FECHA_NACIMIENTO | DATE | 7 |  |  | Y |  |
+| A_PADRON | NUMBER | 22 |  |  | Y |  |
+| FECHA_SOLICITUD | DATE | 7 |  |  | Y |  |
+| DISCAPACIDAD_PUNTAJE | NUMBER | 22 |  |  | Y |  |
+| ENF_CRONICA_PUNTAJE | NUMBER | 22 |  |  | Y |  |
+| CSE_PUNTAJE | NUMBER | 22 |  |  | Y |  |
+
 ### SAE_PADRON_NUEVOS_OF_JUNIO_2026
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -10867,6 +10892,17 @@
 |---|---|---:|---:|---:|---|---|
 | EXPEDIENTE | VARCHAR2 | 17 |  |  | N |  |
 | DNI | VARCHAR2 | 8 |  |  | N |  |
+
+### SAE_REPORTE
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_REPORTE | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_429256".nextval |
+| REP_TIPO | VARCHAR2 | 100 |  |  | N |  |
+| REP_NOMBRE | VARCHAR2 | 100 |  |  | N |  |
+| REP_RUTA_PLANTILLA | VARCHAR2 | 500 |  |  | Y |  |
+| REP_NOMBRE_PLANTILLA | VARCHAR2 | 150 |  |  | Y |  |
+| REP_NOMBRE_ARCHIVO_SALIDA | VARCHAR2 | 200 |  |  | Y |  |
 
 ### SAE_REPORTE_TENENCIA
 
@@ -11515,6 +11551,33 @@
 | FECHA_2 | VARCHAR2 | 10 |  |  | Y |  |
 | FECHA_3 | VARCHAR2 | 10 |  |  | Y |  |
 
+### SAE_RINNASO_N28
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DNI | VARCHAR2 | 20 |  |  | Y |  |
+| AP_PATERNO | VARCHAR2 | 100 |  |  | Y |  |
+| AP_MATERNO | VARCHAR2 | 100 |  |  | Y |  |
+| AP_CASADA | VARCHAR2 | 30 |  |  | Y |  |
+| NOMBRES | VARCHAR2 | 50 |  |  | Y |  |
+| SEXO | VARCHAR2 | 5 |  |  | Y |  |
+| NACIMIENTO_FECHA | VARCHAR2 | 10 |  |  | Y |  |
+| RESTRICCION_CODIGO | VARCHAR2 | 50 |  |  | Y |  |
+| UBIGEO_CODIGO_RENIEC | VARCHAR2 | 20 |  |  | Y |  |
+| PADRE_CO_TIPO_DOC | VARCHAR2 | 10 |  |  | Y |  |
+| PADRE_NU_DOC | VARCHAR2 | 20 |  |  | Y |  |
+| PADRE_FEC_NAC | VARCHAR2 | 10 |  |  | Y |  |
+| PADRE_RESTRICCION | VARCHAR2 | 10 |  |  | Y |  |
+| PADRE_FEC_FALLECIDO | VARCHAR2 | 10 |  |  | Y |  |
+| MADRE_CO_TIPO_DOC | VARCHAR2 | 10 |  |  | Y |  |
+| MADRE_NU_DOC | VARCHAR2 | 20 |  |  | Y |  |
+| MADRE_FEC_NAC | VARCHAR2 | 10 |  |  | Y |  |
+| MADRE_RESTRICCION | VARCHAR2 | 10 |  |  | Y |  |
+| MADRE_FEC_FALLECIDO | VARCHAR2 | 10 |  |  | Y |  |
+| FECHA_1 | VARCHAR2 | 10 |  |  | Y |  |
+| FECHA_2 | VARCHAR2 | 10 |  |  | Y |  |
+| FECHA_3 | VARCHAR2 | 10 |  |  | Y |  |
+
 ### SAE_RINNASO_TIPO_DOC
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -11543,8 +11606,8 @@
 | SS_PROVINCIA | VARCHAR2 | 20 |  |  | Y |  |
 | SS_DISTRITO | VARCHAR2 | 20 |  |  | Y |  |
 | SS_DIRECCION | VARCHAR2 | 500 |  |  | Y |  |
-| SS_FEC_EVENTO | DATE | 7 |  |  | Y |  |
-| SS_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
+| SS_FEC_EVENTO | DATE | 7 |  |  | N |  |
+| SS_FEC_REGISTRA | DATE | 7 |  |  | N |  |
 | SS_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
 | SS_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
 | SS_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
@@ -12324,6 +12387,9 @@
 | SOB_DATOS_SOLICITUD | NUMBER | 22 | 1 |  | Y |  |
 | SOB_PROCESADO | NUMBER | 22 |  |  | Y |  |
 | SOB_PADRON_PROCESAMIENTO | NUMBER | 22 |  |  | Y |  |
+| SOB_NO_ADMITIDO | NUMBER | 22 | 1 |  | Y |  |
+| SOB_NO_ADMITIDO_MOTIVO | NUMBER | 22 |  |  | Y |  |
+| SOB_NO_ADMITIDO_MOTIVO_DET | VARCHAR2 | 50 |  |  | Y |  |
 
 ### SAE_SOLICITUD_CONTINUIDAD
 
@@ -13962,6 +14028,8 @@
 | ALE_FEC_ACTUALIZA | DATE | 7 |  |  | Y | NULL |
 | ALE_USU_ELIMINA | NUMBER | 22 | 11 |  | Y | NULL |
 | ALE_FEC_ELIMINA | DATE | 7 |  |  | Y | NULL |
+| ALE_USU_VALIDACION_SIGEIR | NUMBER | 22 | 11 |  | Y |  |
+| ALE_FEC_VALIDACION_SIGEIR | DATE | 7 |  |  | Y |  |
 
 ### SAS_ARCHIVO
 
@@ -15216,6 +15284,35 @@
 | INC_FEC_ACTUALIZA | DATE | 7 |  |  | Y | NULL |
 | INC_USU_ELIMINA | NUMBER | 22 | 11 |  | Y | NULL |
 | INC_FEC_ELIMINA | DATE | 7 |  |  | Y | NULL |
+| INC_SI_HABILITA_ANULACION | NUMBER | 22 | 1 |  | N | 0 |
+| INC_FEC_LIMITE_ANULACION | DATE | 7 |  |  | Y |  |
+| INC_MOTIVO_HAB_ANULACION | VARCHAR2 | 200 |  |  | Y |  |
+| INC_USU_HABILITA_ANULACION | NUMBER | 22 |  |  | Y |  |
+| INC_FEC_REG_HAB_ANULACION | DATE | 7 |  |  | Y |  |
+| INC_SI_HAB_ACC_MED_EXTEMP | NUMBER | 22 | 1 |  | Y |  |
+| INC_MOTIVO_HAB_ACC_MED | VARCHAR2 | 200 |  |  | Y |  |
+| INC_USU_HAB_ACC_MED | NUMBER | 22 |  |  | Y |  |
+| INC_FEC_HAB_ACC_MED | DATE | 7 |  |  | Y |  |
+| INC_FEC_REG_HAB_ACC_MED | DATE | 7 |  |  | Y |  |
+
+### SG_INCIDENCIA_ACCESO_ESP
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_ACCESO_ESPECIAL | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_430442".nextval |
+| IAE_ID_USUARIO | NUMBER | 22 | 11 |  | N |  |
+| IAE_ID_CENTRO | NUMBER | 22 |  |  | N |  |
+| IAE_FEC_INICIO | DATE | 7 |  |  | N |  |
+| IAE_FEC_FIN | DATE | 7 |  |  | N |  |
+| IAE_OBSERVACION | VARCHAR2 | 200 |  |  | Y |  |
+| IAE_ESTADO | NUMBER | 22 | 1 |  | N | 1 |
+| IAE_ELIMINADO | NUMBER | 22 | 1 |  | N | 0 |
+| IAE_USU_REGISTRO | NUMBER | 22 | 11 |  | Y |  |
+| IAE_FEC_REGISTRO | DATE | 7 |  |  | Y | SYSDATE |
+| IAE_USU_ACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
+| IAE_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| IAE_USU_ELIMINA | NUMBER | 22 | 11 |  | Y |  |
+| IAE_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
 
 ### SG_INCIDENCIA_ACCION
 
@@ -16963,6 +17060,7 @@
 | CENTRO | VARCHAR2 | 255 |  |  | Y |  |
 | FECHA_INSCRIPCION | DATE | 7 |  |  | Y |  |
 | CODIGO_NNA | VARCHAR2 | 25 |  |  | Y |  |
+| ID_ESP_INTERV | NUMBER | 22 |  |  | Y |  |
 
 ### SSI_ANEXOS_PREGUNTAS
 
@@ -17012,6 +17110,7 @@
 | AP_BLOQ_SUBMIT_SI_INVALIDO | VARCHAR2 | 1000 |  |  | Y |  |
 | AP_DEFAULT_VALUE_BIFURCACIONES | VARCHAR2 | 1000 |  |  | Y |  |
 | AP_DEFAULT_VALUE | VARCHAR2 | 1000 |  |  | Y |  |
+| AP_COND_RANGO_LONGITUD | VARCHAR2 | 1000 |  |  | Y |  |
 
 ### SSI_ANEXOS_RESPUESTAS
 
@@ -17278,6 +17377,7 @@
 | ESP_NOMBRE_RESPONSABLE | VARCHAR2 | 200 |  |  | Y |  |
 | ID_UNIDADORGANICA_PADRE | NUMBER | 22 |  |  | Y |  |
 | ID_SERVICIO_PADRE | NUMBER | 22 |  |  | Y |  |
+| SEDE | VARCHAR2 | 500 |  |  | Y |  |
 
 ### SSI_FAMILIAS_FICHAS
 
@@ -18656,6 +18756,1514 @@
 | WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
 | XML_CLOB | CLOB | 4000 |  |  | Y |  |
 
+### SYS_EXPORT_SCHEMA_08
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_09
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_10
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_11
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_12
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_13
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_14
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_15
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_16
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_17
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_18
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_19
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_20
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
 ### TAWEBSERVICE
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -19733,6 +21341,7 @@
 | CAR_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
 | CAR_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
 | CAR_ID_UNIDAD_ORGANICA | NUMBER | 22 |  |  | Y |  |
+| CAR_COD_ESTATA | VARCHAR2 | 6 |  |  | Y |  |
 
 ### TGCATALOGO
 
@@ -20116,6 +21725,7 @@
 | ZO_ID_ZONA | NUMBER | 22 |  |  | Y |  |
 | UOR_SI_ACREDITACION | NUMBER | 22 | 1 |  | Y | 0 |
 | UOR_NRO_RESOLUCION_ACREDITACION | VARCHAR2 | 40 |  |  | Y |  |
+| UOR_ESTATA_COD_DEP | VARCHAR2 | 12 |  |  | Y |  |
 
 ### TG_ACCESOS
 
