@@ -67,14 +67,18 @@
 --   No invertir estos IDs ni recalcular con las formulas Excel.
 -- * Items/puntajes/porcentajes/diagnosticos permanecen AR_RESPUESTA
 --   VARCHAR2(4000), sin traduccion ni conversion. Fecha442 final:
---   VARCHAR2(10) DD/MM/YYYY o NULL; TRIM ASCII, DD/MM/YYYY/ISO estrictos
---   gregorianos. Parser/DATE internos intactos; admision/calculos sin cambio.
+--   VARCHAR2(10) DD/MM/YYYY o NULL; tras TRIM ASCII, YYYY-MM-DD (hora
+--   opcional, descartada) o DD/MM/YYYY estrictos gregorianos; otro formato
+--   => NULL. Admision/calculos sin cambio.
 --   MAX(CASE) es solo pivote DESPUES de RN_VALOR=1, no maximo arbitrario.
--- * Fecha442: DD/MM/YYYY estricto, 10 caracteres ASCII, sin TRIM. Se valida
---   calendario gregoriano (anios0001-9999, meses, dias y bisiestos). Cada
---   conversion numerica esta protegida en CASE con mascara y NLS explicito.
---   DATE interno mediante dias desde DATE '0001-01-01', precedente SP010/012:
---   evita errores de conversion y dependencia de NLS_DATE_FORMAT/CALENDAR.
+-- * Fecha442: entrada tras TRIM en YYYY-MM-DD con hora opcional (descartada)
+--   o DD/MM/YYYY; otro formato (p. ej. DD-MM-YYYY o zona horaria) => NULL.
+--   Se valida calendario gregoriano (anios0001-9999, meses, dias y bisiestos).
+--   Cada conversion numerica esta protegida en CASE con mascara y NLS explicito.
+--   Fecha literal validada sin aritmetica de DATE (precedente SP012, FEC_EVAL):
+--   la salida se reconstruye como DD/MM/YYYY con LPAD; no se usa DATE interno.
+--   Evidencia SP012: 2656 filas 'YYYY-MM-DD 00:00:00' y 608 'YYYY-MM-DD'.
+--   Pregunta 442 NO medida en datos: el origen de la hora es hipotesis.
 --   Conversion conservada, sin filtrar: el filtro exterior usa el registro
 --   fisico de alguna respuesta vigente que cumple ambos extremos.
 --   MAX de 0/1 transporta existencia, no fecha; no se exige442. Sin limites
@@ -253,24 +257,33 @@ BEGIN
          GROUP BY cr.PF_ID_FAMILIA, cr.SF_ID_FASE
       ), cte_partes AS (
          SELECT
-            piv.PF_ID_FAMILIA AS PF_ID_FAMILIA,
-            piv.SF_ID_FASE AS SF_ID_FASE,
+            ft.PF_ID_FAMILIA AS PF_ID_FAMILIA,
+            ft.SF_ID_FASE AS SF_ID_FASE,
             CASE
-               WHEN LENGTH(piv.FEC_APLICACION) = 10
-                  AND REGEXP_LIKE(piv.FEC_APLICACION, '^[0-9]{2}/[0-9]{2}/[0-9]{4}$', 'c')
-               THEN TO_NUMBER(SUBSTR(piv.FEC_APLICACION, 7, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,''')
+               WHEN REGEXP_LIKE(ft.FEC_TXT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}([T ].*)?$', 'c')
+               THEN TO_NUMBER(SUBSTR(ft.FEC_TXT, 1, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,''')
+               WHEN REGEXP_LIKE(ft.FEC_TXT, '^[0-9]{2}/[0-9]{2}/[0-9]{4}$', 'c')
+               THEN TO_NUMBER(SUBSTR(ft.FEC_TXT, 7, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,''')
             END AS ANIO,
             CASE
-               WHEN LENGTH(piv.FEC_APLICACION) = 10
-                  AND REGEXP_LIKE(piv.FEC_APLICACION, '^[0-9]{2}/[0-9]{2}/[0-9]{4}$', 'c')
-               THEN TO_NUMBER(SUBSTR(piv.FEC_APLICACION, 4, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''')
+               WHEN REGEXP_LIKE(ft.FEC_TXT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}([T ].*)?$', 'c')
+               THEN TO_NUMBER(SUBSTR(ft.FEC_TXT, 6, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''')
+               WHEN REGEXP_LIKE(ft.FEC_TXT, '^[0-9]{2}/[0-9]{2}/[0-9]{4}$', 'c')
+               THEN TO_NUMBER(SUBSTR(ft.FEC_TXT, 4, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''')
             END AS MES,
             CASE
-               WHEN LENGTH(piv.FEC_APLICACION) = 10
-                  AND REGEXP_LIKE(piv.FEC_APLICACION, '^[0-9]{2}/[0-9]{2}/[0-9]{4}$', 'c')
-               THEN TO_NUMBER(SUBSTR(piv.FEC_APLICACION, 1, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''')
+               WHEN REGEXP_LIKE(ft.FEC_TXT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}([T ].*)?$', 'c')
+               THEN TO_NUMBER(SUBSTR(ft.FEC_TXT, 9, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''')
+               WHEN REGEXP_LIKE(ft.FEC_TXT, '^[0-9]{2}/[0-9]{2}/[0-9]{4}$', 'c')
+               THEN TO_NUMBER(SUBSTR(ft.FEC_TXT, 1, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''')
             END AS DIA
-         FROM cte_piv piv
+         FROM (
+            SELECT
+               piv.PF_ID_FAMILIA AS PF_ID_FAMILIA,
+               piv.SF_ID_FASE AS SF_ID_FASE,
+               TRIM(piv.FEC_APLICACION) AS FEC_TXT
+            FROM cte_piv piv
+         ) ft
       ), cte_calendario AS (
          SELECT
             par.PF_ID_FAMILIA AS PF_ID_FAMILIA,
@@ -289,6 +302,9 @@ BEGIN
          SELECT
             cal.PF_ID_FAMILIA AS PF_ID_FAMILIA,
             cal.SF_ID_FASE AS SF_ID_FASE,
+            cal.ANIO AS ANIO,
+            cal.MES AS MES,
+            cal.DIA AS DIA,
             CASE
                WHEN cal.ANIO BETWEEN 1 AND 9999
                   AND cal.MES BETWEEN 1 AND 12
@@ -298,20 +314,9 @@ BEGIN
                         WHEN cal.MES IN (4, 6, 9, 11) THEN 30
                         ELSE 31
                      END
-               THEN DATE '0001-01-01'
-                  + 365 * (cal.ANIO - 1)
-                  + TRUNC((cal.ANIO - 1) / 4)
-                  - TRUNC((cal.ANIO - 1) / 100)
-                  + TRUNC((cal.ANIO - 1) / 400)
-                  + CASE cal.MES
-                     WHEN 1 THEN 0 WHEN 2 THEN 31 WHEN 3 THEN 59
-                     WHEN 4 THEN 90 WHEN 5 THEN 120 WHEN 6 THEN 151
-                     WHEN 7 THEN 181 WHEN 8 THEN 212 WHEN 9 THEN 243
-                     WHEN 10 THEN 273 WHEN 11 THEN 304 WHEN 12 THEN 334
-                    END
-                  + CASE WHEN cal.MES > 2 THEN cal.BISIESTO ELSE 0 END
-                  + cal.DIA - 1
-            END AS FEC_APLICACION_DATE
+               THEN 1
+               ELSE 0
+            END AS FEC_APLICACION_VALIDA
          FROM cte_calendario cal
       ), cte_cod AS (
          SELECT
@@ -342,36 +347,10 @@ BEGIN
          fi.FI_NOMBRES AS NOM_USU,                        -- 06 F
          af.SF_NOMBRE AS ETAPA,                          -- 07 G
          CAST(CASE
-            WHEN LENGTH(TRIM(piv.FEC_APLICACION)) = 10
-               AND REGEXP_LIKE(TRIM(piv.FEC_APLICACION), '^[0-9]{2}/[0-9]{2}/[0-9]{4}$', 'c')
-            THEN CASE
-               WHEN TO_NUMBER(SUBSTR(TRIM(piv.FEC_APLICACION), 7, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,''') BETWEEN 1 AND 9999
-                  AND TO_NUMBER(SUBSTR(TRIM(piv.FEC_APLICACION), 4, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''') BETWEEN 1 AND 12
-                  AND TO_NUMBER(SUBSTR(TRIM(piv.FEC_APLICACION), 1, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''') BETWEEN 1 AND
-                     CASE TO_NUMBER(SUBSTR(TRIM(piv.FEC_APLICACION), 4, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''')
-                        WHEN 2 THEN 28 + CASE
-                           WHEN MOD(TO_NUMBER(SUBSTR(TRIM(piv.FEC_APLICACION), 7, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,'''), 400) = 0
-                              OR (MOD(TO_NUMBER(SUBSTR(TRIM(piv.FEC_APLICACION), 7, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,'''), 4) = 0
-                                 AND MOD(TO_NUMBER(SUBSTR(TRIM(piv.FEC_APLICACION), 7, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,'''), 100) <> 0)
-                           THEN 1 ELSE 0 END
-                        WHEN 4 THEN 30 WHEN 6 THEN 30 WHEN 9 THEN 30 WHEN 11 THEN 30 ELSE 31 END
-               THEN TRIM(piv.FEC_APLICACION)
-               ELSE NULL END
-            WHEN LENGTH(TRIM(piv.FEC_APLICACION)) = 10
-               AND REGEXP_LIKE(TRIM(piv.FEC_APLICACION), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$', 'c')
-            THEN CASE
-               WHEN TO_NUMBER(SUBSTR(TRIM(piv.FEC_APLICACION), 1, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,''') BETWEEN 1 AND 9999
-                  AND TO_NUMBER(SUBSTR(TRIM(piv.FEC_APLICACION), 6, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''') BETWEEN 1 AND 12
-                  AND TO_NUMBER(SUBSTR(TRIM(piv.FEC_APLICACION), 9, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''') BETWEEN 1 AND
-                     CASE TO_NUMBER(SUBSTR(TRIM(piv.FEC_APLICACION), 6, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''')
-                        WHEN 2 THEN 28 + CASE
-                           WHEN MOD(TO_NUMBER(SUBSTR(TRIM(piv.FEC_APLICACION), 1, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,'''), 400) = 0
-                              OR (MOD(TO_NUMBER(SUBSTR(TRIM(piv.FEC_APLICACION), 1, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,'''), 4) = 0
-                                 AND MOD(TO_NUMBER(SUBSTR(TRIM(piv.FEC_APLICACION), 1, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,'''), 100) <> 0)
-                           THEN 1 ELSE 0 END
-                        WHEN 4 THEN 30 WHEN 6 THEN 30 WHEN 9 THEN 30 WHEN 11 THEN 30 ELSE 31 END
-               THEN SUBSTR(TRIM(piv.FEC_APLICACION), 9, 2) || '/' || SUBSTR(TRIM(piv.FEC_APLICACION), 6, 2) || '/' || SUBSTR(TRIM(piv.FEC_APLICACION), 1, 4)
-               ELSE NULL END
+            WHEN fec.FEC_APLICACION_VALIDA = 1 THEN
+               LPAD(TO_CHAR(fec.DIA), 2, '0') || '/'
+               || LPAD(TO_CHAR(fec.MES), 2, '0') || '/'
+               || LPAD(TO_CHAR(fec.ANIO), 4, '0')
             ELSE NULL END AS VARCHAR2(10)) AS FEC_APLICACION,            -- 08 H
          piv.PREGUNTA_01 AS PREGUNTA_01,                  -- 09 I
          piv.PREGUNTA_02 AS PREGUNTA_02,                  -- 10 J
