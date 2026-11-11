@@ -42,13 +42,16 @@
 --   CF_ID_CODIGO DESC para desempate. Latest se elige entre codigos
 --   elegibles, sin filtro temporal; no MAX textual ni PF_COD_FAMILIA.
 --   LEFT JOIN con RN = 1 conserva familias sin codigo como NULL.
--- * Residencia del PROPIO integrante: TGUBIGEO por departamento,
+-- * Ubicacion del PROPIO integrante segun rol: TGUBIGEO por departamento,
 --   provincia y distrito; niveles superiores usan componentes '00'.
---   Evidencia: usps_ssi_inabif_v1.sql (consultas de ubigeo) y productor
---   de SSI_UBIGEO_NOMBRES en ddl_ssi_inabif_v1.sql. Sin fallback a otro
---   integrante; un nivel no resoluble queda NULL. Departamento/provincia
---   pueden resolverse aunque falte un nivel inferior. No se inventan
---   filtros sobre los estados CHAR de TGUBIGEO.
+--   Cuidador (FI_CUIDADOR = 1): residencia UBI_ID_*. No cuidador o
+--   FI_CUIDADOR NULL: nacimiento UBI_ID_*_NAC. Sin fallback entre ambas.
+--   Evidencia de residencia: usps_ssi_inabif_v1.sql (consultas de ubigeo)
+--   y productor de SSI_UBIGEO_NOMBRES en ddl_ssi_inabif_v1.sql. La rama de
+--   nacimiento es decision aprobada; no se verifico productor para _NAC.
+--   Sin fallback a otro integrante; un nivel no resoluble queda NULL.
+--   Departamento/provincia pueden resolverse aunque falte un nivel inferior.
+--   No se inventan filtros sobre los estados CHAR de TGUBIGEO.
 -- * Lookups CA_ID_*: TGCATALOGO.IDCATALOGO -> CATDESCRIPCION.
 --   Precedentes: usps_ssi_inabif_v1.sql, cte_informacion_cuidador_principal,
 --   y acercandonos/rpts_acercandonos_v1.sql, cte_gestion_nna.
@@ -80,7 +83,8 @@
 --   conserva ceros iniciales. O usa FI_EDAD, sin recalculo.
 -- * Mapeo A-X:
 --   A ROW_NUMBER; B CF_CODIGO; C ZO_DESCRIPCION;
---   D/E/F TGUBIGEO.UBILOCALIDAD por nivel; G FI_FEC_REGISTRA;
+--   D/E/F TGUBIGEO.UBILOCALIDAD por nivel; origen segun rol: residencia
+--     si FI_CUIDADOR = 1, nacimiento (_NAC) en otro caso; G FI_FEC_REGISTRA;
 --   H FI_PRIMER_APE; I FI_SEGUNDO_APE; J FI_NOMBRES;
 --   K/L descripciones CA_ID_PARENTESCO/CA_ID_TIPDOC; M FI_NUMERO_DOC;
 --   N FI_FEC_NAC; O FI_EDAD; P descripcion CA_ID_SEXO;
@@ -100,9 +104,13 @@
 -- * fi.CA_ID_PARENTESCO/TIPDOC/SEXO/GRADO_INST/OCUPACION/TIPO_SEGURO/
 --   DISCAPACIDAD y lengua segun rol = TGCATALOGO.IDCATALOGO: 95%, tipos
 --   NUMBER y precedentes citados; N:0..1 esperado, LEFT conserva NULL.
--- * fi.UBI_ID_* = TGUBIGEO.UBIDEPARTAMENTO/UBIPROVINCIA/UBIDISTRITO,
---   con jerarquia completa y componentes '00': 90%, CHAR(2) y productor
---   citado; N:0..1 esperado por nivel, LEFT conserva datos incompletos.
+-- * fi.UBI_ID_* residencia y fi.UBI_ID_*_NAC (nacimiento) = TGUBIGEO.
+--   UBIDEPARTAMENTO/UBIPROVINCIA/UBIDISTRITO, con jerarquia completa y
+--   componentes '00': 90%, CHAR(2) en ambas familias de columnas; N:0..1
+--   esperado por nivel, LEFT conserva datos incompletos. El productor citado
+--   corresponde a residencia; no se verifico productor para _NAC. La clave
+--   de JOIN depende de FI_CUIDADOR: residencia si = 1; _NAC en los demas
+--   casos, incluido NULL.
 -- * Una fila por integrante y orden determinista presuponen unicidad de
 --   IDs de integrante/familia/zona/codigo/catalogo y de claves geograficas
 --   por nivel. Si maestros duplicados violan esa integridad, los JOINs
@@ -209,17 +217,35 @@ BEGIN
          ON cf.PF_ID_FAMILIA = pf.PF_ID_FAMILIA
          AND cf.RN = 1
       LEFT JOIN TGUBIGEO dep
-         ON dep.UBIDEPARTAMENTO = fi.UBI_ID_DEPARTAMENTO
+         ON dep.UBIDEPARTAMENTO = CASE
+            WHEN fi.FI_CUIDADOR = 1 THEN fi.UBI_ID_DEPARTAMENTO
+            ELSE fi.UBI_ID_DEPARTAMENTO_NAC
+         END
          AND dep.UBIPROVINCIA = '00'
          AND dep.UBIDISTRITO = '00'
       LEFT JOIN TGUBIGEO prov
-         ON prov.UBIDEPARTAMENTO = fi.UBI_ID_DEPARTAMENTO
-         AND prov.UBIPROVINCIA = fi.UBI_ID_PROVINCIA
+         ON prov.UBIDEPARTAMENTO = CASE
+            WHEN fi.FI_CUIDADOR = 1 THEN fi.UBI_ID_DEPARTAMENTO
+            ELSE fi.UBI_ID_DEPARTAMENTO_NAC
+         END
+         AND prov.UBIPROVINCIA = CASE
+            WHEN fi.FI_CUIDADOR = 1 THEN fi.UBI_ID_PROVINCIA
+            ELSE fi.UBI_ID_PROVINCIA_NAC
+         END
          AND prov.UBIDISTRITO = '00'
       LEFT JOIN TGUBIGEO dist
-         ON dist.UBIDEPARTAMENTO = fi.UBI_ID_DEPARTAMENTO
-         AND dist.UBIPROVINCIA = fi.UBI_ID_PROVINCIA
-         AND dist.UBIDISTRITO = fi.UBI_ID_DISTRITO
+         ON dist.UBIDEPARTAMENTO = CASE
+            WHEN fi.FI_CUIDADOR = 1 THEN fi.UBI_ID_DEPARTAMENTO
+            ELSE fi.UBI_ID_DEPARTAMENTO_NAC
+         END
+         AND dist.UBIPROVINCIA = CASE
+            WHEN fi.FI_CUIDADOR = 1 THEN fi.UBI_ID_PROVINCIA
+            ELSE fi.UBI_ID_PROVINCIA_NAC
+         END
+         AND dist.UBIDISTRITO = CASE
+            WHEN fi.FI_CUIDADOR = 1 THEN fi.UBI_ID_DISTRITO
+            ELSE fi.UBI_ID_DISTRITO_NAC
+         END
       LEFT JOIN TGCATALOGO par
          ON par.IDCATALOGO = fi.CA_ID_PARENTESCO
       LEFT JOIN TGCATALOGO doc

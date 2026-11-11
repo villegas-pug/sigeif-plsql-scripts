@@ -12,7 +12,7 @@
 --   p_id_zona IN NUMBER DEFAULT -1: NULL/-1 todas; otro valor filtra zona.
 --   p_cursor_out OUT SYS_REFCURSOR: resultado A-X; fecha y respuestas texto.
 -- Autor   : OpenCode (oracle-plsql-builder)
--- Fecha   : 2026-10-01
+-- Fecha   : 2026-11-06
 -- Alcance : Solo lectura, SELECT estatico, sin control transaccional.
 -- =============================================================
 -- CONTRATO / TRAZABILIDAD
@@ -46,8 +46,11 @@
 --   Ausencia => NULL; nunca fallback silencioso a PF_COD_FAMILIA.
 -- * Salida A-H: NUMERO, ZONA_INTERV, COD_FAM, PRI_APE_USU, SEG_APE_USU,
 --   NOM_USU, FASE (SF_NOMBRE), FEC_EVAL (932, salida VARCHAR2(10)
---   DD/MM/YYYY o NULL; TRIM ASCII y DD/MM/YYYY/ISO estrictos gregorianos).
---   Parser/DATE internos intactos; invalidos no cambian admision ni calculos.
+--   DD/MM/YYYY o NULL, formateada con LPAD desde ANIO/MES/DIA validados
+--   (fecha literal validada por calendario gregoriano, sin aritmetica de
+--   DATE). Entrada tras
+--   TRIM: YYYY-MM-DD con hora opcional (descartada) o DD/MM/YYYY; otro
+--   formato -> NULL. Invalidos no cambian admision ni calculos.
 --   I-V: 933 DEC_FAM, 934 ARM_CASA, 935 RESP_CASA, 936 CARINO,
 --   937 EXPRES_CLAR, 938 SOBRE_DEF, 939 EXP_FAM, 940 AYUDA_FAM,
 --   941 DISTR_TAREA, 942 COST_MODIF, 943 CONV_NO_TEMOR, 944 BUSCA_AYUDA,
@@ -58,11 +61,19 @@
 --   MAX(CASE) pivota solamente despues de RN_VALOR=1: no elige textos
 --   entre respuestas competidoras. IDs y orden items: seed local
 --   dml_insert_preguntas.sql:312-326 y evidencia XLSX comunicada por Build.
--- * Fecha932: formato estricto DD/MM/YYYY, 10 caracteres ASCII, sin TRIM.
---   Conversion gregoriana segura con CASE y dias desde DATE '0001-01-01',
---   precedente SP010; sin TO_DATE ni dependencia de NLS_DATE_FORMAT o
---   NLS_CALENDAR. TO_NUMBER usa mascara y NLS numerico explicitos.
---   Anios 0001-9999, meses/dias/bisiestos validados antes de sumar dias.
+-- * Fecha932: entrada tras TRIM en YYYY-MM-DD con hora opcional (la hora
+--   se descarta; fecha literal, sin conversion de zona horaria) o DD/MM/YYYY.
+--   Evidencia (diagnostico sobre el ultimo valor de 932 por familia/fase):
+--   2656 filas YYYY-MM-DD HH24:MI:SS con hora 00:00:00 y 608 YYYY-MM-DD;
+--   sin vacios ni DD/MM/YYYY; grupos sin 932 = 0. El parser anterior exigia
+--   10 caracteres y dejaba NULL las filas con hora.
+--   Fecha literal validada por calendario gregoriano, sin aritmetica de
+--   DATE: se validan anio 0001-9999, mes, dia y bisiesto, y la salida se
+--   arma con LPAD como DD/MM/YYYY. Sin TO_DATE ni dependencia de
+--   NLS_DATE_FORMAT o NLS_CALENDAR. TO_NUMBER usa mascara y NLS numerico
+--   explicitos. Motivo: el ancla DATE '0001-01-01' de Oracle es juliana
+--   (antes del 15-oct-1582) y sumar dias desde ella desplazaba la fecha
+--   -2 dias respecto al gregoriano; ya no se construye DATE para salida.
 --   Conversion conservada, sin intervenir en el filtro exterior: este usa
 --   AR_FECHA_REGISTRA de alguna respuesta vigente que cumple ambos extremos.
 --   MAX de 0/1 transporta existencia, no fecha; no se exige932. Sin limites
@@ -168,24 +179,33 @@ BEGIN
          GROUP BY cr.PF_ID_FAMILIA, cr.SF_ID_FASE
       ), cte_partes AS (
          SELECT
-            piv.PF_ID_FAMILIA AS PF_ID_FAMILIA,
-            piv.SF_ID_FASE AS SF_ID_FASE,
+            ft.PF_ID_FAMILIA AS PF_ID_FAMILIA,
+            ft.SF_ID_FASE AS SF_ID_FASE,
             CASE
-               WHEN LENGTH(piv.FEC_EVAL) = 10
-                  AND REGEXP_LIKE(piv.FEC_EVAL, '^[0-9]{2}/[0-9]{2}/[0-9]{4}$', 'c')
-               THEN TO_NUMBER(SUBSTR(piv.FEC_EVAL, 7, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,''')
+               WHEN REGEXP_LIKE(ft.FEC_TXT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}([T ].*)?$', 'c')
+               THEN TO_NUMBER(SUBSTR(ft.FEC_TXT, 1, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,''')
+               WHEN REGEXP_LIKE(ft.FEC_TXT, '^[0-9]{2}/[0-9]{2}/[0-9]{4}$', 'c')
+               THEN TO_NUMBER(SUBSTR(ft.FEC_TXT, 7, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,''')
             END AS ANIO,
             CASE
-               WHEN LENGTH(piv.FEC_EVAL) = 10
-                  AND REGEXP_LIKE(piv.FEC_EVAL, '^[0-9]{2}/[0-9]{2}/[0-9]{4}$', 'c')
-               THEN TO_NUMBER(SUBSTR(piv.FEC_EVAL, 4, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''')
+               WHEN REGEXP_LIKE(ft.FEC_TXT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}([T ].*)?$', 'c')
+               THEN TO_NUMBER(SUBSTR(ft.FEC_TXT, 6, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''')
+               WHEN REGEXP_LIKE(ft.FEC_TXT, '^[0-9]{2}/[0-9]{2}/[0-9]{4}$', 'c')
+               THEN TO_NUMBER(SUBSTR(ft.FEC_TXT, 4, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''')
             END AS MES,
             CASE
-               WHEN LENGTH(piv.FEC_EVAL) = 10
-                  AND REGEXP_LIKE(piv.FEC_EVAL, '^[0-9]{2}/[0-9]{2}/[0-9]{4}$', 'c')
-               THEN TO_NUMBER(SUBSTR(piv.FEC_EVAL, 1, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''')
+               WHEN REGEXP_LIKE(ft.FEC_TXT, '^[0-9]{4}-[0-9]{2}-[0-9]{2}([T ].*)?$', 'c')
+               THEN TO_NUMBER(SUBSTR(ft.FEC_TXT, 9, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''')
+               WHEN REGEXP_LIKE(ft.FEC_TXT, '^[0-9]{2}/[0-9]{2}/[0-9]{4}$', 'c')
+               THEN TO_NUMBER(SUBSTR(ft.FEC_TXT, 1, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''')
             END AS DIA
-         FROM cte_piv piv
+         FROM (
+            SELECT
+               piv.PF_ID_FAMILIA AS PF_ID_FAMILIA,
+               piv.SF_ID_FASE AS SF_ID_FASE,
+               TRIM(piv.FEC_EVAL) AS FEC_TXT
+            FROM cte_piv piv
+         ) ft
       ), cte_calendario AS (
          SELECT
             par.PF_ID_FAMILIA AS PF_ID_FAMILIA,
@@ -204,6 +224,9 @@ BEGIN
          SELECT
             cal.PF_ID_FAMILIA AS PF_ID_FAMILIA,
             cal.SF_ID_FASE AS SF_ID_FASE,
+            cal.ANIO AS ANIO,
+            cal.MES AS MES,
+            cal.DIA AS DIA,
             CASE
                WHEN cal.ANIO BETWEEN 1 AND 9999
                   AND cal.MES BETWEEN 1 AND 12
@@ -213,20 +236,9 @@ BEGIN
                         WHEN cal.MES IN (4, 6, 9, 11) THEN 30
                         ELSE 31
                      END
-               THEN DATE '0001-01-01'
-                  + 365 * (cal.ANIO - 1)
-                  + TRUNC((cal.ANIO - 1) / 4)
-                  - TRUNC((cal.ANIO - 1) / 100)
-                  + TRUNC((cal.ANIO - 1) / 400)
-                  + CASE cal.MES
-                     WHEN 1 THEN 0 WHEN 2 THEN 31 WHEN 3 THEN 59
-                     WHEN 4 THEN 90 WHEN 5 THEN 120 WHEN 6 THEN 151
-                     WHEN 7 THEN 181 WHEN 8 THEN 212 WHEN 9 THEN 243
-                     WHEN 10 THEN 273 WHEN 11 THEN 304 WHEN 12 THEN 334
-                    END
-                  + CASE WHEN cal.MES > 2 THEN cal.BISIESTO ELSE 0 END
-                  + cal.DIA - 1
-            END AS FEC_EVAL_DATE
+               THEN 1
+               ELSE 0
+            END AS FEC_EVAL_VALIDA
          FROM cte_calendario cal
       ), cte_cod AS (
          SELECT
@@ -274,36 +286,10 @@ BEGIN
          ) AS NOM_USU,
          af.SF_NOMBRE AS FASE,
          CAST(CASE
-            WHEN LENGTH(TRIM(piv.FEC_EVAL)) = 10
-               AND REGEXP_LIKE(TRIM(piv.FEC_EVAL), '^[0-9]{2}/[0-9]{2}/[0-9]{4}$', 'c')
-            THEN CASE
-               WHEN TO_NUMBER(SUBSTR(TRIM(piv.FEC_EVAL), 7, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,''') BETWEEN 1 AND 9999
-                  AND TO_NUMBER(SUBSTR(TRIM(piv.FEC_EVAL), 4, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''') BETWEEN 1 AND 12
-                  AND TO_NUMBER(SUBSTR(TRIM(piv.FEC_EVAL), 1, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''') BETWEEN 1 AND
-                     CASE TO_NUMBER(SUBSTR(TRIM(piv.FEC_EVAL), 4, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''')
-                        WHEN 2 THEN 28 + CASE
-                           WHEN MOD(TO_NUMBER(SUBSTR(TRIM(piv.FEC_EVAL), 7, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,'''), 400) = 0
-                              OR (MOD(TO_NUMBER(SUBSTR(TRIM(piv.FEC_EVAL), 7, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,'''), 4) = 0
-                                 AND MOD(TO_NUMBER(SUBSTR(TRIM(piv.FEC_EVAL), 7, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,'''), 100) <> 0)
-                           THEN 1 ELSE 0 END
-                        WHEN 4 THEN 30 WHEN 6 THEN 30 WHEN 9 THEN 30 WHEN 11 THEN 30 ELSE 31 END
-               THEN TRIM(piv.FEC_EVAL)
-               ELSE NULL END
-            WHEN LENGTH(TRIM(piv.FEC_EVAL)) = 10
-               AND REGEXP_LIKE(TRIM(piv.FEC_EVAL), '^[0-9]{4}-[0-9]{2}-[0-9]{2}$', 'c')
-            THEN CASE
-               WHEN TO_NUMBER(SUBSTR(TRIM(piv.FEC_EVAL), 1, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,''') BETWEEN 1 AND 9999
-                  AND TO_NUMBER(SUBSTR(TRIM(piv.FEC_EVAL), 6, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''') BETWEEN 1 AND 12
-                  AND TO_NUMBER(SUBSTR(TRIM(piv.FEC_EVAL), 9, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''') BETWEEN 1 AND
-                     CASE TO_NUMBER(SUBSTR(TRIM(piv.FEC_EVAL), 6, 2), '99', 'NLS_NUMERIC_CHARACTERS=''.,''')
-                        WHEN 2 THEN 28 + CASE
-                           WHEN MOD(TO_NUMBER(SUBSTR(TRIM(piv.FEC_EVAL), 1, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,'''), 400) = 0
-                              OR (MOD(TO_NUMBER(SUBSTR(TRIM(piv.FEC_EVAL), 1, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,'''), 4) = 0
-                                 AND MOD(TO_NUMBER(SUBSTR(TRIM(piv.FEC_EVAL), 1, 4), '9999', 'NLS_NUMERIC_CHARACTERS=''.,'''), 100) <> 0)
-                           THEN 1 ELSE 0 END
-                        WHEN 4 THEN 30 WHEN 6 THEN 30 WHEN 9 THEN 30 WHEN 11 THEN 30 ELSE 31 END
-               THEN SUBSTR(TRIM(piv.FEC_EVAL), 9, 2) || '/' || SUBSTR(TRIM(piv.FEC_EVAL), 6, 2) || '/' || SUBSTR(TRIM(piv.FEC_EVAL), 1, 4)
-               ELSE NULL END
+            WHEN fec.FEC_EVAL_VALIDA = 1 THEN
+               LPAD(TO_CHAR(fec.DIA), 2, '0') || '/'
+               || LPAD(TO_CHAR(fec.MES), 2, '0') || '/'
+               || LPAD(TO_CHAR(fec.ANIO), 4, '0')
             ELSE NULL END AS VARCHAR2(10)) AS FEC_EVAL,
          piv.DEC_FAM AS DEC_FAM,
          piv.ARM_CASA AS ARM_CASA,
@@ -364,18 +350,18 @@ END PRC_PUNCHE_FFSIL_LISTAR;
 -- el caller, manejando tambien errores durante FETCH. No son tests.
 -- =============================================================
 -- Caso 1: todas las zonas, sin filtro de fecha (preserva invalidas/NULL).
-DECLARE
-   v_cursor SYS_REFCURSOR;
-BEGIN
-   PRC_PUNCHE_FFSIL_LISTAR(
-      p_fecha_ini => DATE '2026-01-01',
-      p_fecha_fin => DATE '2026-11-05',
-      p_id_zona => 370, -- 370	[AYACUCHO]
-      p_cursor_out => v_cursor
-   );
-   DBMS_SQL.RETURN_RESULT(v_cursor);
-END;
-/
+-- DECLARE
+--    v_cursor SYS_REFCURSOR;
+-- BEGIN
+--    PRC_PUNCHE_FFSIL_LISTAR(
+--       p_fecha_ini => DATE '2026-01-01',
+--       p_fecha_fin => DATE '2026-11-05',
+--       p_id_zona => 370, -- 370	[AYACUCHO]
+--       p_cursor_out => v_cursor
+--    );
+--    DBMS_SQL.RETURN_RESULT(v_cursor);
+-- END;
+-- /
 -- Caso 2: dias completos con parametros a medianoche; zona NULL=todas.
 -- DECLARE
 --    v_cursor SYS_REFCURSOR;

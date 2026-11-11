@@ -176,44 +176,6 @@ ORDER BY
    p.AP_ID_PREGUNTA ASC
 /
 
--- ! COMMIT;
-
-1. `#/evaluacion-nna`. En el alta de **LISTA DE COTEJO PARA NIÑAS Y NIÑOS DE 5 AÑOS A 5 AÑOS 11 MESES** se registra el **anexo 13**
-2. `C:\work-space\sigeif-app\microservices_backend\business-domain\cedif`
-3. `C:\work-space\sigeif-app\sigeif_ssi_inabif_plsql\py_notebooks\output\cedif\13_cotejo_nna.xlsx` 
-4. ALTA
-
-No eliminar columnas de A:D
-1. `#/egreso`. En el alta de **EDITAR FICHA DE EGRESO CEDIF** se registra el **anexo 17**
-2. `C:\work-space\sigeif-app\microservices_backend\business-domain\cedif`
-3. `C:\work-space\sigeif-app\sigeif_ssi_inabif_plsql\py_notebooks\output\cedif\17_egreso_nna.xlsx` 
-4. ALTA
-
-No eliminar columnas de A:D
-/
 
 
 
-
-SELECT * FROM SSI_DET_PATFAM dp
-
-/
-
-
-
-Con base en el análisis anterior, propón un **plan de prevención** para evitar eliminaciones lógicas incorrectas de `DetPatfamEntity` durante `updatePatfam`.
-
-Considera que actualmente se ejecuta `setEliminado(1)` cuando un registro persistido no está presente en el request.
-
-### Restricciones
-
-- **No romper ni cambiar la lógica de negocio actual del UPDATE.**
-- No eliminar el mecanismo de borrado lógico si forma parte del comportamiento esperado.
-- Identificar escenarios donde una ausencia en el request podría provocar un borrado lógico no intencional.
-- Proponer validaciones o salvaguardas antes de ejecutar `setEliminado(1)`.
-- Considerar `usuarioElimina`, `fechaElimina` y la transaccionalidad/dirty checking.
-- Priorizar cambios mínimos y de bajo riesgo.
-
-Entrega únicamente un **plan de implementación**, indicando qué modificar, dónde y por qué.
-
-> No implementes código todavía. Primero determina cómo prevenir eliminaciones accidentales preservando exactamente la semántica funcional de `updatePatfam`.
