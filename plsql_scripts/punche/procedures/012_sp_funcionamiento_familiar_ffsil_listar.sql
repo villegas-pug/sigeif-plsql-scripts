@@ -54,10 +54,15 @@
 --   I-V: 933 DEC_FAM, 934 ARM_CASA, 935 RESP_CASA, 936 CARINO,
 --   937 EXPRES_CLAR, 938 SOBRE_DEF, 939 EXP_FAM, 940 AYUDA_FAM,
 --   941 DISTR_TAREA, 942 COST_MODIF, 943 CONV_NO_TEMOR, 944 BUSCA_AYUDA,
---   945 INTER_RESP, 946 DEM_CAR. W=1480 PUNT_TOT; X=1479 DX_FUNC.
+--   945 INTER_RESP, 946 DEM_CAR. W=PUNT_TOT (NUMBER, de 1479 y luego 1480
+--   si es entero); X=DX_FUNC (texto, de 1480 y luego 1479 si no es entero).
 --   NUMERO y CARINO son los aliases ASCII de los encabezados N° y CARIÑO.
---   Decision expresa: items/puntaje/diagnostico tal cual AR_RESPUESTA;
---   sin traduccion, DECODE, normalizacion, conversion ni recalculo.
+--   Excepcion expresa para W/X: reubicacion POR CONTENIDO (no por ID) de la
+--   data historica invertida (1479/1480 guardados al reves por el sistema
+--   previo al frontend actual). No se modifican datos ni se recalcula.
+--   Resto de items/puntaje/diagnostico: tal cual AR_RESPUESTA; sin
+--   traduccion, DECODE, normalizacion ni recalculo. W convierte a NUMBER
+--   solo cuando el valor es entero; si no hay candidato, W/X son NULL.
 --   MAX(CASE) pivota solamente despues de RN_VALOR=1: no elige textos
 --   entre respuestas competidoras. IDs y orden items: seed local
 --   dml_insert_preguntas.sql:312-326 y evidencia XLSX comunicada por Build.
@@ -101,6 +106,11 @@
 --   No se verificaron indices, planes ni volumen. No se usan secuencias.
 -- * Cursor vacio no lanza NO_DATA_FOUND. El caller consume/cierra el cursor
 --   y maneja errores durante FETCH, fuera del EXCEPTION de OPEN.
+-- * Reubicacion W/X por contenido: un diagnostico puramente numerico se leeria
+--   como puntaje; decimales o espacios internos van a DX_FUNC; si ambos
+--   valores son enteros de 1 a 6 digitos, DX_FUNC queda NULL. Mascara
+--   TO_NUMBER 999999: un entero de 7 o mas digitos se clasifica como texto
+--   (va a DX_FUNC) y no genera error ORA-01722 en el SELECT.
 -- * Revision exclusivamente estatica; no compilado ni ejecutado en Oracle.
 -- =============================================================
 
@@ -166,12 +176,12 @@ BEGIN
             MAX(CASE WHEN cr.AP_ID_PREGUNTA = 944 THEN cr.AR_RESPUESTA END) AS BUSCA_AYUDA,
             MAX(CASE WHEN cr.AP_ID_PREGUNTA = 945 THEN cr.AR_RESPUESTA END) AS INTER_RESP,
             MAX(CASE WHEN cr.AP_ID_PREGUNTA = 946 THEN cr.AR_RESPUESTA END) AS DEM_CAR,
-            MAX(CASE WHEN cr.AP_ID_PREGUNTA = 1479 THEN cr.AR_RESPUESTA END) AS PUNT_TOT,
-            MAX(CASE WHEN cr.AP_ID_PREGUNTA = 1480 THEN cr.AR_RESPUESTA END) AS DX_FUNC
+            MAX(CASE WHEN cr.AP_ID_PREGUNTA = 1479 THEN cr.AR_RESPUESTA END) AS RESP_1479,
+            MAX(CASE WHEN cr.AP_ID_PREGUNTA = 1480 THEN cr.AR_RESPUESTA END) AS RESP_1480
 
             /*
-               PUNTAJE(Diagnostico) | CALIFICACIÓN(Puntaje Total)
-               1479 | 1480
+               Crudos sin clasificar. PUNT_TOT y DX_FUNC se derivan por contenido
+               en cte_ffsil_res: 1479 y 1480 pueden venir invertidos en data historica.
             */
 
          FROM cte_resp cr
@@ -255,6 +265,41 @@ BEGIN
             AND cf.CF_TIPO_CODIGO IN (0, 1)
             AND cf.CF_ESTADO = 1
             AND cf.CF_ELIMINADO = 0
+      ), cte_ffsil_res AS (
+         -- Clasificacion por contenido (no por ID) para data historica invertida.
+         -- PUNT_TOT: primer valor entero de 1 a 6 digitos, prioridad 1479 y luego 1480.
+         -- DX_FUNC: primer valor no vacio que no sea entero de 1 a 6 digitos, prioridad 1480 y luego 1479.
+         SELECT
+            nr.PF_ID_FAMILIA AS PF_ID_FAMILIA,
+            nr.SF_ID_FASE AS SF_ID_FASE,
+            CASE
+               WHEN nr.ES_NUM_1479 = 1
+               THEN TO_NUMBER(TRIM(nr.RESP_1479), '999999', 'NLS_NUMERIC_CHARACTERS=''.,''')
+               WHEN nr.ES_NUM_1480 = 1
+               THEN TO_NUMBER(TRIM(nr.RESP_1480), '999999', 'NLS_NUMERIC_CHARACTERS=''.,''')
+            END AS PUNT_TOT,
+            CASE
+               WHEN nr.ES_NUM_1480 = 0 AND TRIM(nr.RESP_1480) IS NOT NULL
+               THEN nr.RESP_1480
+               WHEN nr.ES_NUM_1479 = 0 AND TRIM(nr.RESP_1479) IS NOT NULL
+               THEN nr.RESP_1479
+            END AS DX_FUNC
+         FROM (
+            SELECT
+               piv.PF_ID_FAMILIA AS PF_ID_FAMILIA,
+               piv.SF_ID_FASE AS SF_ID_FASE,
+               piv.RESP_1479 AS RESP_1479,
+               piv.RESP_1480 AS RESP_1480,
+               CASE
+                  WHEN REGEXP_LIKE(TRIM(piv.RESP_1479), '^[0-9]{1,6}$')
+                  THEN 1 ELSE 0
+               END AS ES_NUM_1479,
+               CASE
+                  WHEN REGEXP_LIKE(TRIM(piv.RESP_1480), '^[0-9]{1,6}$')
+                  THEN 1 ELSE 0
+               END AS ES_NUM_1480
+            FROM cte_piv piv
+         ) nr
       )
       SELECT
          ROW_NUMBER() OVER (
@@ -305,13 +350,17 @@ BEGIN
          piv.BUSCA_AYUDA AS BUSCA_AYUDA,
          piv.INTER_RESP AS INTER_RESP,
          piv.DEM_CAR AS DEM_CAR,
-         piv.PUNT_TOT AS PUNT_TOT,
-         piv.DX_FUNC AS DX_FUNC
+         res.PUNT_TOT AS PUNT_TOT,
+         res.DX_FUNC AS DX_FUNC
       FROM cte_piv piv
       JOIN cte_fechas fec
          ON fec.PF_ID_FAMILIA = piv.PF_ID_FAMILIA
          AND (fec.SF_ID_FASE = piv.SF_ID_FASE
               OR (fec.SF_ID_FASE IS NULL AND piv.SF_ID_FASE IS NULL))
+      JOIN cte_ffsil_res res
+         ON res.PF_ID_FAMILIA = piv.PF_ID_FAMILIA
+         AND (res.SF_ID_FASE = piv.SF_ID_FASE
+              OR (res.SF_ID_FASE IS NULL AND piv.SF_ID_FASE IS NULL))
       JOIN SSI_POTENCIALES_FAMILIAS pf
          ON pf.PF_ID_FAMILIA = piv.PF_ID_FAMILIA
          AND pf.SI_ID_SERVICIO = v_id_servicio
