@@ -1,30 +1,31 @@
 # Catalogo de tablas Oracle - USRSEGURIDAD
 
-- Fecha generacion: 2026-10-12 14:56:19
+- Fecha generacion: 2026-11-24 15:16:12
 - Esquema origen: USRSEGURIDAD
 
 ## Resumen
 
-- Total tablas: 1143
-- Total columnas: 24879
+- Total tablas: 1227
+- Total columnas: 27983
 
 ### Distribucion por tipo de dato
 
 | Tipo | Cantidad |
 |---|---:|
-| BLOB | 97 |
-| CHAR | 674 |
-| CLOB | 67 |
-| DATE | 2833 |
+| BLOB | 100 |
+| CHAR | 722 |
+| CLOB | 100 |
+| DATE | 3015 |
 | FLOAT | 94 |
 | NCHAR | 4 |
 | NCLOB | 3 |
-| NUMBER | 8241 |
-| NVARCHAR2 | 31 |
-| RAW | 40 |
-| TIMESTAMP(6) | 34 |
+| NUMBER | 9665 |
+| NVARCHAR2 | 35 |
+| RAW | 70 |
+| TIMESTAMP(6) | 118 |
+| TIMESTAMP(6) WITH TIME ZONE | 2 |
 | TIMESTAMP(9) | 2 |
-| VARCHAR2 | 12759 |
+| VARCHAR2 | 14053 |
 
 ## Detalle por tabla
 
@@ -282,6 +283,20 @@
 | BUSINESS_INFO_OVID | VARCHAR2 | 36 |  |  | N |  |
 | BUSINESS_INFO_NAME | VARCHAR2 | 256 |  |  | N |  |
 
+### DMRS_CHANGE_REQUEST_ELEMENTS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| CHANGE_REQUEST_ID | VARCHAR2 | 70 |  |  | N |  |
+| CHANGE_REQUEST_OVID | VARCHAR2 | 36 |  |  | N |  |
+| CHANGE_REQUEST_NAME | VARCHAR2 | 256 |  |  | N |  |
+| ELEMENT_ID | VARCHAR2 | 70 |  |  | N |  |
+| ELEMENT_OVID | VARCHAR2 | 36 |  |  | N |  |
+| ELEMENT_MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
+| ELEMENT_NAME | VARCHAR2 | 256 |  |  | N |  |
+| ELEMENT_TYPE | VARCHAR2 | 30 |  |  | Y |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
 ### DMRS_CHANGE_REQUESTS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -297,20 +312,6 @@
 | COMPLETION_DATE_STRING | VARCHAR2 | 30 |  |  | Y |  |
 | IS_COMPLETED | CHAR | 1 |  |  | Y |  |
 | REASON | VARCHAR2 | 4000 |  |  | Y |  |
-
-### DMRS_CHANGE_REQUEST_ELEMENTS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| CHANGE_REQUEST_ID | VARCHAR2 | 70 |  |  | N |  |
-| CHANGE_REQUEST_OVID | VARCHAR2 | 36 |  |  | N |  |
-| CHANGE_REQUEST_NAME | VARCHAR2 | 256 |  |  | N |  |
-| ELEMENT_ID | VARCHAR2 | 70 |  |  | N |  |
-| ELEMENT_OVID | VARCHAR2 | 36 |  |  | N |  |
-| ELEMENT_MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
-| ELEMENT_NAME | VARCHAR2 | 256 |  |  | N |  |
-| ELEMENT_TYPE | VARCHAR2 | 30 |  |  | Y |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_CHECK_CONSTRAINTS
 
@@ -366,6 +367,21 @@
 | T_SCALE | NUMBER | 22 |  |  | Y |  |
 | DATATYPE_KIND | VARCHAR2 | 20 |  |  | Y |  |
 | DOMAIN_NAME | VARCHAR2 | 256 |  |  | Y |  |
+
+### DMRS_COLUMN_GROUPS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| TABLE_ID | VARCHAR2 | 70 |  |  | N |  |
+| TABLE_OVID | VARCHAR2 | 36 |  |  | N |  |
+| SEQUENCE | NUMBER | 22 |  |  | N |  |
+| COLUMNGROUP_ID | VARCHAR2 | 70 |  |  | N |  |
+| COLUMNGROUP_OVID | VARCHAR2 | 36 |  |  | N |  |
+| COLUMNGROUP_NAME | VARCHAR2 | 256 |  |  | N |  |
+| COLUMNS | VARCHAR2 | 4000 |  |  | Y |  |
+| NOTES | VARCHAR2 | 4000 |  |  | Y |  |
+| TABLE_NAME | VARCHAR2 | 256 |  |  | N |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_COLUMNS
 
@@ -441,21 +457,6 @@
 | AUTO_INCREMENT_TRIGGER_NAME | VARCHAR2 | 256 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
-### DMRS_COLUMN_GROUPS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| TABLE_ID | VARCHAR2 | 70 |  |  | N |  |
-| TABLE_OVID | VARCHAR2 | 36 |  |  | N |  |
-| SEQUENCE | NUMBER | 22 |  |  | N |  |
-| COLUMNGROUP_ID | VARCHAR2 | 70 |  |  | N |  |
-| COLUMNGROUP_OVID | VARCHAR2 | 36 |  |  | N |  |
-| COLUMNGROUP_NAME | VARCHAR2 | 256 |  |  | N |  |
-| COLUMNS | VARCHAR2 | 4000 |  |  | Y |  |
-| NOTES | VARCHAR2 | 4000 |  |  | Y |  |
-| TABLE_NAME | VARCHAR2 | 256 |  |  | N |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
 ### DMRS_COLUMN_UI
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -509,18 +510,6 @@
 | SORT_ORDER | VARCHAR2 | 4 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
-### DMRS_CONTACTS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| CONTACT_ID | VARCHAR2 | 70 |  |  | N |  |
-| CONTACT_OVID | VARCHAR2 | 36 |  |  | N |  |
-| CONTACT_NAME | VARCHAR2 | 256 |  |  | N |  |
-| BUSINESS_INFO_ID | VARCHAR2 | 70 |  |  | N |  |
-| BUSINESS_INFO_OVID | VARCHAR2 | 36 |  |  | N |  |
-| BUSINESS_INFO_NAME | VARCHAR2 | 256 |  |  | N |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
 ### DMRS_CONTACT_EMAILS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -557,6 +546,18 @@
 | RESOURCE_LOCATOR_NAME | VARCHAR2 | 256 |  |  | N |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
+### DMRS_CONTACTS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| CONTACT_ID | VARCHAR2 | 70 |  |  | N |  |
+| CONTACT_OVID | VARCHAR2 | 36 |  |  | N |  |
+| CONTACT_NAME | VARCHAR2 | 256 |  |  | N |  |
+| BUSINESS_INFO_ID | VARCHAR2 | 70 |  |  | N |  |
+| BUSINESS_INFO_OVID | VARCHAR2 | 36 |  |  | N |  |
+| BUSINESS_INFO_NAME | VARCHAR2 | 256 |  |  | N |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
 ### DMRS_CONTACT_TELEPHONES
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -567,6 +568,18 @@
 | TELEPHONE_ID | VARCHAR2 | 70 |  |  | N |  |
 | TELEPHONE_OVID | VARCHAR2 | 36 |  |  | N |  |
 | TELEPHONE_NAME | VARCHAR2 | 256 |  |  | N |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
+### DMRS_CUBE_DIMENSIONS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| CUBE_ID | VARCHAR2 | 70 |  |  | N |  |
+| CUBE_NAME | VARCHAR2 | 256 |  |  | N |  |
+| CUBE_OVID | VARCHAR2 | 36 |  |  | N |  |
+| DIMENSION_ID | VARCHAR2 | 70 |  |  | N |  |
+| DIMENSION_NAME | VARCHAR2 | 256 |  |  | N |  |
+| DIMENSION_OVID | VARCHAR2 | 36 |  |  | N |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_CUBES
@@ -602,18 +615,6 @@
 | DESCRIPTION | VARCHAR2 | 4000 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
-### DMRS_CUBE_DIMENSIONS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| CUBE_ID | VARCHAR2 | 70 |  |  | N |  |
-| CUBE_NAME | VARCHAR2 | 256 |  |  | N |  |
-| CUBE_OVID | VARCHAR2 | 36 |  |  | N |  |
-| DIMENSION_ID | VARCHAR2 | 70 |  |  | N |  |
-| DIMENSION_NAME | VARCHAR2 | 256 |  |  | N |  |
-| DIMENSION_OVID | VARCHAR2 | 36 |  |  | N |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
 ### DMRS_DATA_FLOW_DIAGRAM_INFOS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -637,40 +638,6 @@
 | PUBLISHED_BY | VARCHAR2 | 80 |  |  | Y |  |
 | PERSISTENCE_VERSION | NUMBER | 22 | 5 | 2 | N |  |
 | VERSION_COMMENTS | VARCHAR2 | 4000 |  |  | Y |  |
-
-### DMRS_DIAGRAMS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| DIAGRAM_NAME | VARCHAR2 | 256 |  |  | N |  |
-| OBJECT_ID | VARCHAR2 | 70 |  |  | N |  |
-| OVID | VARCHAR2 | 36 |  |  | N |  |
-| DIAGRAM_TYPE | VARCHAR2 | 12 |  |  | N |  |
-| IS_DISPLAY | CHAR | 1 |  |  | N |  |
-| VISIBLE | CHAR | 1 |  |  | N |  |
-| MASTER_DIAGRAM_ID | VARCHAR2 | 70 |  |  | Y |  |
-| MASTER_DIAGRAM_OVID | VARCHAR2 | 36 |  |  | Y |  |
-| MODEL_ID | VARCHAR2 | 70 |  |  | N |  |
-| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
-| MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
-| SUBVIEW_ID | VARCHAR2 | 70 |  |  | Y |  |
-| SUBVIEW_OVID | VARCHAR2 | 36 |  |  | Y |  |
-| SUBVIEW_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| DISPLAY_ID | VARCHAR2 | 70 |  |  | Y |  |
-| DISPLAY_OVID | VARCHAR2 | 36 |  |  | Y |  |
-| DISPLAY_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| NOTATION | VARCHAR2 | 30 |  |  | Y |  |
-| SHOW_ALL_DETAILS | CHAR | 1 |  |  | Y |  |
-| SHOW_NAMES_ONLY | CHAR | 1 |  |  | Y |  |
-| SHOW_ELEMENTS | CHAR | 1 |  |  | Y |  |
-| SHOW_DATATYPE | CHAR | 1 |  |  | Y |  |
-| SHOW_KEYS | CHAR | 1 |  |  | Y |  |
-| AUTOROUTE | CHAR | 1 |  |  | Y |  |
-| BOX_IN_BOX | CHAR | 1 |  |  | Y |  |
-| MASTER_DIAGRAM_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| DIAGRAM_SVG | CLOB | 4000 |  |  | Y |  |
-| DIAGRAM_PDF | BLOB | 4000 |  |  | Y |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_DIAGRAM_ELEMENTS
 
@@ -708,26 +675,38 @@
 | MODEL_NAME | VARCHAR2 | 256 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
-### DMRS_DIMENSIONS
+### DMRS_DIAGRAMS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| DIMENSION_ID | VARCHAR2 | 70 |  |  | N |  |
-| DIMENSION_NAME | VARCHAR2 | 256 |  |  | N |  |
-| DIMENSION_OVID | VARCHAR2 | 36 |  |  | N |  |
+| DIAGRAM_NAME | VARCHAR2 | 256 |  |  | N |  |
+| OBJECT_ID | VARCHAR2 | 70 |  |  | N |  |
+| OVID | VARCHAR2 | 36 |  |  | N |  |
+| DIAGRAM_TYPE | VARCHAR2 | 12 |  |  | N |  |
+| IS_DISPLAY | CHAR | 1 |  |  | N |  |
+| VISIBLE | CHAR | 1 |  |  | N |  |
+| MASTER_DIAGRAM_ID | VARCHAR2 | 70 |  |  | Y |  |
+| MASTER_DIAGRAM_OVID | VARCHAR2 | 36 |  |  | Y |  |
 | MODEL_ID | VARCHAR2 | 70 |  |  | N |  |
-| MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
 | MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
-| BASE_ENTITY_ID | VARCHAR2 | 70 |  |  | Y |  |
-| BASE_ENTITY_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| BASE_ENTITY_OVID | VARCHAR2 | 36 |  |  | Y |  |
-| BASE_LEVEL_ID | VARCHAR2 | 70 |  |  | Y |  |
-| BASE_LEVEL_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| BASE_LEVEL_OVID | VARCHAR2 | 36 |  |  | Y |  |
-| ORACLE_LONG_NAME | VARCHAR2 | 2000 |  |  | Y |  |
-| ORACLE_PLURAL_NAME | VARCHAR2 | 2000 |  |  | Y |  |
-| ORACLE_SHORT_NAME | VARCHAR2 | 2000 |  |  | Y |  |
-| DESCRIPTION | VARCHAR2 | 4000 |  |  | Y |  |
+| MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
+| SUBVIEW_ID | VARCHAR2 | 70 |  |  | Y |  |
+| SUBVIEW_OVID | VARCHAR2 | 36 |  |  | Y |  |
+| SUBVIEW_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| DISPLAY_ID | VARCHAR2 | 70 |  |  | Y |  |
+| DISPLAY_OVID | VARCHAR2 | 36 |  |  | Y |  |
+| DISPLAY_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| NOTATION | VARCHAR2 | 30 |  |  | Y |  |
+| SHOW_ALL_DETAILS | CHAR | 1 |  |  | Y |  |
+| SHOW_NAMES_ONLY | CHAR | 1 |  |  | Y |  |
+| SHOW_ELEMENTS | CHAR | 1 |  |  | Y |  |
+| SHOW_DATATYPE | CHAR | 1 |  |  | Y |  |
+| SHOW_KEYS | CHAR | 1 |  |  | Y |  |
+| AUTOROUTE | CHAR | 1 |  |  | Y |  |
+| BOX_IN_BOX | CHAR | 1 |  |  | Y |  |
+| MASTER_DIAGRAM_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| DIAGRAM_SVG | CLOB | 4000 |  |  | Y |  |
+| DIAGRAM_PDF | BLOB | 4000 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_DIMENSION_CALC_ATTRS
@@ -755,6 +734,28 @@
 | LEVEL_OVID | VARCHAR2 | 36 |  |  | N |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
+### DMRS_DIMENSIONS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DIMENSION_ID | VARCHAR2 | 70 |  |  | N |  |
+| DIMENSION_NAME | VARCHAR2 | 256 |  |  | N |  |
+| DIMENSION_OVID | VARCHAR2 | 36 |  |  | N |  |
+| MODEL_ID | VARCHAR2 | 70 |  |  | N |  |
+| MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
+| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
+| BASE_ENTITY_ID | VARCHAR2 | 70 |  |  | Y |  |
+| BASE_ENTITY_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| BASE_ENTITY_OVID | VARCHAR2 | 36 |  |  | Y |  |
+| BASE_LEVEL_ID | VARCHAR2 | 70 |  |  | Y |  |
+| BASE_LEVEL_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| BASE_LEVEL_OVID | VARCHAR2 | 36 |  |  | Y |  |
+| ORACLE_LONG_NAME | VARCHAR2 | 2000 |  |  | Y |  |
+| ORACLE_PLURAL_NAME | VARCHAR2 | 2000 |  |  | Y |  |
+| ORACLE_SHORT_NAME | VARCHAR2 | 2000 |  |  | Y |  |
+| DESCRIPTION | VARCHAR2 | 4000 |  |  | Y |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
 ### DMRS_DISTINCT_TYPES
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -774,6 +775,19 @@
 | T_PRECISION | NUMBER | 22 |  |  | Y |  |
 | T_SCALE | NUMBER | 22 |  |  | Y |  |
 
+### DMRS_DOCUMENT_ELEMENTS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DOCUMENT_ID | VARCHAR2 | 70 |  |  | N |  |
+| DOCUMENT_OVID | VARCHAR2 | 36 |  |  | N |  |
+| DOCUMENT_NAME | VARCHAR2 | 256 |  |  | N |  |
+| ELEMENT_ID | VARCHAR2 | 70 |  |  | N |  |
+| ELEMENT_OVID | VARCHAR2 | 36 |  |  | N |  |
+| ELEMENT_NAME | VARCHAR2 | 256 |  |  | N |  |
+| ELEMENT_TYPE | VARCHAR2 | 30 |  |  | Y |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
 ### DMRS_DOCUMENTS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -791,17 +805,28 @@
 | DOC_TYPE | VARCHAR2 | 1000 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
-### DMRS_DOCUMENT_ELEMENTS
+### DMRS_DOMAIN_AVT
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| DOCUMENT_ID | VARCHAR2 | 70 |  |  | N |  |
-| DOCUMENT_OVID | VARCHAR2 | 36 |  |  | N |  |
-| DOCUMENT_NAME | VARCHAR2 | 256 |  |  | N |  |
-| ELEMENT_ID | VARCHAR2 | 70 |  |  | N |  |
-| ELEMENT_OVID | VARCHAR2 | 36 |  |  | N |  |
-| ELEMENT_NAME | VARCHAR2 | 256 |  |  | N |  |
-| ELEMENT_TYPE | VARCHAR2 | 30 |  |  | Y |  |
+| DOMAIN_ID | VARCHAR2 | 70 |  |  | N |  |
+| DOMAIN_OVID | VARCHAR2 | 36 |  |  | N |  |
+| SEQUENCE | NUMBER | 22 |  |  | N |  |
+| VALUE | VARCHAR2 | 512 |  |  | N |  |
+| SHORT_DESCRIPTION | VARCHAR2 | 256 |  |  | Y |  |
+| DOMAIN_NAME | VARCHAR2 | 256 |  |  | N |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
+### DMRS_DOMAIN_CHECK_CONSTRAINTS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DOMAIN_ID | VARCHAR2 | 70 |  |  | N |  |
+| DOMAIN_OVID | VARCHAR2 | 36 |  |  | N |  |
+| SEQUENCE | NUMBER | 22 |  |  | N |  |
+| TEXT | VARCHAR2 | 4000 |  |  | N |  |
+| DATABASE_TYPE | VARCHAR2 | 60 |  |  | N |  |
+| DOMAIN_NAME | VARCHAR2 | 256 |  |  | N |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_DOMAINS
@@ -827,30 +852,6 @@
 | CHAR_UNITS | CHAR | 4 |  |  | Y |  |
 | SENSITIVE_TYPE_OVID | VARCHAR2 | 36 |  |  | Y |  |
 | SENSITIVE_DATA_DESCR | VARCHAR2 | 256 |  |  | Y |  |
-
-### DMRS_DOMAIN_AVT
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| DOMAIN_ID | VARCHAR2 | 70 |  |  | N |  |
-| DOMAIN_OVID | VARCHAR2 | 36 |  |  | N |  |
-| SEQUENCE | NUMBER | 22 |  |  | N |  |
-| VALUE | VARCHAR2 | 512 |  |  | N |  |
-| SHORT_DESCRIPTION | VARCHAR2 | 256 |  |  | Y |  |
-| DOMAIN_NAME | VARCHAR2 | 256 |  |  | N |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
-### DMRS_DOMAIN_CHECK_CONSTRAINTS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| DOMAIN_ID | VARCHAR2 | 70 |  |  | N |  |
-| DOMAIN_OVID | VARCHAR2 | 36 |  |  | N |  |
-| SEQUENCE | NUMBER | 22 |  |  | N |  |
-| TEXT | VARCHAR2 | 4000 |  |  | N |  |
-| DATABASE_TYPE | VARCHAR2 | 60 |  |  | N |  |
-| DOMAIN_NAME | VARCHAR2 | 256 |  |  | N |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_DOMAIN_VALUE_RANGES
 
@@ -947,6 +948,18 @@
 | REMOTEOBJECTRLTVSTORAGENAME | VARCHAR2 | 256 |  |  | Y |  |
 | USEDASREMOTEOBJECT | CHAR | 1 |  |  | Y |  |
 
+### DMRS_ENTITY_ARCS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| OBJECT_OVID | VARCHAR2 | 36 |  |  | N |  |
+| OBJECT_ID | VARCHAR2 | 70 |  |  | N |  |
+| ARC_NAME | VARCHAR2 | 256 |  |  | N |  |
+| ENTITY_ID | VARCHAR2 | 70 |  |  | N |  |
+| MODEL_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
 ### DMRS_ENTITYVIEWS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -969,18 +982,6 @@
 | REMOTEOBJECT_ID | VARCHAR2 | 256 |  |  | Y |  |
 | REMOTEOBJECTRLTVSTORAGENAME | VARCHAR2 | 256 |  |  | Y |  |
 | USEDASREMOTEOBJECT | CHAR | 1 |  |  | Y |  |
-
-### DMRS_ENTITY_ARCS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| OBJECT_OVID | VARCHAR2 | 36 |  |  | N |  |
-| OBJECT_ID | VARCHAR2 | 70 |  |  | N |  |
-| ARC_NAME | VARCHAR2 | 256 |  |  | N |  |
-| ENTITY_ID | VARCHAR2 | 70 |  |  | N |  |
-| MODEL_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_EVENTS
 
@@ -1040,6 +1041,31 @@
 | DEPEND | VARCHAR2 | 1 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
+### DMRS_EXT_AGENT_EXT_DATAS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| EXTERNAL_AGENT_ID | VARCHAR2 | 70 |  |  | N |  |
+| EXTERNAL_AGENT_OVID | VARCHAR2 | 36 |  |  | N |  |
+| EXTERNAL_AGENT_NAME | VARCHAR2 | 256 |  |  | N |  |
+| EXTERNAL_DATA_ID | VARCHAR2 | 70 |  |  | N |  |
+| EXTERNAL_DATA_OVID | VARCHAR2 | 36 |  |  | N |  |
+| EXTERNAL_DATA_NAME | VARCHAR2 | 256 |  |  | N |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
+### DMRS_EXT_AGENT_FLOWS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| EXTERNAL_AGENT_ID | VARCHAR2 | 70 |  |  | N |  |
+| EXTERNAL_AGENT_OVID | VARCHAR2 | 36 |  |  | N |  |
+| EXTERNAL_AGENT_NAME | VARCHAR2 | 256 |  |  | N |  |
+| FLOW_ID | VARCHAR2 | 70 |  |  | N |  |
+| FLOW_OVID | VARCHAR2 | 36 |  |  | N |  |
+| FLOW_NAME | VARCHAR2 | 256 |  |  | N |  |
+| INCOMING_OUTGOING_FLAG | CHAR | 1 |  |  | Y |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
 ### DMRS_EXTERNAL_AGENTS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -1081,31 +1107,6 @@
 | RECORD_STRUCTURE_TYPE_NAME | VARCHAR2 | 256 |  |  | Y |  |
 | STARTING_POS | NUMBER | 22 | 10 |  | Y |  |
 | DESCRIPTION | VARCHAR2 | 4000 |  |  | Y |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
-### DMRS_EXT_AGENT_EXT_DATAS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| EXTERNAL_AGENT_ID | VARCHAR2 | 70 |  |  | N |  |
-| EXTERNAL_AGENT_OVID | VARCHAR2 | 36 |  |  | N |  |
-| EXTERNAL_AGENT_NAME | VARCHAR2 | 256 |  |  | N |  |
-| EXTERNAL_DATA_ID | VARCHAR2 | 70 |  |  | N |  |
-| EXTERNAL_DATA_OVID | VARCHAR2 | 36 |  |  | N |  |
-| EXTERNAL_DATA_NAME | VARCHAR2 | 256 |  |  | N |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
-### DMRS_EXT_AGENT_FLOWS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| EXTERNAL_AGENT_ID | VARCHAR2 | 70 |  |  | N |  |
-| EXTERNAL_AGENT_OVID | VARCHAR2 | 36 |  |  | N |  |
-| EXTERNAL_AGENT_NAME | VARCHAR2 | 256 |  |  | N |  |
-| FLOW_ID | VARCHAR2 | 70 |  |  | N |  |
-| FLOW_OVID | VARCHAR2 | 36 |  |  | N |  |
-| FLOW_NAME | VARCHAR2 | 256 |  |  | N |  |
-| INCOMING_OUTGOING_FLAG | CHAR | 1 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_FACT_ENTITIES
@@ -1159,6 +1160,18 @@
 | MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
+### DMRS_FLOW_INFO_STRUCTURES
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| FLOW_ID | VARCHAR2 | 70 |  |  | N |  |
+| FLOW_OVID | VARCHAR2 | 36 |  |  | N |  |
+| FLOW_NAME | VARCHAR2 | 256 |  |  | N |  |
+| INFO_STRUCTURE_ID | VARCHAR2 | 70 |  |  | N |  |
+| INFO_STRUCTURE_OVID | VARCHAR2 | 36 |  |  | N |  |
+| INFO_STRUCTURE_NAME | VARCHAR2 | 256 |  |  | N |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
 ### DMRS_FLOWS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -1190,18 +1203,6 @@
 | OP_UPDATE | CHAR | 1 |  |  | Y |  |
 | OP_DELETE | CHAR | 1 |  |  | Y |  |
 | CRUD_CODE | VARCHAR2 | 4 |  |  | Y |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
-### DMRS_FLOW_INFO_STRUCTURES
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| FLOW_ID | VARCHAR2 | 70 |  |  | N |  |
-| FLOW_OVID | VARCHAR2 | 36 |  |  | N |  |
-| FLOW_NAME | VARCHAR2 | 256 |  |  | N |  |
-| INFO_STRUCTURE_ID | VARCHAR2 | 70 |  |  | N |  |
-| INFO_STRUCTURE_OVID | VARCHAR2 | 36 |  |  | N |  |
-| INFO_STRUCTURE_NAME | VARCHAR2 | 256 |  |  | N |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_FOREIGNKEYS
@@ -1370,21 +1371,6 @@
 | SYSTEM_OBJECTIVE | VARCHAR2 | 4000 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
-### DMRS_INFO_STRUCTURES
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| INFO_STRUCTURE_ID | VARCHAR2 | 70 |  |  | N |  |
-| INFO_STRUCTURE_OVID | VARCHAR2 | 36 |  |  | N |  |
-| INFO_STRUCTURE_NAME | VARCHAR2 | 256 |  |  | N |  |
-| MODEL_ID | VARCHAR2 | 70 |  |  | N |  |
-| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
-| MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
-| GROWTH_RATE_UNIT | VARCHAR2 | 30 |  |  | Y |  |
-| GROWTH_RATE_PERCENT | NUMBER | 22 | 10 |  | Y |  |
-| VOLUME | NUMBER | 22 | 10 |  | Y |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
 ### DMRS_INFO_STRUCT_ATTRS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -1400,19 +1386,19 @@
 | ENTITY_NAME | VARCHAR2 | 256 |  |  | N |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
-### DMRS_KEYS
+### DMRS_INFO_STRUCTURES
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| KEY_NAME | VARCHAR2 | 256 |  |  | N |  |
-| OBJECT_ID | VARCHAR2 | 70 |  |  | N |  |
-| OVID | VARCHAR2 | 36 |  |  | N |  |
-| IMPORT_ID | VARCHAR2 | 70 |  |  | Y |  |
-| CONTAINER_ID | VARCHAR2 | 70 |  |  | N |  |
-| CONTAINER_OVID | VARCHAR2 | 36 |  |  | N |  |
-| STATE | VARCHAR2 | 20 |  |  | N |  |
-| SYNONYMS | VARCHAR2 | 4000 |  |  | Y |  |
-| ENTITY_NAME | VARCHAR2 | 256 |  |  | N |  |
+| INFO_STRUCTURE_ID | VARCHAR2 | 70 |  |  | N |  |
+| INFO_STRUCTURE_OVID | VARCHAR2 | 36 |  |  | N |  |
+| INFO_STRUCTURE_NAME | VARCHAR2 | 256 |  |  | N |  |
+| MODEL_ID | VARCHAR2 | 70 |  |  | N |  |
+| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
+| MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
+| GROWTH_RATE_UNIT | VARCHAR2 | 30 |  |  | Y |  |
+| GROWTH_RATE_PERCENT | NUMBER | 22 | 10 |  | Y |  |
+| VOLUME | NUMBER | 22 | 10 |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_KEY_ATTRIBUTES
@@ -1453,6 +1439,21 @@
 | ENTITY_NAME | VARCHAR2 | 256 |  |  | N |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
+### DMRS_KEYS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| KEY_NAME | VARCHAR2 | 256 |  |  | N |  |
+| OBJECT_ID | VARCHAR2 | 70 |  |  | N |  |
+| OVID | VARCHAR2 | 36 |  |  | N |  |
+| IMPORT_ID | VARCHAR2 | 70 |  |  | Y |  |
+| CONTAINER_ID | VARCHAR2 | 70 |  |  | N |  |
+| CONTAINER_OVID | VARCHAR2 | 36 |  |  | N |  |
+| STATE | VARCHAR2 | 20 |  |  | N |  |
+| SYNONYMS | VARCHAR2 | 4000 |  |  | Y |  |
+| ENTITY_NAME | VARCHAR2 | 256 |  |  | N |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
 ### DMRS_LARGE_TEXT
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -1462,6 +1463,27 @@
 | OBJECT_NAME | VARCHAR2 | 256 |  |  | Y |  |
 | TYPE | VARCHAR2 | 30 |  |  | Y |  |
 | TEXT | NCLOB | 4000 |  |  | N |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
+### DMRS_LEVEL_ATTRS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| LEVEL_ID | VARCHAR2 | 70 |  |  | N |  |
+| LEVEL_NAME | VARCHAR2 | 256 |  |  | N |  |
+| LEVEL_OVID | VARCHAR2 | 36 |  |  | N |  |
+| ATTRIBUTE_ID | VARCHAR2 | 70 |  |  | Y |  |
+| ATTRIBUTE_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| ATTRIBUTE_OVID | VARCHAR2 | 36 |  |  | Y |  |
+| IS_DEFAULT_ATTR | CHAR | 1 |  |  | Y |  |
+| IS_LEVEL_KEY_ATTR | CHAR | 1 |  |  | Y |  |
+| IS_PARENT_KEY_ATTR | CHAR | 1 |  |  | Y |  |
+| IS_DESCRIPTIVE_KEY_ATTR | CHAR | 1 |  |  | Y |  |
+| IS_CALCULATED_ATTR | CHAR | 1 |  |  | Y |  |
+| DESCRIPTIVE_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| DESCRIPTIVE_IS_INDEXED | CHAR | 1 |  |  | Y |  |
+| DESCRIPTIVE_SLOW_CHANGING | VARCHAR2 | 30 |  |  | Y |  |
+| CALCULATED_EXPR | VARCHAR2 | 4000 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_LEVELS
@@ -1492,27 +1514,6 @@
 | SELECTION_CRITERIA_DESCRIPTION | VARCHAR2 | 4000 |  |  | Y |  |
 | IS_VALUE_BASED_HIERARCHY | CHAR | 1 |  |  | Y |  |
 | DESCRIPTION | VARCHAR2 | 4000 |  |  | Y |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
-### DMRS_LEVEL_ATTRS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| LEVEL_ID | VARCHAR2 | 70 |  |  | N |  |
-| LEVEL_NAME | VARCHAR2 | 256 |  |  | N |  |
-| LEVEL_OVID | VARCHAR2 | 36 |  |  | N |  |
-| ATTRIBUTE_ID | VARCHAR2 | 70 |  |  | Y |  |
-| ATTRIBUTE_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| ATTRIBUTE_OVID | VARCHAR2 | 36 |  |  | Y |  |
-| IS_DEFAULT_ATTR | CHAR | 1 |  |  | Y |  |
-| IS_LEVEL_KEY_ATTR | CHAR | 1 |  |  | Y |  |
-| IS_PARENT_KEY_ATTR | CHAR | 1 |  |  | Y |  |
-| IS_DESCRIPTIVE_KEY_ATTR | CHAR | 1 |  |  | Y |  |
-| IS_CALCULATED_ATTR | CHAR | 1 |  |  | Y |  |
-| DESCRIPTIVE_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| DESCRIPTIVE_IS_INDEXED | CHAR | 1 |  |  | Y |  |
-| DESCRIPTIVE_SLOW_CHANGING | VARCHAR2 | 30 |  |  | Y |  |
-| CALCULATED_EXPR | VARCHAR2 | 4000 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_LOCATIONS
@@ -1650,6 +1651,56 @@
 | SECOND | VARCHAR2 | 10 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
+### DMRS_MEASURE_AGGR_FUNCS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| MEASURE_ID | VARCHAR2 | 70 |  |  | N |  |
+| MEASURE_NAME | VARCHAR2 | 256 |  |  | N |  |
+| MEASURE_OVID | VARCHAR2 | 36 |  |  | N |  |
+| AGGREGATE_FUNCTION_ID | VARCHAR2 | 70 |  |  | N |  |
+| AGGREGATE_FUNCTION_NAME | VARCHAR2 | 256 |  |  | N |  |
+| AGGREGATE_FUNCTION_OVID | VARCHAR2 | 36 |  |  | N |  |
+| MEASURE_ALIAS | VARCHAR2 | 256 |  |  | Y |  |
+| IS_DEFAULT | CHAR | 1 |  |  | Y |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
+### DMRS_MEASURE_FOLDER_MEASURES
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| MEASURE_FOLDER_ID | VARCHAR2 | 70 |  |  | N |  |
+| MEASURE_FOLDER_NAME | VARCHAR2 | 256 |  |  | N |  |
+| MEASURE_FOLDER_OVID | VARCHAR2 | 36 |  |  | N |  |
+| MEASURE_ID | VARCHAR2 | 70 |  |  | N |  |
+| MEASURE_NAME | VARCHAR2 | 256 |  |  | N |  |
+| MEASURE_OVID | VARCHAR2 | 36 |  |  | N |  |
+| PARENT_OBJECT_ID | VARCHAR2 | 70 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| PARENT_OBJECT_OVID | VARCHAR2 | 36 |  |  | Y |  |
+| PARENT_OBJECT_TYPE | VARCHAR2 | 30 |  |  | Y |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
+### DMRS_MEASURE_FOLDERS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| MEASURE_FOLDER_ID | VARCHAR2 | 70 |  |  | N |  |
+| MEASURE_FOLDER_NAME | VARCHAR2 | 256 |  |  | N |  |
+| MEASURE_FOLDER_OVID | VARCHAR2 | 36 |  |  | N |  |
+| MODEL_ID | VARCHAR2 | 70 |  |  | N |  |
+| MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
+| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
+| PARENT_FOLDER_ID | VARCHAR2 | 70 |  |  | Y |  |
+| PARENT_FOLDER_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| PARENT_FOLDER_OVID | VARCHAR2 | 36 |  |  | Y |  |
+| ORACLE_LONG_NAME | VARCHAR2 | 2000 |  |  | Y |  |
+| ORACLE_PLURAL_NAME | VARCHAR2 | 2000 |  |  | Y |  |
+| ORACLE_SHORT_NAME | VARCHAR2 | 2000 |  |  | Y |  |
+| IS_LEAF | CHAR | 1 |  |  | Y |  |
+| DESCRIPTION | VARCHAR2 | 4000 |  |  | Y |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
 ### DMRS_MEASUREMENTS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -1700,69 +1751,6 @@
 | DESCRIPTION | VARCHAR2 | 4000 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
-### DMRS_MEASURE_AGGR_FUNCS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| MEASURE_ID | VARCHAR2 | 70 |  |  | N |  |
-| MEASURE_NAME | VARCHAR2 | 256 |  |  | N |  |
-| MEASURE_OVID | VARCHAR2 | 36 |  |  | N |  |
-| AGGREGATE_FUNCTION_ID | VARCHAR2 | 70 |  |  | N |  |
-| AGGREGATE_FUNCTION_NAME | VARCHAR2 | 256 |  |  | N |  |
-| AGGREGATE_FUNCTION_OVID | VARCHAR2 | 36 |  |  | N |  |
-| MEASURE_ALIAS | VARCHAR2 | 256 |  |  | Y |  |
-| IS_DEFAULT | CHAR | 1 |  |  | Y |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
-### DMRS_MEASURE_FOLDERS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| MEASURE_FOLDER_ID | VARCHAR2 | 70 |  |  | N |  |
-| MEASURE_FOLDER_NAME | VARCHAR2 | 256 |  |  | N |  |
-| MEASURE_FOLDER_OVID | VARCHAR2 | 36 |  |  | N |  |
-| MODEL_ID | VARCHAR2 | 70 |  |  | N |  |
-| MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
-| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
-| PARENT_FOLDER_ID | VARCHAR2 | 70 |  |  | Y |  |
-| PARENT_FOLDER_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| PARENT_FOLDER_OVID | VARCHAR2 | 36 |  |  | Y |  |
-| ORACLE_LONG_NAME | VARCHAR2 | 2000 |  |  | Y |  |
-| ORACLE_PLURAL_NAME | VARCHAR2 | 2000 |  |  | Y |  |
-| ORACLE_SHORT_NAME | VARCHAR2 | 2000 |  |  | Y |  |
-| IS_LEAF | CHAR | 1 |  |  | Y |  |
-| DESCRIPTION | VARCHAR2 | 4000 |  |  | Y |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
-### DMRS_MEASURE_FOLDER_MEASURES
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| MEASURE_FOLDER_ID | VARCHAR2 | 70 |  |  | N |  |
-| MEASURE_FOLDER_NAME | VARCHAR2 | 256 |  |  | N |  |
-| MEASURE_FOLDER_OVID | VARCHAR2 | 36 |  |  | N |  |
-| MEASURE_ID | VARCHAR2 | 70 |  |  | N |  |
-| MEASURE_NAME | VARCHAR2 | 256 |  |  | N |  |
-| MEASURE_OVID | VARCHAR2 | 36 |  |  | N |  |
-| PARENT_OBJECT_ID | VARCHAR2 | 70 |  |  | Y |  |
-| PARENT_OBJECT_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| PARENT_OBJECT_OVID | VARCHAR2 | 36 |  |  | Y |  |
-| PARENT_OBJECT_TYPE | VARCHAR2 | 30 |  |  | Y |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
-### DMRS_MODELS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| DESIGN_ID | VARCHAR2 | 70 |  |  | N |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-| DESIGN_NAME | VARCHAR2 | 256 |  |  | N |  |
-| MODEL_ID | VARCHAR2 | 70 |  |  | N |  |
-| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
-| MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
-| MODEL_TYPE | VARCHAR2 | 30 |  |  | N |  |
-| RDBMS_TYPE | VARCHAR2 | 60 |  |  | Y |  |
-
 ### DMRS_MODEL_DISPLAYS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -1788,6 +1776,19 @@
 | MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
 | MODEL_TYPE | VARCHAR2 | 30 |  |  | N |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
+### DMRS_MODELS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DESIGN_ID | VARCHAR2 | 70 |  |  | N |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+| DESIGN_NAME | VARCHAR2 | 256 |  |  | N |  |
+| MODEL_ID | VARCHAR2 | 70 |  |  | N |  |
+| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
+| MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
+| MODEL_TYPE | VARCHAR2 | 30 |  |  | N |  |
+| RDBMS_TYPE | VARCHAR2 | 60 |  |  | Y |  |
 
 ### DMRS_MODEL_SUBVIEWS
 
@@ -1837,36 +1838,6 @@
 | TABLE_OVID | VARCHAR2 | 36 |  |  | N |  |
 | TABLE_NAME | VARCHAR2 | 256 |  |  | N |  |
 | COLUMN_NAME | VARCHAR2 | 256 |  |  | N |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
-### DMRS_PROCESSES
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| PROCESS_ID | VARCHAR2 | 70 |  |  | N |  |
-| PROCESS_OVID | VARCHAR2 | 36 |  |  | N |  |
-| PROCESS_NAME | VARCHAR2 | 256 |  |  | N |  |
-| DIAGRAM_ID | VARCHAR2 | 70 |  |  | N |  |
-| DIAGRAM_OVID | VARCHAR2 | 36 |  |  | N |  |
-| DIAGRAM_NAME | VARCHAR2 | 256 |  |  | N |  |
-| TRANSFORMATION_TASK_ID | VARCHAR2 | 70 |  |  | Y |  |
-| TRANSFORMATION_TASK_OVID | VARCHAR2 | 36 |  |  | Y |  |
-| TRANSFORMATION_TASK_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| PARENT_PROCESS_ID | VARCHAR2 | 70 |  |  | Y |  |
-| PARENT_PROCESS_OVID | VARCHAR2 | 36 |  |  | Y |  |
-| PARENT_PROCESS_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| PROCESS_NUMBER | VARCHAR2 | 30 |  |  | Y |  |
-| PROCESS_TYPE | VARCHAR2 | 30 |  |  | Y |  |
-| PROCESS_MODE | VARCHAR2 | 30 |  |  | Y |  |
-| PRIORITY | VARCHAR2 | 30 |  |  | Y |  |
-| FREQUENCY_TIMES | NUMBER | 22 | 10 |  | Y |  |
-| FREQUENCY_TIME_UNIT | VARCHAR2 | 30 |  |  | Y |  |
-| PEAK_PERIODS_STRING | VARCHAR2 | 30 |  |  | Y |  |
-| PARAMETERS_WRAPPERS_STRING | VARCHAR2 | 4000 |  |  | Y |  |
-| INTERACTIVE_MAX_RESPONSE_TIME | NUMBER | 22 | 10 |  | Y |  |
-| INTERACTIVE_RESPONSE_TIME_UNIT | VARCHAR2 | 30 |  |  | Y |  |
-| BATCH_MIN_TRANSACTIONS | NUMBER | 22 | 10 |  | Y |  |
-| BATCH_TIME_UNIT | VARCHAR2 | 30 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_PROCESS_ATTRIBUTES
@@ -1923,6 +1894,48 @@
 | MODEL_NAME | VARCHAR2 | 256 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
+### DMRS_PROCESSES
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| PROCESS_ID | VARCHAR2 | 70 |  |  | N |  |
+| PROCESS_OVID | VARCHAR2 | 36 |  |  | N |  |
+| PROCESS_NAME | VARCHAR2 | 256 |  |  | N |  |
+| DIAGRAM_ID | VARCHAR2 | 70 |  |  | N |  |
+| DIAGRAM_OVID | VARCHAR2 | 36 |  |  | N |  |
+| DIAGRAM_NAME | VARCHAR2 | 256 |  |  | N |  |
+| TRANSFORMATION_TASK_ID | VARCHAR2 | 70 |  |  | Y |  |
+| TRANSFORMATION_TASK_OVID | VARCHAR2 | 36 |  |  | Y |  |
+| TRANSFORMATION_TASK_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| PARENT_PROCESS_ID | VARCHAR2 | 70 |  |  | Y |  |
+| PARENT_PROCESS_OVID | VARCHAR2 | 36 |  |  | Y |  |
+| PARENT_PROCESS_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| PROCESS_NUMBER | VARCHAR2 | 30 |  |  | Y |  |
+| PROCESS_TYPE | VARCHAR2 | 30 |  |  | Y |  |
+| PROCESS_MODE | VARCHAR2 | 30 |  |  | Y |  |
+| PRIORITY | VARCHAR2 | 30 |  |  | Y |  |
+| FREQUENCY_TIMES | NUMBER | 22 | 10 |  | Y |  |
+| FREQUENCY_TIME_UNIT | VARCHAR2 | 30 |  |  | Y |  |
+| PEAK_PERIODS_STRING | VARCHAR2 | 30 |  |  | Y |  |
+| PARAMETERS_WRAPPERS_STRING | VARCHAR2 | 4000 |  |  | Y |  |
+| INTERACTIVE_MAX_RESPONSE_TIME | NUMBER | 22 | 10 |  | Y |  |
+| INTERACTIVE_RESPONSE_TIME_UNIT | VARCHAR2 | 30 |  |  | Y |  |
+| BATCH_MIN_TRANSACTIONS | NUMBER | 22 | 10 |  | Y |  |
+| BATCH_TIME_UNIT | VARCHAR2 | 30 |  |  | Y |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
+### DMRS_RAGGED_HIER_LINK_ATTRS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| RAGGED_HIER_LINK_ID | VARCHAR2 | 70 |  |  | N |  |
+| RAGGED_HIER_LINK_NAME | VARCHAR2 | 256 |  |  | N |  |
+| RAGGED_HIER_LINK_OVID | VARCHAR2 | 36 |  |  | N |  |
+| ATTRIBUTE_ID | VARCHAR2 | 70 |  |  | N |  |
+| ATTRIBUTE_NAME | VARCHAR2 | 256 |  |  | N |  |
+| ATTRIBUTE_OVID | VARCHAR2 | 36 |  |  | N |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
 ### DMRS_RAGGED_HIER_LINKS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -1942,18 +1955,6 @@
 | DESCRIPTION | VARCHAR2 | 4000 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
-### DMRS_RAGGED_HIER_LINK_ATTRS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| RAGGED_HIER_LINK_ID | VARCHAR2 | 70 |  |  | N |  |
-| RAGGED_HIER_LINK_NAME | VARCHAR2 | 256 |  |  | N |  |
-| RAGGED_HIER_LINK_OVID | VARCHAR2 | 36 |  |  | N |  |
-| ATTRIBUTE_ID | VARCHAR2 | 70 |  |  | N |  |
-| ATTRIBUTE_NAME | VARCHAR2 | 256 |  |  | N |  |
-| ATTRIBUTE_OVID | VARCHAR2 | 36 |  |  | N |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
 ### DMRS_RDBMS_SITES
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -1963,18 +1964,6 @@
 | SITE_OVID | VARCHAR2 | 36 |  |  | Y |  |
 | RDBMS_TYPE | NUMBER | 22 |  |  | N |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | Y |  |
-
-### DMRS_RECORD_STRUCTURES
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| RECORD_STRUCTURE_ID | VARCHAR2 | 70 |  |  | N |  |
-| RECORD_STRUCTURE_OVID | VARCHAR2 | 36 |  |  | N |  |
-| RECORD_STRUCTURE_NAME | VARCHAR2 | 256 |  |  | N |  |
-| MODEL_ID | VARCHAR2 | 70 |  |  | N |  |
-| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
-| MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_RECORD_STRUCT_EXT_DATAS
 
@@ -1986,6 +1975,18 @@
 | EXTERNAL_DATA_ID | VARCHAR2 | 70 |  |  | N |  |
 | EXTERNAL_DATA_OVID | VARCHAR2 | 36 |  |  | N |  |
 | EXTERNAL_DATA_NAME | VARCHAR2 | 256 |  |  | N |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
+### DMRS_RECORD_STRUCTURES
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| RECORD_STRUCTURE_ID | VARCHAR2 | 70 |  |  | N |  |
+| RECORD_STRUCTURE_OVID | VARCHAR2 | 36 |  |  | N |  |
+| RECORD_STRUCTURE_NAME | VARCHAR2 | 256 |  |  | N |  |
+| MODEL_ID | VARCHAR2 | 70 |  |  | N |  |
+| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
+| MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_RELATIONSHIPS
@@ -2034,22 +2035,6 @@
 | URL | VARCHAR2 | 2000 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
-### DMRS_RESPONSIBLE_PARTIES
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| RESPONSIBLE_PARTY_ID | VARCHAR2 | 70 |  |  | N |  |
-| RESPONSIBLE_PARTY_OVID | VARCHAR2 | 36 |  |  | N |  |
-| RESPONSIBLE_PARTY_NAME | VARCHAR2 | 256 |  |  | N |  |
-| BUSINESS_INFO_ID | VARCHAR2 | 70 |  |  | N |  |
-| BUSINESS_INFO_OVID | VARCHAR2 | 36 |  |  | N |  |
-| BUSINESS_INFO_NAME | VARCHAR2 | 256 |  |  | N |  |
-| PARENT_ID | VARCHAR2 | 70 |  |  | Y |  |
-| PARENT_OVID | VARCHAR2 | 36 |  |  | Y |  |
-| PARENT_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| RESPONSIBILITY | VARCHAR2 | 2000 |  |  | Y |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
 ### DMRS_RES_PARTY_CONTACTS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -2075,6 +2060,34 @@
 | ELEMENT_TYPE | VARCHAR2 | 30 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
+### DMRS_RESPONSIBLE_PARTIES
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| RESPONSIBLE_PARTY_ID | VARCHAR2 | 70 |  |  | N |  |
+| RESPONSIBLE_PARTY_OVID | VARCHAR2 | 36 |  |  | N |  |
+| RESPONSIBLE_PARTY_NAME | VARCHAR2 | 256 |  |  | N |  |
+| BUSINESS_INFO_ID | VARCHAR2 | 70 |  |  | N |  |
+| BUSINESS_INFO_OVID | VARCHAR2 | 36 |  |  | N |  |
+| BUSINESS_INFO_NAME | VARCHAR2 | 256 |  |  | N |  |
+| PARENT_ID | VARCHAR2 | 70 |  |  | Y |  |
+| PARENT_OVID | VARCHAR2 | 36 |  |  | Y |  |
+| PARENT_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| RESPONSIBILITY | VARCHAR2 | 2000 |  |  | Y |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
+### DMRS_ROLE_PROCESSES
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ROLE_ID | VARCHAR2 | 70 |  |  | N |  |
+| ROLE_OVID | VARCHAR2 | 36 |  |  | N |  |
+| ROLE_NAME | VARCHAR2 | 256 |  |  | N |  |
+| PROCESS_ID | VARCHAR2 | 70 |  |  | N |  |
+| PROCESS_OVID | VARCHAR2 | 36 |  |  | N |  |
+| PROCESS_NAME | VARCHAR2 | 256 |  |  | N |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
 ### DMRS_ROLES
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -2088,16 +2101,16 @@
 | DESCRIPTION | VARCHAR2 | 4000 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
-### DMRS_ROLE_PROCESSES
+### DMRS_ROLLUP_LINK_ATTRS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ROLE_ID | VARCHAR2 | 70 |  |  | N |  |
-| ROLE_OVID | VARCHAR2 | 36 |  |  | N |  |
-| ROLE_NAME | VARCHAR2 | 256 |  |  | N |  |
-| PROCESS_ID | VARCHAR2 | 70 |  |  | N |  |
-| PROCESS_OVID | VARCHAR2 | 36 |  |  | N |  |
-| PROCESS_NAME | VARCHAR2 | 256 |  |  | N |  |
+| ROLLUP_LINK_ID | VARCHAR2 | 70 |  |  | N |  |
+| ROLLUP_LINK_NAME | VARCHAR2 | 256 |  |  | N |  |
+| ROLLUP_LINK_OVID | VARCHAR2 | 36 |  |  | N |  |
+| ATTRIBUTE_ID | VARCHAR2 | 70 |  |  | N |  |
+| ATTRIBUTE_NAME | VARCHAR2 | 256 |  |  | N |  |
+| ATTRIBUTE_OVID | VARCHAR2 | 36 |  |  | N |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_ROLLUP_LINKS
@@ -2130,18 +2143,6 @@
 | DESCRIPTION | VARCHAR2 | 4000 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
-### DMRS_ROLLUP_LINK_ATTRS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ROLLUP_LINK_ID | VARCHAR2 | 70 |  |  | N |  |
-| ROLLUP_LINK_NAME | VARCHAR2 | 256 |  |  | N |  |
-| ROLLUP_LINK_OVID | VARCHAR2 | 36 |  |  | N |  |
-| ATTRIBUTE_ID | VARCHAR2 | 70 |  |  | N |  |
-| ATTRIBUTE_NAME | VARCHAR2 | 256 |  |  | N |  |
-| ATTRIBUTE_OVID | VARCHAR2 | 36 |  |  | N |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
 ### DMRS_SCHEMA_OBJECT
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -2159,30 +2160,6 @@
 | OBJECT_OVID | VARCHAR2 | 36 |  |  | N |  |
 | OBJECT_ID | VARCHAR2 | 70 |  |  | N |  |
 | SENSITIVE_TYPE_NAME | VARCHAR2 | 256 |  |  | N |  |
-
-### DMRS_SLICES
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| SLICE_ID | VARCHAR2 | 70 |  |  | N |  |
-| SLICE_NAME | VARCHAR2 | 256 |  |  | N |  |
-| SLICE_OVID | VARCHAR2 | 36 |  |  | N |  |
-| MODEL_ID | VARCHAR2 | 70 |  |  | N |  |
-| MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
-| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
-| CUBE_ID | VARCHAR2 | 70 |  |  | Y |  |
-| CUBE_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| CUBE_OVID | VARCHAR2 | 36 |  |  | Y |  |
-| ENTITY_ID | VARCHAR2 | 70 |  |  | Y |  |
-| ENTITY_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| ENTITY_OVID | VARCHAR2 | 36 |  |  | Y |  |
-| ORACLE_LONG_NAME | VARCHAR2 | 2000 |  |  | Y |  |
-| ORACLE_PLURAL_NAME | VARCHAR2 | 2000 |  |  | Y |  |
-| ORACLE_SHORT_NAME | VARCHAR2 | 2000 |  |  | Y |  |
-| IS_FULLY_REALIZED | CHAR | 1 |  |  | Y |  |
-| IS_READ_ONLY | CHAR | 1 |  |  | Y |  |
-| DESCRIPTION | VARCHAR2 | 4000 |  |  | Y |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_SLICE_DIM_HIER_LEVEL
 
@@ -2216,6 +2193,30 @@
 | AGGREGATE_FUNCTION_NAME | VARCHAR2 | 256 |  |  | N |  |
 | AGGREGATE_FUNCTION_OVID | VARCHAR2 | 36 |  |  | N |  |
 | MEASURE_ALIAS | VARCHAR2 | 256 |  |  | Y |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
+### DMRS_SLICES
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| SLICE_ID | VARCHAR2 | 70 |  |  | N |  |
+| SLICE_NAME | VARCHAR2 | 256 |  |  | N |  |
+| SLICE_OVID | VARCHAR2 | 36 |  |  | N |  |
+| MODEL_ID | VARCHAR2 | 70 |  |  | N |  |
+| MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
+| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
+| CUBE_ID | VARCHAR2 | 70 |  |  | Y |  |
+| CUBE_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| CUBE_OVID | VARCHAR2 | 36 |  |  | Y |  |
+| ENTITY_ID | VARCHAR2 | 70 |  |  | Y |  |
+| ENTITY_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| ENTITY_OVID | VARCHAR2 | 36 |  |  | Y |  |
+| ORACLE_LONG_NAME | VARCHAR2 | 2000 |  |  | Y |  |
+| ORACLE_PLURAL_NAME | VARCHAR2 | 2000 |  |  | Y |  |
+| ORACLE_SHORT_NAME | VARCHAR2 | 2000 |  |  | Y |  |
+| IS_FULLY_REALIZED | CHAR | 1 |  |  | Y |  |
+| IS_READ_ONLY | CHAR | 1 |  |  | Y |  |
+| DESCRIPTION | VARCHAR2 | 4000 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_SOURCE_INFO
@@ -2270,25 +2271,6 @@
 | TOLERANCE | NUMBER | 22 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
-### DMRS_STRUCTURED_TYPES
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| DESIGN_ID | VARCHAR2 | 70 |  |  | N |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-| DESIGN_NAME | VARCHAR2 | 256 |  |  | N |  |
-| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
-| MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
-| STRUCTURED_TYPE_ID | VARCHAR2 | 70 |  |  | N |  |
-| STRUCTURED_TYPE_OVID | VARCHAR2 | 36 |  |  | N |  |
-| STRUCTURED_TYPE_NAME | VARCHAR2 | 256 |  |  | N |  |
-| SUPER_TYPE_ID | VARCHAR2 | 70 |  |  | Y |  |
-| SUPER_TYPE_OVID | VARCHAR2 | 36 |  |  | Y |  |
-| SUPER_TYPE_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| PREDEFINED | CHAR | 1 |  |  | Y |  |
-| ST_FINAL | CHAR | 1 |  |  | Y |  |
-| ST_INSTANTIABLE | CHAR | 1 |  |  | Y |  |
-
 ### DMRS_STRUCT_TYPE_ATTRS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -2312,23 +2294,6 @@
 | DOMAIN_NAME | VARCHAR2 | 256 |  |  | Y |  |
 | CHAR_UNITS | CHAR | 4 |  |  | Y |  |
 
-### DMRS_STRUCT_TYPE_METHODS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| METHOD_ID | VARCHAR2 | 70 |  |  | N |  |
-| METHOD_OVID | VARCHAR2 | 36 |  |  | N |  |
-| METHOD_NAME | VARCHAR2 | 256 |  |  | N |  |
-| STRUCTURED_TYPE_ID | VARCHAR2 | 70 |  |  | N |  |
-| STRUCTURED_TYPE_OVID | VARCHAR2 | 36 |  |  | N |  |
-| STRUCTURED_TYPE_NAME | VARCHAR2 | 256 |  |  | N |  |
-| CONSTRUCTOR | CHAR | 1 |  |  | Y |  |
-| OVERRIDDEN_METHOD_ID | VARCHAR2 | 70 |  |  | Y |  |
-| OVERRIDDEN_METHOD_OVID | VARCHAR2 | 36 |  |  | Y |  |
-| OVERRIDDEN_METHOD_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-| OVERRIDING | CHAR | 1 |  |  | Y |  |
-
 ### DMRS_STRUCT_TYPE_METHOD_PARS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -2348,6 +2313,83 @@
 | TYPE_ID | VARCHAR2 | 70 |  |  | Y |  |
 | TYPE_OVID | VARCHAR2 | 36 |  |  | Y |  |
 | TYPE_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
+### DMRS_STRUCT_TYPE_METHODS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| METHOD_ID | VARCHAR2 | 70 |  |  | N |  |
+| METHOD_OVID | VARCHAR2 | 36 |  |  | N |  |
+| METHOD_NAME | VARCHAR2 | 256 |  |  | N |  |
+| STRUCTURED_TYPE_ID | VARCHAR2 | 70 |  |  | N |  |
+| STRUCTURED_TYPE_OVID | VARCHAR2 | 36 |  |  | N |  |
+| STRUCTURED_TYPE_NAME | VARCHAR2 | 256 |  |  | N |  |
+| CONSTRUCTOR | CHAR | 1 |  |  | Y |  |
+| OVERRIDDEN_METHOD_ID | VARCHAR2 | 70 |  |  | Y |  |
+| OVERRIDDEN_METHOD_OVID | VARCHAR2 | 36 |  |  | Y |  |
+| OVERRIDDEN_METHOD_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+| OVERRIDING | CHAR | 1 |  |  | Y |  |
+
+### DMRS_STRUCTURED_TYPES
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DESIGN_ID | VARCHAR2 | 70 |  |  | N |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+| DESIGN_NAME | VARCHAR2 | 256 |  |  | N |  |
+| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
+| MODEL_NAME | VARCHAR2 | 256 |  |  | N |  |
+| STRUCTURED_TYPE_ID | VARCHAR2 | 70 |  |  | N |  |
+| STRUCTURED_TYPE_OVID | VARCHAR2 | 36 |  |  | N |  |
+| STRUCTURED_TYPE_NAME | VARCHAR2 | 256 |  |  | N |  |
+| SUPER_TYPE_ID | VARCHAR2 | 70 |  |  | Y |  |
+| SUPER_TYPE_OVID | VARCHAR2 | 36 |  |  | Y |  |
+| SUPER_TYPE_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| PREDEFINED | CHAR | 1 |  |  | Y |  |
+| ST_FINAL | CHAR | 1 |  |  | Y |  |
+| ST_INSTANTIABLE | CHAR | 1 |  |  | Y |  |
+
+### DMRS_TABLE_ARCS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| OBJECT_OVID | VARCHAR2 | 36 |  |  | N |  |
+| OBJECT_ID | VARCHAR2 | 70 |  |  | N |  |
+| ARC_NAME | VARCHAR2 | 256 |  |  | N |  |
+| TABLE_OVID | VARCHAR2 | 36 |  |  | N |  |
+| TABLE_ID | VARCHAR2 | 70 |  |  | N |  |
+| MANDATORY | CHAR | 1 |  |  | N |  |
+| DISCRIMINATOR_COLUMN_ID | VARCHAR2 | 70 |  |  | Y |  |
+| MODEL_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
+### DMRS_TABLE_CONSTRAINTS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| TABLE_ID | VARCHAR2 | 70 |  |  | N |  |
+| TABLE_OVID | VARCHAR2 | 36 |  |  | N |  |
+| SEQUENCE | NUMBER | 22 |  |  | N |  |
+| CONSTRAINT_ID | VARCHAR2 | 70 |  |  | N |  |
+| CONSTRAINT_OVID | VARCHAR2 | 36 |  |  | N |  |
+| CONSTRAINT_NAME | VARCHAR2 | 256 |  |  | N |  |
+| TEXT | VARCHAR2 | 4000 |  |  | N |  |
+| TABLE_NAME | VARCHAR2 | 256 |  |  | N |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
+### DMRS_TABLE_INCLUDE_SCRIPTS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| TABLE_ID | VARCHAR2 | 70 |  |  | N |  |
+| TABLE_OVID | VARCHAR2 | 36 |  |  | N |  |
+| TABLE_NAME | VARCHAR2 | 256 |  |  | Y |  |
+| TYPE | VARCHAR2 | 15 |  |  | Y |  |
+| SEQUENCE | NUMBER | 22 |  |  | N |  |
+| TEXT | VARCHAR2 | 4000 |  |  | N |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_TABLES
@@ -2432,47 +2474,6 @@
 | REMOTEOBJECTRLTVSTORAGENAME | VARCHAR2 | 256 |  |  | Y |  |
 | USEDASREMOTEOBJECT | CHAR | 1 |  |  | Y |  |
 
-### DMRS_TABLE_ARCS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| OBJECT_OVID | VARCHAR2 | 36 |  |  | N |  |
-| OBJECT_ID | VARCHAR2 | 70 |  |  | N |  |
-| ARC_NAME | VARCHAR2 | 256 |  |  | N |  |
-| TABLE_OVID | VARCHAR2 | 36 |  |  | N |  |
-| TABLE_ID | VARCHAR2 | 70 |  |  | N |  |
-| MANDATORY | CHAR | 1 |  |  | N |  |
-| DISCRIMINATOR_COLUMN_ID | VARCHAR2 | 70 |  |  | Y |  |
-| MODEL_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| MODEL_OVID | VARCHAR2 | 36 |  |  | N |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
-### DMRS_TABLE_CONSTRAINTS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| TABLE_ID | VARCHAR2 | 70 |  |  | N |  |
-| TABLE_OVID | VARCHAR2 | 36 |  |  | N |  |
-| SEQUENCE | NUMBER | 22 |  |  | N |  |
-| CONSTRAINT_ID | VARCHAR2 | 70 |  |  | N |  |
-| CONSTRAINT_OVID | VARCHAR2 | 36 |  |  | N |  |
-| CONSTRAINT_NAME | VARCHAR2 | 256 |  |  | N |  |
-| TEXT | VARCHAR2 | 4000 |  |  | N |  |
-| TABLE_NAME | VARCHAR2 | 256 |  |  | N |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
-### DMRS_TABLE_INCLUDE_SCRIPTS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| TABLE_ID | VARCHAR2 | 70 |  |  | N |  |
-| TABLE_OVID | VARCHAR2 | 36 |  |  | N |  |
-| TABLE_NAME | VARCHAR2 | 256 |  |  | Y |  |
-| TYPE | VARCHAR2 | 15 |  |  | Y |  |
-| SEQUENCE | NUMBER | 22 |  |  | N |  |
-| TEXT | VARCHAR2 | 4000 |  |  | N |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
 ### DMRS_TASK_PARAMS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -2518,21 +2519,6 @@
 | PHONE_TYPE | VARCHAR2 | 1000 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
-### DMRS_TRANSFORMATIONS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| TRANSFORMATION_ID | VARCHAR2 | 70 |  |  | N |  |
-| TRANSFORMATION_OVID | VARCHAR2 | 36 |  |  | N |  |
-| TRANSFORMATION_NAME | VARCHAR2 | 256 |  |  | N |  |
-| TRANSFORMATION_TASK_ID | VARCHAR2 | 70 |  |  | N |  |
-| TRANSFORMATION_TASK_OVID | VARCHAR2 | 36 |  |  | N |  |
-| TRANSFORMATION_TASK_NAME | VARCHAR2 | 256 |  |  | N |  |
-| FILTER_CONDITION | VARCHAR2 | 4000 |  |  | Y |  |
-| JOIN_CONDITION | VARCHAR2 | 4000 |  |  | Y |  |
-| PRIMARY | CHAR | 1 |  |  | Y |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
 ### DMRS_TRANSFORMATION_FLOWS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -2573,6 +2559,34 @@
 | SYSTEM_OBJECTIVE | VARCHAR2 | 4000 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
+### DMRS_TRANSFORMATIONS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| TRANSFORMATION_ID | VARCHAR2 | 70 |  |  | N |  |
+| TRANSFORMATION_OVID | VARCHAR2 | 36 |  |  | N |  |
+| TRANSFORMATION_NAME | VARCHAR2 | 256 |  |  | N |  |
+| TRANSFORMATION_TASK_ID | VARCHAR2 | 70 |  |  | N |  |
+| TRANSFORMATION_TASK_OVID | VARCHAR2 | 36 |  |  | N |  |
+| TRANSFORMATION_TASK_NAME | VARCHAR2 | 256 |  |  | N |  |
+| FILTER_CONDITION | VARCHAR2 | 4000 |  |  | Y |  |
+| JOIN_CONDITION | VARCHAR2 | 4000 |  |  | Y |  |
+| PRIMARY | CHAR | 1 |  |  | Y |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
+### DMRS_TRANSFORMATION_TASK_INFOS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| TRANSFORMATION_TASK_ID | VARCHAR2 | 70 |  |  | N |  |
+| TRANSFORMATION_TASK_OVID | VARCHAR2 | 36 |  |  | N |  |
+| TRANSFORMATION_TASK_NAME | VARCHAR2 | 256 |  |  | N |  |
+| INFO_STORE_ID | VARCHAR2 | 70 |  |  | N |  |
+| INFO_STORE_OVID | VARCHAR2 | 36 |  |  | N |  |
+| INFO_STORE_NAME | VARCHAR2 | 256 |  |  | N |  |
+| SOURCE_TARGET_FLAG | CHAR | 1 |  |  | Y |  |
+| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
+
 ### DMRS_TRANSFORMATION_TASKS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -2587,19 +2601,6 @@
 | PROCESS_OVID | VARCHAR2 | 36 |  |  | Y |  |
 | PROCESS_NAME | VARCHAR2 | 256 |  |  | Y |  |
 | TOP_LEVEL | CHAR | 1 |  |  | Y |  |
-| DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
-
-### DMRS_TRANSFORMATION_TASK_INFOS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| TRANSFORMATION_TASK_ID | VARCHAR2 | 70 |  |  | N |  |
-| TRANSFORMATION_TASK_OVID | VARCHAR2 | 36 |  |  | N |  |
-| TRANSFORMATION_TASK_NAME | VARCHAR2 | 256 |  |  | N |  |
-| INFO_STORE_ID | VARCHAR2 | 70 |  |  | N |  |
-| INFO_STORE_OVID | VARCHAR2 | 36 |  |  | N |  |
-| INFO_STORE_NAME | VARCHAR2 | 256 |  |  | N |  |
-| SOURCE_TARGET_FLAG | CHAR | 1 |  |  | Y |  |
 | DESIGN_OVID | VARCHAR2 | 36 |  |  | N |  |
 
 ### DMRS_TSDP_POLICIES
@@ -2733,6 +2734,161 @@
 | RESPUESTA_MARCADA | CHAR | 1 |  |  | N |  |
 | ES_CORRECTA | NUMBER | 22 | 1 |  | N |  |
 | FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
+
+### INV_ARCHIVO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_ARCHIVO | NUMBER | 22 |  |  | N |  |
+| AR_TABLA | VARCHAR2 | 100 |  |  | Y |  |
+| AR_ID_TABLA | VARCHAR2 | 100 |  |  | Y |  |
+| AR_TIPO_DOC | VARCHAR2 | 100 |  |  | Y |  |
+| AR_SECUENCIA | NUMBER | 22 | 2 |  | Y |  |
+| AR_TIPO_CONTENIDO | VARCHAR2 | 50 |  |  | Y |  |
+| AR_NOMBRE | VARCHAR2 | 200 |  |  | Y |  |
+| AR_CONTENIDO | BLOB | 4000 |  |  | Y |  |
+| AR_ESTADO | NUMBER | 22 |  |  | Y | 1 |
+| AR_ELIMINADO | NUMBER | 22 |  |  | Y | 0 |
+| AR_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| AR_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
+| AR_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| AR_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| AR_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| AR_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+
+### INV_CATALOGO_BIEN
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_CATALOGO_BIEN | VARCHAR2 | 20 |  |  | N |  |
+| CB_NOMBRE_ITEM | VARCHAR2 | 200 |  |  | Y |  |
+| CB_ID_UNIDAD_MEDIDA | NUMBER | 22 |  |  | Y |  |
+| CB_ESTADO | NUMBER | 22 | 2 |  | Y | 1 |
+| CB_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
+| CB_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| CB_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
+| CB_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| CB_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| CB_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| CB_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+| CB_ID_ORIGEN | NUMBER | 22 | 6 |  | Y |  |
+| CB_ID_TIPO_INVENTARIO | NUMBER | 22 |  |  | Y |  |
+| CB_DIAS_PROXIMO_VENCER | NUMBER | 22 | 3 |  | Y |  |
+
+### INV_ENTRADA_CAB
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_ENTRADA_CAB | NUMBER | 22 |  |  | N |  |
+| EC_ID_UNIDAD_ORGANICA | NUMBER | 22 |  |  | Y |  |
+| EC_FEC_ENTRADA | DATE | 7 |  |  | Y |  |
+| EC_ID_TIPO_DOC | NUMBER | 22 |  |  | Y |  |
+| EC_NUM_DOC | VARCHAR2 | 100 |  |  | Y |  |
+| EC_OBSERVACION | VARCHAR2 | 4000 |  |  | Y |  |
+| EC_ESTADO | NUMBER | 22 |  |  | Y | 1 |
+| EC_ELIMINA | NUMBER | 22 |  |  | Y | 0 |
+| EC_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| EC_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
+| EC_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| EC_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| EC_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| EC_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+| EC_ID_TIPO_MOVIMIENTO | NUMBER | 22 |  |  | Y |  |
+
+### INV_ENTRADA_DET
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_ENTRADA_DET | NUMBER | 22 |  |  | N |  |
+| ED_COD_PRODUCTO | VARCHAR2 | 20 |  |  | Y |  |
+| ED_CANTIDAD | NUMBER | 22 |  |  | Y |  |
+| ED_STOCK | NUMBER | 22 |  |  | Y |  |
+| ED_FEC_VENC | DATE | 7 |  |  | Y |  |
+| ED_ID_TIPO_INVENTARIO | NUMBER | 22 |  |  | Y |  |
+| ED_FEC_ENTRADA | DATE | 7 |  |  | Y |  |
+| ED_OBSERVACION | VARCHAR2 | 4000 |  |  | Y |  |
+| ED_ESTADO | NUMBER | 22 |  |  | Y | 1 |
+| ED_ELIMINADO | NUMBER | 22 | 2 |  | Y | 0 |
+| ED_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| ED_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
+| ED_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| ED_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| ED_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| ED_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+| ED_ID_ENTRADA_CAB | NUMBER | 22 |  |  | Y |  |
+| ED_UNIDAD_MEDIDA | VARCHAR2 | 50 |  |  | Y |  |
+| ED_PRODUCTO | VARCHAR2 | 500 |  |  | Y |  |
+| ED_SALDO | NUMBER | 22 |  |  | Y |  |
+
+### INV_ENTRADA_SALIDA
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_ENTRADA_SALIDA | NUMBER | 22 |  |  | N |  |
+| ES_ID_ENTRADA_DET | NUMBER | 22 |  |  | Y |  |
+| ES_ID_SALIDA_DET | NUMBER | 22 |  |  | Y |  |
+| ES_CANTIDAD | NUMBER | 22 |  |  | Y |  |
+| ES_ESTADO | NUMBER | 22 |  |  | Y | 1 |
+| ES_ELIMINA | NUMBER | 22 | 2 |  | Y | 0 |
+| ES_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| ES_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
+| ES_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| ES_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| ES_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| ES_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+
+### INV_MOV_STOCK
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_MOV_STOCK | NUMBER | 22 |  |  | N |  |
+| MS_ID_ENTRADA | NUMBER | 22 |  |  | Y |  |
+| MS_ID_SALIDA | NUMBER | 22 |  |  | Y |  |
+| MS_CANTIDAD | NUMBER | 22 |  |  | Y |  |
+| MS_ESTADO | NUMBER | 22 |  |  | Y | 1 |
+| MS_ELIMINADO | NUMBER | 22 |  |  | Y | 0 |
+| MS_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| MS_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
+| MS_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| MS_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| MS_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| MS_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+
+### INV_TRASLADO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_TRASLADO | NUMBER | 22 |  |  | N |  |
+| TR_ID_ENTRADA_CAB | NUMBER | 22 |  |  | Y |  |
+| TR_ID_UNIDAD_DESTINO | NUMBER | 22 |  |  | Y |  |
+| TR_ID_CENTRO_DESTINO | NUMBER | 22 |  |  | Y |  |
+| TR_OBSERVACION | VARCHAR2 | 4000 |  |  | Y |  |
+| TR_ESTADO | NUMBER | 22 |  |  | Y | 1 |
+| TR_ELIMINADO | NUMBER | 22 | 2 |  | Y | 0 |
+| TR_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| TR_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
+| TR_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| TR_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| TR_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| TR_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+
+### INV_UNIDAD_MEDIDA
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_UNIDAD_MEDIDA | VARCHAR2 | 20 |  |  | N |  |
+| UM_NOMBRE | VARCHAR2 | 100 |  |  | Y |  |
+| UM_ABREVIATURA | VARCHAR2 | 50 |  |  | Y |  |
+| UM_ESTADO | NUMBER | 22 |  |  | Y | 1 |
+| UM_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
+| UM_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| UM_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
+| UM_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| UM_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| UM_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| UM_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+| UM_ID_ORIGEN | NUMBER | 22 | 6 |  | Y |  |
+| UM_ORDEN | NUMBER | 22 | 3 |  | Y |  |
 
 ### INV2_EQUIPO
 
@@ -3112,161 +3268,6 @@
 | RB_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
 | RB_ID_TIPO_TRABAJADOR | NUMBER | 22 |  |  | Y |  |
 
-### INV_ARCHIVO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_ARCHIVO | NUMBER | 22 |  |  | N |  |
-| AR_TABLA | VARCHAR2 | 100 |  |  | Y |  |
-| AR_ID_TABLA | VARCHAR2 | 100 |  |  | Y |  |
-| AR_TIPO_DOC | VARCHAR2 | 100 |  |  | Y |  |
-| AR_SECUENCIA | NUMBER | 22 | 2 |  | Y |  |
-| AR_TIPO_CONTENIDO | VARCHAR2 | 50 |  |  | Y |  |
-| AR_NOMBRE | VARCHAR2 | 200 |  |  | Y |  |
-| AR_CONTENIDO | BLOB | 4000 |  |  | Y |  |
-| AR_ESTADO | NUMBER | 22 |  |  | Y | 1 |
-| AR_ELIMINADO | NUMBER | 22 |  |  | Y | 0 |
-| AR_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-| AR_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
-| AR_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
-| AR_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-| AR_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
-| AR_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
-
-### INV_CATALOGO_BIEN
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_CATALOGO_BIEN | VARCHAR2 | 20 |  |  | N |  |
-| CB_NOMBRE_ITEM | VARCHAR2 | 200 |  |  | Y |  |
-| CB_ID_UNIDAD_MEDIDA | NUMBER | 22 |  |  | Y |  |
-| CB_ESTADO | NUMBER | 22 | 2 |  | Y | 1 |
-| CB_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
-| CB_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-| CB_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
-| CB_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
-| CB_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-| CB_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
-| CB_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
-| CB_ID_ORIGEN | NUMBER | 22 | 6 |  | Y |  |
-| CB_ID_TIPO_INVENTARIO | NUMBER | 22 |  |  | Y |  |
-| CB_DIAS_PROXIMO_VENCER | NUMBER | 22 | 3 |  | Y |  |
-
-### INV_ENTRADA_CAB
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_ENTRADA_CAB | NUMBER | 22 |  |  | N |  |
-| EC_ID_UNIDAD_ORGANICA | NUMBER | 22 |  |  | Y |  |
-| EC_FEC_ENTRADA | DATE | 7 |  |  | Y |  |
-| EC_ID_TIPO_DOC | NUMBER | 22 |  |  | Y |  |
-| EC_NUM_DOC | VARCHAR2 | 100 |  |  | Y |  |
-| EC_OBSERVACION | VARCHAR2 | 4000 |  |  | Y |  |
-| EC_ESTADO | NUMBER | 22 |  |  | Y | 1 |
-| EC_ELIMINA | NUMBER | 22 |  |  | Y | 0 |
-| EC_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-| EC_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
-| EC_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
-| EC_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-| EC_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
-| EC_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
-| EC_ID_TIPO_MOVIMIENTO | NUMBER | 22 |  |  | Y |  |
-
-### INV_ENTRADA_DET
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_ENTRADA_DET | NUMBER | 22 |  |  | N |  |
-| ED_COD_PRODUCTO | VARCHAR2 | 20 |  |  | Y |  |
-| ED_CANTIDAD | NUMBER | 22 |  |  | Y |  |
-| ED_STOCK | NUMBER | 22 |  |  | Y |  |
-| ED_FEC_VENC | DATE | 7 |  |  | Y |  |
-| ED_ID_TIPO_INVENTARIO | NUMBER | 22 |  |  | Y |  |
-| ED_FEC_ENTRADA | DATE | 7 |  |  | Y |  |
-| ED_OBSERVACION | VARCHAR2 | 4000 |  |  | Y |  |
-| ED_ESTADO | NUMBER | 22 |  |  | Y | 1 |
-| ED_ELIMINADO | NUMBER | 22 | 2 |  | Y | 0 |
-| ED_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-| ED_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
-| ED_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
-| ED_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-| ED_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
-| ED_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
-| ED_ID_ENTRADA_CAB | NUMBER | 22 |  |  | Y |  |
-| ED_UNIDAD_MEDIDA | VARCHAR2 | 50 |  |  | Y |  |
-| ED_PRODUCTO | VARCHAR2 | 500 |  |  | Y |  |
-| ED_SALDO | NUMBER | 22 |  |  | Y |  |
-
-### INV_ENTRADA_SALIDA
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_ENTRADA_SALIDA | NUMBER | 22 |  |  | N |  |
-| ES_ID_ENTRADA_DET | NUMBER | 22 |  |  | Y |  |
-| ES_ID_SALIDA_DET | NUMBER | 22 |  |  | Y |  |
-| ES_CANTIDAD | NUMBER | 22 |  |  | Y |  |
-| ES_ESTADO | NUMBER | 22 |  |  | Y | 1 |
-| ES_ELIMINA | NUMBER | 22 | 2 |  | Y | 0 |
-| ES_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-| ES_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
-| ES_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
-| ES_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-| ES_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
-| ES_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
-
-### INV_MOV_STOCK
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_MOV_STOCK | NUMBER | 22 |  |  | N |  |
-| MS_ID_ENTRADA | NUMBER | 22 |  |  | Y |  |
-| MS_ID_SALIDA | NUMBER | 22 |  |  | Y |  |
-| MS_CANTIDAD | NUMBER | 22 |  |  | Y |  |
-| MS_ESTADO | NUMBER | 22 |  |  | Y | 1 |
-| MS_ELIMINADO | NUMBER | 22 |  |  | Y | 0 |
-| MS_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-| MS_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
-| MS_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
-| MS_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-| MS_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
-| MS_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
-
-### INV_TRASLADO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_TRASLADO | NUMBER | 22 |  |  | N |  |
-| TR_ID_ENTRADA_CAB | NUMBER | 22 |  |  | Y |  |
-| TR_ID_UNIDAD_DESTINO | NUMBER | 22 |  |  | Y |  |
-| TR_ID_CENTRO_DESTINO | NUMBER | 22 |  |  | Y |  |
-| TR_OBSERVACION | VARCHAR2 | 4000 |  |  | Y |  |
-| TR_ESTADO | NUMBER | 22 |  |  | Y | 1 |
-| TR_ELIMINADO | NUMBER | 22 | 2 |  | Y | 0 |
-| TR_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-| TR_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
-| TR_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
-| TR_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-| TR_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
-| TR_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
-
-### INV_UNIDAD_MEDIDA
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_UNIDAD_MEDIDA | VARCHAR2 | 20 |  |  | N |  |
-| UM_NOMBRE | VARCHAR2 | 100 |  |  | Y |  |
-| UM_ABREVIATURA | VARCHAR2 | 50 |  |  | Y |  |
-| UM_ESTADO | NUMBER | 22 |  |  | Y | 1 |
-| UM_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
-| UM_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-| UM_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
-| UM_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
-| UM_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-| UM_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
-| UM_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
-| UM_ID_ORIGEN | NUMBER | 22 | 6 |  | Y |  |
-| UM_ORDEN | NUMBER | 22 | 3 |  | Y |  |
-
 ### LOG_ARCHIVO
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -3529,29 +3530,6 @@
 | ED_NUM_REG_SANITARIO | VARCHAR2 | 30 |  |  | Y |  |
 | ED_COD_BIEN_SERV | VARCHAR2 | 12 |  |  | Y |  |
 
-### LOG_DON_REPRESENTANTE_LEGAL
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_REPRESENTANTE_LEGAL | NUMBER | 22 |  |  | N |  |
-| RL_ID_ENTRADA_CAB | NUMBER | 22 |  |  | Y |  |
-| RL_ID_TIPO_DOCUMENTO | NUMBER | 22 |  |  | Y |  |
-| RL_NRO_DOCUMENTO | VARCHAR2 | 20 |  |  | Y |  |
-| RL_NOMBRES | VARCHAR2 | 50 |  |  | Y |  |
-| RL_PRIMER_APELLIDO | VARCHAR2 | 50 |  |  | Y |  |
-| RL_SEGUNDO_APELLIDO | VARCHAR2 | 50 |  |  | Y |  |
-| RL_TELEFONO | VARCHAR2 | 11 |  |  | Y |  |
-| RL_CORREO | VARCHAR2 | 30 |  |  | Y |  |
-| RL_ESTADO | NUMBER | 22 |  |  | Y | 1 |
-| RL_ELIMINADO | NUMBER | 22 |  |  | Y | 0 |
-| RL_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-| RL_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
-| RL_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
-| RL_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-| RL_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
-| RL_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
-| RL_ID_SEXO | NUMBER | 22 | 6 |  | Y |  |
-
 ### LOG_DON_REP_INABIF
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -3579,6 +3557,202 @@
 | RI_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
 | RI_CARGO_FIRMA | VARCHAR2 | 100 |  |  | Y |  |
 | RI_ORDEN | NUMBER | 22 | 1 |  | Y |  |
+
+### LOG_DON_REPRESENTANTE_LEGAL
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_REPRESENTANTE_LEGAL | NUMBER | 22 |  |  | N |  |
+| RL_ID_ENTRADA_CAB | NUMBER | 22 |  |  | Y |  |
+| RL_ID_TIPO_DOCUMENTO | NUMBER | 22 |  |  | Y |  |
+| RL_NRO_DOCUMENTO | VARCHAR2 | 20 |  |  | Y |  |
+| RL_NOMBRES | VARCHAR2 | 50 |  |  | Y |  |
+| RL_PRIMER_APELLIDO | VARCHAR2 | 50 |  |  | Y |  |
+| RL_SEGUNDO_APELLIDO | VARCHAR2 | 50 |  |  | Y |  |
+| RL_TELEFONO | VARCHAR2 | 11 |  |  | Y |  |
+| RL_CORREO | VARCHAR2 | 30 |  |  | Y |  |
+| RL_ESTADO | NUMBER | 22 |  |  | Y | 1 |
+| RL_ELIMINADO | NUMBER | 22 |  |  | Y | 0 |
+| RL_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| RL_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
+| RL_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| RL_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| RL_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| RL_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+| RL_ID_SEXO | NUMBER | 22 | 6 |  | Y |  |
+
+### LOG_EXT_CATALOGO_BIEN_SERV_ORIGINAL
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_CATALOGO_BIEN_SERV_ORIGINAL | VARCHAR2 | 20 |  |  | N |  |
+| CBS_TIPO_BIEN | VARCHAR2 | 2 |  |  | Y |  |
+| CBS_NOMBRE_ITEM | VARCHAR2 | 500 |  |  | Y |  |
+| CBS_ID_CATEGORIA_BIEN | NUMBER | 22 |  |  | Y |  |
+| CBS_ID_UNIDAD_MEDIDA | NUMBER | 22 |  |  | Y |  |
+| CBS_ID_ORIGEN | NUMBER | 22 |  |  | Y |  |
+| CBS_ALERTA_DIAS_PROXIMO_VENCER | NUMBER | 22 | 2 |  | Y |  |
+| CBS_ALERTA_STOCK_MIN | NUMBER | 22 | 4 |  | Y |  |
+| CBS_OBSERVACION | VARCHAR2 | 2000 |  |  | Y |  |
+| CBS_ESTADO | NUMBER | 22 | 2 |  | Y | 1 |
+| CBS_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
+| CBS_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| CBS_FEC_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
+| CBS_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| CBS_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| CBS_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| CBS_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+
+### LOG_EXT_CATEGORIA_BIEN
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_CATEGORIA_BIEN | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_92759".nextval |
+| CB_NOMBRE | VARCHAR2 | 100 |  |  | Y |  |
+| CB_DESCRIPCIÓN | VARCHAR2 | 500 |  |  | Y |  |
+| CB_ALERTA_DIAS_PROXIMO_VENCER | NUMBER | 22 | 2 |  | Y |  |
+| CB_ALERTA_STOCK_MIN | NUMBER | 22 | 4 |  | Y |  |
+| CB_OBSERVACION | VARCHAR2 | 2000 |  |  | Y |  |
+| CB_ESTADO | NUMBER | 22 | 2 |  | Y | 1 |
+| CB_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
+| CB_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| CB_FEC_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
+| CB_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| CB_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| CB_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| CB_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+
+### LOG_EXT_CONTRATO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_CONTRATO | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_92308".nextval |
+| CO_ANO_EJE | VARCHAR2 | 4 |  |  | Y |  |
+| CO_TIPO_BIEN | VARCHAR2 | 1 |  |  | Y |  |
+| CO_TIPO_CONTRATO | CHAR | 2 |  |  | Y |  |
+| CO_NRO_CONTRATO | NUMBER | 22 | 5 |  | Y |  |
+| CO_SEC_CONTRATO | VARCHAR2 | 10 |  |  | Y |  |
+| CO_ID_CONTRATO_SIGA | VARCHAR2 | 8 |  |  | Y |  |
+| CO_NRO_DOCUMENTO | VARCHAR2 | 50 |  |  | Y |  |
+| CO_ESPEC_TECNICAS | VARCHAR2 | 250 |  |  | Y |  |
+| CO_FECHA_INICIAL | DATE | 7 |  |  | Y |  |
+| CO_FECHA_FINAL | DATE | 7 |  |  | Y |  |
+| CO_MONTO | NUMBER | 22 |  |  | Y |  |
+| CO_PROVEEDOR_SIGA | NUMBER | 22 | 5 |  | Y |  |
+| CO_RUC_PROVEEDOR | VARCHAR2 | 11 |  |  | Y |  |
+| CO_NOM_PROVEEDOR | VARCHAR2 | 150 |  |  | Y |  |
+| CO_ANO_PROCESO | VARCHAR2 | 4 |  |  | Y |  |
+| CO_ID_PROCESO | VARCHAR2 | 8 |  |  | Y |  |
+| CO_TIPO_PROCESO | VARCHAR2 | 4 |  |  | Y |  |
+| CO_DESC_PROCESO | VARCHAR2 | 50 |  |  | Y |  |
+| CO_NRO_ITEMS | NUMBER | 22 | 5 |  | Y |  |
+| CO_OBSERVACION | VARCHAR2 | 2000 |  |  | Y |  |
+| CO_ESTADO | NUMBER | 22 | 2 |  | Y | 1 |
+| CO_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
+| CO_USU_REGISTRA_SIGA | VARCHAR2 | 30 |  |  | Y |  |
+| CO_FEC_REGISTRA_SIGA | DATE | 7 |  |  | Y |  |
+| CO_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| CO_FEC_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
+| CO_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| CO_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| CO_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| CO_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+
+### LOG_EXT_CONTRATO_DET
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_CONTRATO_DET | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_92311".nextval |
+| CD_ID_CONTRATO | NUMBER | 22 |  |  | Y |  |
+| CD_NRO_ITEM | VARCHAR2 | 13 |  |  | Y |  |
+| CD_CODIGO_BIEN | VARCHAR2 | 13 |  |  | Y |  |
+| CD_NOM_BIEN | VARCHAR2 | 200 |  |  | Y |  |
+| CD_CANTIDAD | NUMBER | 22 |  |  | Y |  |
+| CD_PRECIO_UNI | NUMBER | 22 |  |  | Y |  |
+| CD_PRECIO_TOTAL | NUMBER | 22 |  |  | Y |  |
+| CD_STOCK | NUMBER | 22 |  |  | Y |  |
+| CD_STOCK_INICIAL | NUMBER | 22 |  |  | Y |  |
+| CD_FEC_VENC | DATE | 7 |  |  | Y |  |
+| CD_NRO_LOTE | NUMBER | 22 | 4 |  | Y |  |
+| CD_TIPO_MARCA_SIGA | VARCHAR2 | 1 |  |  | Y |  |
+| CD_MARCA_SIGA | NUMBER | 22 | 5 |  | Y |  |
+| CD_NOM_MARCA | VARCHAR2 | 250 |  |  | Y |  |
+| CD_UNIDAD_MEDIDA_SIGA | NUMBER | 22 | 3 |  | Y |  |
+| CD_DESC_UNIDAD_MEDIDA | VARCHAR2 | 200 |  |  | Y |  |
+| CD_NRO_CENTROS_ASIG | NUMBER | 22 | 5 |  | Y | 0 |
+| CD_OBSERVACION | VARCHAR2 | 2000 |  |  | Y |  |
+| CD_ESTADO | NUMBER | 22 | 2 |  | Y | 1 |
+| CD_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
+| CD_USU_SIGA_REGISTRA | VARCHAR2 | 30 |  |  | Y |  |
+| CD_FEC_SIGA_REGISTRA | DATE | 7 |  |  | Y |  |
+| CD_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| CD_FEC_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
+| CD_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| CD_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| CD_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| CD_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+
+### LOG_EXT_CONTRATO_DET_ASIG
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_CONTRATO_DET_ASIG | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_92314".nextval |
+| DA_ID_CONTRATO_DET | NUMBER | 22 |  |  | Y |  |
+| DA_ID_UNIDAD_ORGANICA | NUMBER | 22 |  |  | Y |  |
+| DA_CANTIDAD | NUMBER | 22 |  |  | Y |  |
+| DA_STOCK | NUMBER | 22 |  |  | Y |  |
+| DA_STOCK_INICIAL | NUMBER | 22 |  |  | Y |  |
+| DA_OBSERVACION | VARCHAR2 | 2000 |  |  | Y |  |
+| DA_ESTADO | NUMBER | 22 | 2 |  | Y | 1 |
+| DA_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
+| DA_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| DA_FEC_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
+| DA_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| DA_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| DA_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| DA_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+| DA_USU_CIERRA_ASIG | NUMBER | 22 |  |  | Y |  |
+| DA_FEC_CIERRA_ASIG | DATE | 7 |  |  | Y |  |
+
+### LOG_EXT_PEDIDO_DET_UNIDAD
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_PEDIDO_DET_UNIDAD | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_93745".nextval |
+| PD_ID_PEDIDO_UNIDAD | NUMBER | 22 |  |  | Y |  |
+| PD_CODIGO_BIEN | VARCHAR2 | 13 |  |  | Y |  |
+| PD_CANTIDAD | NUMBER | 22 |  |  | Y |  |
+| PD_OBSERVACION | VARCHAR2 | 2000 |  |  | Y |  |
+| PD_ESTADO | NUMBER | 22 | 2 |  | Y | 1 |
+| PD_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
+| PD_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| PD_FEC_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
+| PD_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| PD_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| PD_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| PD_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+
+### LOG_EXT_PEDIDO_UNIDAD
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_PEDIDO_UNIDAD | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_93742".nextval |
+| PU_NRO_PEDIDO | VARCHAR2 | 30 |  |  | Y |  |
+| PU_ID_UNIDAD_ORGANICA | NUMBER | 22 | 2 |  | Y |  |
+| PU_ID_PERIODICIDAD | NUMBER | 22 | 6 |  | Y |  |
+| PU_FEC_INI_CONSUMO | DATE | 7 |  |  | Y |  |
+| PU_FEC_FIN_CONSUMO | DATE | 7 |  |  | Y |  |
+| PU_OBSERVACION | VARCHAR2 | 2000 |  |  | Y |  |
+| PU_ESTADO | NUMBER | 22 | 2 |  | Y | 1 |
+| PU_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
+| PU_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| PU_FEC_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
+| PU_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| PU_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| PU_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| PU_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+| PU_USU_SOLICITA | NUMBER | 22 |  |  | Y |  |
+| PU_FEC_SOLICITA | DATE | 7 |  |  | Y |  |
 
 ### LOG_FORMATO_DOC
 
@@ -4214,7 +4388,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_INCIDENTE | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_167300".nextval |
+| ID_INCIDENTE | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83453".nextval |
 | INC_ANIO | NUMBER | 22 |  |  | N |  |
 | INC_MES | NUMBER | 22 |  |  | N |  |
 | INC_NUMERO | NUMBER | 22 |  |  | N |  |
@@ -4665,6 +4839,13 @@
 | ORIGEN | VARCHAR2 | 21 |  |  | Y |  |
 | ESTADO_REMITIDO | VARCHAR2 | 30 |  |  | Y |  |
 
+### N_DOC_UBIGEO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| N_DOC | VARCHAR2 | 15 |  |  | Y |  |
+| UBIGEO | VARCHAR2 | 8 |  |  | Y |  |
+
 ### NOT_NOTIFICACION
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -4681,13 +4862,6 @@
 | NOT_FECREGISTRA | DATE | 7 |  |  | N |  |
 | NOT_USUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
 | NOT_FECACTUALIZA | DATE | 7 |  |  | Y |  |
-
-### N_DOC_UBIGEO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| N_DOC | VARCHAR2 | 15 |  |  | Y |  |
-| UBIGEO | VARCHAR2 | 8 |  |  | Y |  |
 
 ### PPTO_META
 
@@ -4976,7 +5150,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_ALIADO | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_361418".nextval |
+| ID_ALIADO | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83129".nextval |
 | ALI_NOMBRE_RAZON_SOCIAL | VARCHAR2 | 300 |  |  | Y |  |
 | ALI_ID_TIPO_DOCUMENTO | NUMBER | 22 |  |  | Y |  |
 | ALI_NRO_DOCUMENTO | VARCHAR2 | 20 |  |  | Y |  |
@@ -5019,7 +5193,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_ARCHIVO | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_394664".nextval |
+| ID_ARCHIVO | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_82750".nextval |
 | ARC_ENTIDAD | VARCHAR2 | 100 |  |  | N |  |
 | ARC_ID_ENTIDAD | NUMBER | 22 |  |  | Y |  |
 | ARC_ID_ENTIDAD_PADRE | NUMBER | 22 |  |  | Y |  |
@@ -5063,7 +5237,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_FORMULARIO | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_364621".nextval |
+| ID_FORMULARIO | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83579".nextval |
 | FORM_NOMBRE | VARCHAR2 | 500 |  |  | Y |  |
 | FORM_EMPRESA | VARCHAR2 | 500 |  |  | Y |  |
 | FORM_RUC | NUMBER | 22 |  |  | Y |  |
@@ -5084,7 +5258,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_ACTIVIDAD | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_372295".nextval |
+| ID_ACTIVIDAD | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_82948".nextval |
 | GA_SECCION | VARCHAR2 | 100 |  |  | Y |  |
 | GA_TITULO | VARCHAR2 | 100 |  |  | Y |  |
 | GA_TITULO_NORMALIZADO | VARCHAR2 | 200 |  |  | Y |  |
@@ -5105,7 +5279,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_INICIATIVA | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_370269".nextval |
+| ID_INICIATIVA | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83326".nextval |
 | INI_NOMBRE | VARCHAR2 | 300 |  |  | Y |  |
 | INI_SUBTITULO | VARCHAR2 | 100 |  |  | Y |  |
 | INI_DESCRIPCION_1 | VARCHAR2 | 500 |  |  | Y |  |
@@ -5128,7 +5302,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_INIC_DETALLE | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_370272".nextval |
+| ID_INIC_DETALLE | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83518".nextval |
 | ID_INICIATIVA | NUMBER | 22 |  |  | N |  |
 | DET_NOMBRE | VARCHAR2 | 300 |  |  | Y |  |
 | DET_DESCRIPCION_1 | VARCHAR2 | 500 |  |  | Y |  |
@@ -5148,7 +5322,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_SERVICIO | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_361402".nextval |
+| ID_SERVICIO | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_84025".nextval |
 | SER_NOMBRE_LARGO | VARCHAR2 | 500 |  |  | Y |  |
 | SER_NOMBRE_CORTO | VARCHAR2 | 150 |  |  | Y |  |
 | SER_DESCRIPCION | VARCHAR2 | 1000 |  |  | Y |  |
@@ -5182,7 +5356,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_INTERVENCION | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_361413".nextval |
+| ID_INTERVENCION | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_84035".nextval |
 | STI_ID_SERVICIO | NUMBER | 22 |  |  | N |  |
 | STI_TIPO | VARCHAR2 | 50 |  |  | Y |  |
 | STI_NOMBRE | VARCHAR2 | 200 |  |  | N |  |
@@ -5202,7 +5376,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_TESTIMONIO | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_364624".nextval |
+| ID_TESTIMONIO | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_84039".nextval |
 | ID_SERVICIO | NUMBER | 22 |  |  | N |  |
 | TTV_NOMBRE_SERVICIO | VARCHAR2 | 500 |  |  | Y |  |
 | TTV_NOMBRE_CORTO_SERVICIO | VARCHAR2 | 500 |  |  | Y |  |
@@ -5231,7 +5405,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_VISITA | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_378037".nextval |
+| ID_VISITA | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83305".nextval |
 | VP_PAGINA | VARCHAR2 | 100 |  |  | Y |  |
 | VP_RUTA | VARCHAR2 | 250 |  |  | Y |  |
 | VP_EVENTO | VARCHAR2 | 60 |  |  | Y |  |
@@ -6089,6 +6263,59 @@
 | EA_DESCRIPCION | VARCHAR2 | 500 |  |  | Y |  |
 | EA_COD_COLOR | VARCHAR2 | 9 |  |  | Y |  |
 
+### RH_EVAL_DETALLE
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDEVAL_DETALLE | NUMBER | 22 | 11 |  | N |  |
+| ED_IDEVALUACION | NUMBER | 22 | 11 |  | Y |  |
+| ED_TIPO_EVALUACION | NUMBER | 22 | 11 |  | Y |  |
+| ED_IDEVAL_PUNTAJE | NUMBER | 22 | 11 |  | Y |  |
+| ED_VALOR | NUMBER | 22 | 6 | 2 | Y |  |
+| ED_ESTADO | NUMBER | 22 | 1 |  | Y |  |
+| ED_ELIMINADO | NUMBER | 22 | 1 |  | Y |  |
+| ED_USUREGISTRA | NUMBER | 22 | 6 |  | Y |  |
+| ED_FECREGISTRA | DATE | 7 |  |  | Y |  |
+| ED_USUACTUALIZA | NUMBER | 22 | 6 |  | Y |  |
+| ED_FECACTUALIZA | DATE | 7 |  |  | Y |  |
+| ED_USUELIMINA | NUMBER | 22 | 6 |  | Y |  |
+| ED_FECELIMINA | DATE | 7 |  |  | Y |  |
+| ED_DATOSMYSQL | VARCHAR2 | 500 |  |  | Y |  |
+| ED_VALOR2 | NUMBER | 22 | 6 | 2 | Y |  |
+
+### RH_EVAL_PUNTAJE
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDEVAL_PUNTAJE | NUMBER | 22 | 4 |  | Y |  |
+| EP_NIVELEDUCATIVO | NUMBER | 22 | 1 |  | Y |  |
+| EP_TIPO_EVALUACION | NUMBER | 22 | 2 |  | Y |  |
+| EP_IDCONCEPTO | NUMBER | 22 | 11 |  | Y |  |
+| EP_VALOR | NUMBER | 22 | 6 | 2 | Y | 2 |
+| EP_ORDENGRUPO | NUMBER | 22 | 2 |  | Y |  |
+| EP_ORDENINTERNO | NUMBER | 22 | 2 |  | Y |  |
+| EP_ESTADO | NUMBER | 22 | 1 |  | Y |  |
+| EP_ELIMINADO | NUMBER | 22 | 1 |  | Y |  |
+| EP_USUCREA | NUMBER | 22 | 6 |  | Y |  |
+| EP_FECREGISTRA | DATE | 7 |  |  | Y |  |
+| EP_USUACTUALIZA | NUMBER | 22 | 6 |  | Y |  |
+| EP_FECACTUALIZA | DATE | 7 |  |  | Y |  |
+| EP_USUELIMINA | NUMBER | 22 | 6 |  | Y |  |
+| EP_FECELIMINA | DATE | 7 |  |  | Y |  |
+| EP_VALOR2 | NUMBER | 22 | 6 | 2 | Y |  |
+| EP_VALOR_3 | NUMBER | 22 |  |  | Y |  |
+
+### RH_EVAL_TERMINOS_ACEPTADOS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_TERMINO | NUMBER | 22 |  |  | N |  |
+| IDEVALUACION | NUMBER | 22 |  |  | N |  |
+| FECHA_ACEPTACION | DATE | 7 |  |  | N | SYSDATE |
+| IP_ACEPTACION | VARCHAR2 | 50 |  |  | Y |  |
+| USER_AGENT | VARCHAR2 | 300 |  |  | Y |  |
+| VERSION_TERMINOS | VARCHAR2 | 20 |  |  | Y |  |
+
 ### RH_EVALUACION
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -6144,59 +6371,6 @@
 | EV_FLG_BON_DISCAPACIDAD | NUMBER | 22 | 1 |  | Y |  |
 | EV_FLG_BON_DEP_CALIF | NUMBER | 22 | 1 |  | Y |  |
 | EV_HISTORIAL | VARCHAR2 | 2000 |  |  | Y |  |
-
-### RH_EVAL_DETALLE
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDEVAL_DETALLE | NUMBER | 22 | 11 |  | N |  |
-| ED_IDEVALUACION | NUMBER | 22 | 11 |  | Y |  |
-| ED_TIPO_EVALUACION | NUMBER | 22 | 11 |  | Y |  |
-| ED_IDEVAL_PUNTAJE | NUMBER | 22 | 11 |  | Y |  |
-| ED_VALOR | NUMBER | 22 | 6 | 2 | Y |  |
-| ED_ESTADO | NUMBER | 22 | 1 |  | Y |  |
-| ED_ELIMINADO | NUMBER | 22 | 1 |  | Y |  |
-| ED_USUREGISTRA | NUMBER | 22 | 6 |  | Y |  |
-| ED_FECREGISTRA | DATE | 7 |  |  | Y |  |
-| ED_USUACTUALIZA | NUMBER | 22 | 6 |  | Y |  |
-| ED_FECACTUALIZA | DATE | 7 |  |  | Y |  |
-| ED_USUELIMINA | NUMBER | 22 | 6 |  | Y |  |
-| ED_FECELIMINA | DATE | 7 |  |  | Y |  |
-| ED_DATOSMYSQL | VARCHAR2 | 500 |  |  | Y |  |
-| ED_VALOR2 | NUMBER | 22 | 6 | 2 | Y |  |
-
-### RH_EVAL_PUNTAJE
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDEVAL_PUNTAJE | NUMBER | 22 | 4 |  | Y |  |
-| EP_NIVELEDUCATIVO | NUMBER | 22 | 1 |  | Y |  |
-| EP_TIPO_EVALUACION | NUMBER | 22 | 2 |  | Y |  |
-| EP_IDCONCEPTO | NUMBER | 22 | 11 |  | Y |  |
-| EP_VALOR | NUMBER | 22 | 6 | 2 | Y | 2 |
-| EP_ORDENGRUPO | NUMBER | 22 | 2 |  | Y |  |
-| EP_ORDENINTERNO | NUMBER | 22 | 2 |  | Y |  |
-| EP_ESTADO | NUMBER | 22 | 1 |  | Y |  |
-| EP_ELIMINADO | NUMBER | 22 | 1 |  | Y |  |
-| EP_USUCREA | NUMBER | 22 | 6 |  | Y |  |
-| EP_FECREGISTRA | DATE | 7 |  |  | Y |  |
-| EP_USUACTUALIZA | NUMBER | 22 | 6 |  | Y |  |
-| EP_FECACTUALIZA | DATE | 7 |  |  | Y |  |
-| EP_USUELIMINA | NUMBER | 22 | 6 |  | Y |  |
-| EP_FECELIMINA | DATE | 7 |  |  | Y |  |
-| EP_VALOR2 | NUMBER | 22 | 6 | 2 | Y |  |
-| EP_VALOR_3 | NUMBER | 22 |  |  | Y |  |
-
-### RH_EVAL_TERMINOS_ACEPTADOS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_TERMINO | NUMBER | 22 |  |  | N |  |
-| IDEVALUACION | NUMBER | 22 |  |  | N |  |
-| FECHA_ACEPTACION | DATE | 7 |  |  | N | SYSDATE |
-| IP_ACEPTACION | VARCHAR2 | 50 |  |  | Y |  |
-| USER_AGENT | VARCHAR2 | 300 |  |  | Y |  |
-| VERSION_TERMINOS | VARCHAR2 | 20 |  |  | Y |  |
 
 ### RH_EXPERIENCIA_LABORAL
 
@@ -7113,6 +7287,7 @@
 | PF_FEC_AUTORIZA | DATE | 7 |  |  | Y |  |
 | PF_USU_RECHAZA | NUMBER | 22 | 11 |  | Y |  |
 | PF_FEC_RECHAZA | DATE | 7 |  |  | Y |  |
+| PF_ID_SALIDA | NUMBER | 22 |  |  | Y |  |
 
 ### RH_POS_CONVOCATORIA
 
@@ -7408,6 +7583,19 @@
 | TIPO_ACOMP | NUMBER | 22 | 1 |  | Y |  |
 | RDE_INI | VARCHAR2 | 15 |  |  | Y |  |
 
+### SAE_ACT_DATOS_202306
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ADMINISTRADOR | NUMBER | 22 |  |  | Y |  |
+| UBIGEO | VARCHAR2 | 6 |  |  | Y |  |
+| DIRECCION_N | VARCHAR2 | 200 |  |  | Y |  |
+| REFERENCIA_N | VARCHAR2 | 200 |  |  | Y |  |
+| TEL_1_N | VARCHAR2 | 20 |  |  | Y |  |
+| TEL_2_N | VARCHAR2 | 20 |  |  | Y |  |
+| CORREO_N | VARCHAR2 | 50 |  |  | Y |  |
+| CENTRO_POB_N | VARCHAR2 | 50 |  |  | Y |  |
+
 ### SAE_ACTUALIZACION_DATOS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -7454,19 +7642,6 @@
 | ACD_NUM_EXP_PADRON_BCKP | VARCHAR2 | 17 |  |  | Y |  |
 | ACD_FEC_CIERRE | DATE | 7 |  |  | Y |  |
 | ACD_PARA_ACTUALIZACION | NUMBER | 22 |  |  | Y |  |
-
-### SAE_ACT_DATOS_202306
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ADMINISTRADOR | NUMBER | 22 |  |  | Y |  |
-| UBIGEO | VARCHAR2 | 6 |  |  | Y |  |
-| DIRECCION_N | VARCHAR2 | 200 |  |  | Y |  |
-| REFERENCIA_N | VARCHAR2 | 200 |  |  | Y |  |
-| TEL_1_N | VARCHAR2 | 20 |  |  | Y |  |
-| TEL_2_N | VARCHAR2 | 20 |  |  | Y |  |
-| CORREO_N | VARCHAR2 | 50 |  |  | Y |  |
-| CENTRO_POB_N | VARCHAR2 | 50 |  |  | Y |  |
 
 ### SAE_ADMIN_PRIORIZADO
 
@@ -7561,7 +7736,7 @@
 | SAA_SECUENCIA | NUMBER | 22 |  |  | Y |  |
 | SAA_TIPO_CONTENIDO | VARCHAR2 | 100 |  |  | N |  |
 | SAA_NOMBRE | VARCHAR2 | 260 |  |  | N |  |
-| SAA_CONTENIDO | BLOB | 4000 |  |  | N |  |
+| SAA_CONTENIDO | BLOB | 4000 |  |  | N | NULL |
 | SAA_ESTADO | NUMBER | 22 |  |  | N | 1 |
 | SAA_FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
 | SAA_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
@@ -7581,7 +7756,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_ASIGNACION_TERR | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_184440".nextval |
+| ID_ASIGNACION_TERR | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_82881".nextval |
 | ATE_ASIGNADO | NUMBER | 22 |  |  | N |  |
 | ATE_TIPO | NUMBER | 22 |  |  | N |  |
 | ATE_UBIGEO | CHAR | 6 |  |  | N |  |
@@ -7599,6 +7774,48 @@
 | DNI | VARCHAR2 | 10 |  |  | N |  |
 | ID_USU | NUMBER | 22 |  |  | N |  |
 | VERSION | NUMBER | 22 |  |  | Y |  |
+
+### SAE_ASIS_ADMINISTRADOR
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DNI_ADM | VARCHAR2 | 26 |  |  | Y |  |
+| APE_PAT_ADM | VARCHAR2 | 50 |  |  | Y |  |
+| APE_MAT_ADM | VARCHAR2 | 50 |  |  | Y |  |
+| NOMBRES_ADM | VARCHAR2 | 50 |  |  | Y |  |
+| CANT_ASIS | NUMBER | 22 | 38 |  | Y |  |
+| ASISTENCIA_ADM | NUMBER | 22 |  |  | Y | 0 |
+| SEXO_ADM | VARCHAR2 | 20 |  |  | Y |  |
+| ADM_FECHA_HORA_ACT | DATE | 7 |  |  | Y |  |
+
+### SAE_ASIS_BENEFICIARIO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DNI_BENEF | VARCHAR2 | 38 |  |  | Y |  |
+| APE_PAT_BENF | VARCHAR2 | 256 |  |  | Y |  |
+| APE_MAT_BENEF | VARCHAR2 | 256 |  |  | Y |  |
+| NOMBRES_BENEF | VARCHAR2 | 256 |  |  | Y |  |
+| SEXO_BENEF | VARCHAR2 | 256 |  |  | Y |  |
+| TIP_PAR | VARCHAR2 | 256 |  |  | Y |  |
+| ADM | VARCHAR2 | 38 |  |  | Y |  |
+| ASISTENCIA | NUMBER | 22 | 38 |  | Y |  |
+| TIP_BENEF | VARCHAR2 | 150 |  |  | Y |  |
+| BEN_FECHA_HORA_ACT | DATE | 7 |  |  | Y |  |
+
+### SAE_ASIS_EVENTO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| AE_COD | NUMBER | 22 |  |  | Y |  |
+| AE_DESCRIP | VARCHAR2 | 200 |  |  | Y |  |
+
+### SAE_ASIS_LISTA_EVENTO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ALE_DNI | VARCHAR2 | 20 |  |  | Y |  |
+| ALE_TIP | NUMBER | 22 |  |  | Y |  |
 
 ### SAE_ASISTENCIA
 
@@ -7671,48 +7888,6 @@
 | ASH_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
 | ASH_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
 
-### SAE_ASIS_ADMINISTRADOR
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| DNI_ADM | VARCHAR2 | 26 |  |  | Y |  |
-| APE_PAT_ADM | VARCHAR2 | 50 |  |  | Y |  |
-| APE_MAT_ADM | VARCHAR2 | 50 |  |  | Y |  |
-| NOMBRES_ADM | VARCHAR2 | 50 |  |  | Y |  |
-| CANT_ASIS | NUMBER | 22 | 38 |  | Y |  |
-| ASISTENCIA_ADM | NUMBER | 22 |  |  | Y | 0 |
-| SEXO_ADM | VARCHAR2 | 20 |  |  | Y |  |
-| ADM_FECHA_HORA_ACT | DATE | 7 |  |  | Y |  |
-
-### SAE_ASIS_BENEFICIARIO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| DNI_BENEF | VARCHAR2 | 38 |  |  | Y |  |
-| APE_PAT_BENF | VARCHAR2 | 256 |  |  | Y |  |
-| APE_MAT_BENEF | VARCHAR2 | 256 |  |  | Y |  |
-| NOMBRES_BENEF | VARCHAR2 | 256 |  |  | Y |  |
-| SEXO_BENEF | VARCHAR2 | 256 |  |  | Y |  |
-| TIP_PAR | VARCHAR2 | 256 |  |  | Y |  |
-| ADM | VARCHAR2 | 38 |  |  | Y |  |
-| ASISTENCIA | NUMBER | 22 | 38 |  | Y |  |
-| TIP_BENEF | VARCHAR2 | 150 |  |  | Y |  |
-| BEN_FECHA_HORA_ACT | DATE | 7 |  |  | Y |  |
-
-### SAE_ASIS_EVENTO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| AE_COD | NUMBER | 22 |  |  | Y |  |
-| AE_DESCRIP | VARCHAR2 | 200 |  |  | Y |  |
-
-### SAE_ASIS_LISTA_EVENTO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ALE_DNI | VARCHAR2 | 20 |  |  | Y |  |
-| ALE_TIP | NUMBER | 22 |  |  | Y |  |
-
 ### SAE_AST_NUEV_TEMP
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -7721,6 +7896,22 @@
 | ID_PER_BEN | NUMBER | 22 |  |  | Y |  |
 | ID_ASIST | NUMBER | 22 |  |  | Y |  |
 | ID_PER_ADM | NUMBER | 22 |  |  | Y |  |
+
+### SAE_ATENDIDOS_LEY
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DNI_BEN | VARCHAR2 | 8 |  |  | N |  |
+
+### SAE_BEN_DUELO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| BDU_PERIODO | NUMBER | 22 |  |  | Y |  |
+| BDU_PERIODO_DESC | VARCHAR2 | 10 |  |  | Y |  |
+| BDU_BENEFICIARIO | NUMBER | 22 |  |  | Y |  |
+| BDU_DNI_BENEFICIARIO | VARCHAR2 | 8 |  |  | Y |  |
+| BDU_DUELO | VARCHAR2 | 1 |  |  | Y |  |
 
 ### SAE_BENEFICIARIO
 
@@ -7790,16 +7981,7 @@
 | BEN_POBLACION_INDIGENA | VARCHAR2 | 1 |  |  | Y |  |
 | BEN_CONTINUIDAD_NO_MANTIENE | NUMBER | 22 | 1 |  | Y |  |
 | BEN_CONTINUIDAD_FECHA_FIN | DATE | 7 |  |  | Y |  |
-
-### SAE_BEN_DUELO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| BDU_PERIODO | NUMBER | 22 |  |  | Y |  |
-| BDU_PERIODO_DESC | VARCHAR2 | 10 |  |  | Y |  |
-| BDU_BENEFICIARIO | NUMBER | 22 |  |  | Y |  |
-| BDU_DNI_BENEFICIARIO | VARCHAR2 | 8 |  |  | Y |  |
-| BDU_DUELO | VARCHAR2 | 1 |  |  | Y |  |
+| BEN_CONTINUIDAD_FECHA_ACT | DATE | 7 |  |  | Y |  |
 
 ### SAE_BEN_MIGR
 
@@ -7948,6 +8130,12 @@
 | FEC_MDP_REAL | DATE | 7 |  |  | Y |  |
 | PROCESAR | NUMBER | 22 |  |  | Y |  |
 
+### SAE_CONT_COVID_202210
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| NUMERO_DOCUMENTO | VARCHAR2 | 8 |  |  | N |  |
+
 ### SAE_CONTINUIDAD
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -7957,12 +8145,6 @@
 | CNT_BENEFICIARIO | NUMBER | 22 |  |  | Y |  |
 | CNT_BENEFICIARIO_PER | NUMBER | 22 |  |  | Y |  |
 | CNT_PERIODO_INFO | VARCHAR2 | 30 |  |  | Y |  |
-
-### SAE_CONT_COVID_202210
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| NUMERO_DOCUMENTO | VARCHAR2 | 8 |  |  | N |  |
 
 ### SAE_CORREOS
 
@@ -7994,16 +8176,6 @@
 | COT_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
 | COT_MOTIVO_ACTUALIZA | VARCHAR2 | 50 |  |  | Y |  |
 | COT_CANTIDAD_COINCIDENCIA | NUMBER | 22 |  |  | Y |  |
-
-### SAE_COTEJOS_TEMP
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| A | NUMBER | 22 |  |  | Y |  |
-| INSTITUCION | VARCHAR2 | 50 |  |  | Y |  |
-| NRO_DOCUMENTO | VARCHAR2 | 20 |  |  | Y |  |
-| RESULTADO | VARCHAR2 | 20 |  |  | Y |  |
-| RESULTADO_DET | VARCHAR2 | 50 |  |  | Y |  |
 
 ### SAE_COTEJO_CONADIS
 
@@ -8074,6 +8246,16 @@
 | NUM_DOCUMENTO | VARCHAR2 | 10 |  |  | Y |  |
 | FEC_REGISTRO | DATE | 7 |  |  | Y | SYSDATE |
 | RESULTADO | VARCHAR2 | 20 |  |  | Y |  |
+
+### SAE_COTEJOS_TEMP
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| A | NUMBER | 22 |  |  | Y |  |
+| INSTITUCION | VARCHAR2 | 50 |  |  | Y |  |
+| NRO_DOCUMENTO | VARCHAR2 | 20 |  |  | Y |  |
+| RESULTADO | VARCHAR2 | 20 |  |  | Y |  |
+| RESULTADO_DET | VARCHAR2 | 50 |  |  | Y |  |
 
 ### SAE_COTEJO_TIPO
 
@@ -8244,7 +8426,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_ACTOR | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_184434".nextval |
+| ID_ACTOR | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83717".nextval |
 | DAC_UBIGEO | VARCHAR2 | 6 |  |  | N |  |
 | DAC_TIPO | CHAR | 1 |  |  | N |  |
 | DAC_INSTITUCION | NUMBER | 22 |  |  | Y |  |
@@ -9302,6 +9484,27 @@
 | ISU_RECOMENDACION_D | VARCHAR2 | 80 |  |  | Y |  |
 | ISU_ACCION | NUMBER | 22 |  |  | Y |  |
 
+### SAE_LE_OCT_TEMP
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DNI | VARCHAR2 | 8 |  |  | N |  |
+
+### SAE_LE_ORDEN
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DNI_NNA | VARCHAR2 | 8 |  |  | N |  |
+| ORDEN | NUMBER | 22 |  |  | N |  |
+
+### SAE_LE_TEMP
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DNI | VARCHAR2 | 8 |  |  | N |  |
+| DNI_ADMIN | VARCHAR2 | 9 |  |  | Y |  |
+| ORDEN | NUMBER | 22 |  |  | Y |  |
+
 ### SAE_LEY_NUEVOS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -9339,27 +9542,6 @@
 | BENEFICIARIO_PER | NUMBER | 22 |  |  | Y |  |
 | ESTADO | NUMBER | 22 |  |  | Y |  |
 | DNI_NNA_CORREGIDO | NUMBER | 22 | 1 |  | Y |  |
-
-### SAE_LE_OCT_TEMP
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| DNI | VARCHAR2 | 8 |  |  | N |  |
-
-### SAE_LE_ORDEN
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| DNI_NNA | VARCHAR2 | 8 |  |  | N |  |
-| ORDEN | NUMBER | 22 |  |  | N |  |
-
-### SAE_LE_TEMP
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| DNI | VARCHAR2 | 8 |  |  | N |  |
-| DNI_ADMIN | VARCHAR2 | 9 |  |  | Y |  |
-| ORDEN | NUMBER | 22 |  |  | Y |  |
 
 ### SAE_LISTA_ESPERA
 
@@ -9442,6 +9624,19 @@
 | NUM_DOC_NNA | VARCHAR2 | 10 |  |  | Y |  |
 | MOTIVO | VARCHAR2 | 50 |  |  | Y |  |
 
+### SAE_NNA_FEC_NAC
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DNI | VARCHAR2 | 15 |  |  | Y |  |
+| FEC_NAC | VARCHAR2 | 12 |  |  | Y |  |
+
+### SAE_NNA_PARA_ARCHIVAR
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_NNA_SOLICITUD | NUMBER | 22 |  |  | N |  |
+
 ### SAE_NNAS_HOGAR
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -9455,18 +9650,15 @@
 | NHO_FALL_PADRE | DATE | 7 |  |  | Y |  |
 | NHO_FALL_RECIENTE | DATE | 7 |  |  | Y |  |
 
-### SAE_NNA_FEC_NAC
+### SAE_NOTIF_CONT_EM
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| DNI | VARCHAR2 | 15 |  |  | Y |  |
-| FEC_NAC | VARCHAR2 | 12 |  |  | Y |  |
-
-### SAE_NNA_PARA_ARCHIVAR
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_NNA_SOLICITUD | NUMBER | 22 |  |  | N |  |
+| EXP | VARCHAR2 | 17 |  |  | Y |  |
+| NOMB_COMP | VARCHAR2 | 100 |  |  | Y |  |
+| CORREO | VARCHAR2 | 150 |  |  | Y |  |
+| ESTADO | NUMBER | 22 | 1 |  | N | 1 |
+| FECHA_REGISTRO | DATE | 7 |  |  | Y | SYSDATE |
 
 ### SAE_NOTIFICACION
 
@@ -9502,23 +9694,13 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_NOTIFICACION_TIPO | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_198654".nextval |
+| ID_NOTIFICACION_TIPO | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83390".nextval |
 | NTI_PLANTILLA | VARCHAR2 | 4000 |  |  | N |  |
 | NTI_FECHA_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
 | NTI_NOMBRE | VARCHAR2 | 100 |  |  | Y |  |
 | NTI_ASUNTO | VARCHAR2 | 150 |  |  | Y |  |
 | NTI_ESTADO | NUMBER | 22 |  |  | N | 1 |
 | NTI_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-
-### SAE_NOTIF_CONT_EM
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| EXP | VARCHAR2 | 17 |  |  | Y |  |
-| NOMB_COMP | VARCHAR2 | 100 |  |  | Y |  |
-| CORREO | VARCHAR2 | 150 |  |  | Y |  |
-| ESTADO | NUMBER | 22 | 1 |  | N | 1 |
-| FECHA_REGISTRO | DATE | 7 |  |  | Y | SYSDATE |
 
 ### SAE_NOTIF_LISTA_NEGRA
 
@@ -9635,13 +9817,6 @@
 |---|---|---:|---:|---:|---|---|
 | NUMERO_DOCUMENTO | VARCHAR2 | 10 |  |  | Y |  |
 
-### SAE_OPREFA_2023
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| DNI | VARCHAR2 | 8 |  |  | Y |  |
-| ESTADO | NUMBER | 22 | 1 |  | N | 1 |
-
 ### SAE_OPREFA_LEY_02
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -9654,6 +9829,13 @@
 |---|---|---:|---:|---:|---|---|
 | DNI | VARCHAR2 | 8 |  |  | N |  |
 | TIPO | NUMBER | 22 | 1 |  | Y |  |
+
+### SAE_OPREFA_2023
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DNI | VARCHAR2 | 8 |  |  | Y |  |
+| ESTADO | NUMBER | 22 | 1 |  | N | 1 |
 
 ### SAE_ORGANIZACION
 
@@ -10028,37 +10210,6 @@
 | MONTO | NUMBER | 22 |  |  | Y |  |
 | ESTADO | VARCHAR2 | 50 |  |  | Y |  |
 
-### SAE_PADRON_NUEVOS_2
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| UBIGEO | VARCHAR2 | 100 |  |  | Y |  |
-| DNI_NNA | VARCHAR2 | 8 |  |  | Y |  |
-| SIGLAS_NNA | VARCHAR2 | 50 |  |  | Y |  |
-| DNI_SOLIC | VARCHAR2 | 50 |  |  | Y |  |
-| NOMBRE_SOL | VARCHAR2 | 1000 |  |  | Y |  |
-| CSE | VARCHAR2 | 50 |  |  | Y |  |
-| MONTO_D | VARCHAR2 | 50 |  |  | Y |  |
-| MONTO | NUMBER | 22 |  |  | Y |  |
-| ESTADO | VARCHAR2 | 50 |  |  | Y |  |
-| EXPEDIENTE | VARCHAR2 | 17 |  |  | Y |  |
-
-### SAE_PADRON_NUEVOS_ABR2024
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| UBIGEO | VARCHAR2 | 100 |  |  | Y |  |
-| DNI_NNA | VARCHAR2 | 8 |  |  | Y |  |
-| SIGLAS_NNA | VARCHAR2 | 50 |  |  | Y |  |
-| DNI_SOLIC | VARCHAR2 | 50 |  |  | Y |  |
-| NOMBRE_SOL | VARCHAR2 | 1000 |  |  | Y |  |
-| CSE | VARCHAR2 | 50 |  |  | Y |  |
-| MONTO_D | VARCHAR2 | 50 |  |  | Y |  |
-| MONTO | NUMBER | 22 |  |  | Y |  |
-| ESTADO | VARCHAR2 | 50 |  |  | Y |  |
-| EXPEDIENTE | VARCHAR2 | 17 |  |  | Y |  |
-| UBIGEO_COD | VARCHAR2 | 6 |  |  | Y |  |
-
 ### SAE_PADRON_NUEVOS_ABRIL2026
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -10079,23 +10230,7 @@
 | FECHA_NACIMIENTO | DATE | 7 |  |  | Y |  |
 | A_PADRON | NUMBER | 22 |  |  | Y |  |
 
-### SAE_PADRON_NUEVOS_AGO2024
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| UBIGEO | VARCHAR2 | 100 |  |  | Y |  |
-| DNI_NNA | VARCHAR2 | 8 |  |  | Y |  |
-| SIGLAS_NNA | VARCHAR2 | 50 |  |  | Y |  |
-| DNI_SOLIC | VARCHAR2 | 50 |  |  | Y |  |
-| NOMBRE_SOL | VARCHAR2 | 1000 |  |  | Y |  |
-| CSE | VARCHAR2 | 50 |  |  | Y |  |
-| MONTO_D | VARCHAR2 | 50 |  |  | Y |  |
-| MONTO | NUMBER | 22 |  |  | Y |  |
-| ESTADO | VARCHAR2 | 50 |  |  | Y |  |
-| EXPEDIENTE | VARCHAR2 | 17 |  |  | Y |  |
-| UBIGEO_COD | VARCHAR2 | 6 |  |  | Y |  |
-
-### SAE_PADRON_NUEVOS_AGO2024_2
+### SAE_PADRON_NUEVOS_ABR2024
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
@@ -10134,6 +10269,38 @@
 | DISCAPACIDAD_PUNTAJE | NUMBER | 22 |  |  | Y |  |
 | ENF_CRONICA_PUNTAJE | NUMBER | 22 |  |  | Y |  |
 | CSE_PUNTAJE | NUMBER | 22 |  |  | Y |  |
+
+### SAE_PADRON_NUEVOS_AGO2024
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| UBIGEO | VARCHAR2 | 100 |  |  | Y |  |
+| DNI_NNA | VARCHAR2 | 8 |  |  | Y |  |
+| SIGLAS_NNA | VARCHAR2 | 50 |  |  | Y |  |
+| DNI_SOLIC | VARCHAR2 | 50 |  |  | Y |  |
+| NOMBRE_SOL | VARCHAR2 | 1000 |  |  | Y |  |
+| CSE | VARCHAR2 | 50 |  |  | Y |  |
+| MONTO_D | VARCHAR2 | 50 |  |  | Y |  |
+| MONTO | NUMBER | 22 |  |  | Y |  |
+| ESTADO | VARCHAR2 | 50 |  |  | Y |  |
+| EXPEDIENTE | VARCHAR2 | 17 |  |  | Y |  |
+| UBIGEO_COD | VARCHAR2 | 6 |  |  | Y |  |
+
+### SAE_PADRON_NUEVOS_AGO2024_2
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| UBIGEO | VARCHAR2 | 100 |  |  | Y |  |
+| DNI_NNA | VARCHAR2 | 8 |  |  | Y |  |
+| SIGLAS_NNA | VARCHAR2 | 50 |  |  | Y |  |
+| DNI_SOLIC | VARCHAR2 | 50 |  |  | Y |  |
+| NOMBRE_SOL | VARCHAR2 | 1000 |  |  | Y |  |
+| CSE | VARCHAR2 | 50 |  |  | Y |  |
+| MONTO_D | VARCHAR2 | 50 |  |  | Y |  |
+| MONTO | NUMBER | 22 |  |  | Y |  |
+| ESTADO | VARCHAR2 | 50 |  |  | Y |  |
+| EXPEDIENTE | VARCHAR2 | 17 |  |  | Y |  |
+| UBIGEO_COD | VARCHAR2 | 6 |  |  | Y |  |
 
 ### SAE_PADRON_NUEVOS_DIC
 
@@ -10238,22 +10405,6 @@
 | UBIGEO_COD | VARCHAR2 | 6 |  |  | Y |  |
 | FECHA_EVALUACION | DATE | 7 |  |  | Y |  |
 
-### SAE_PADRON_NUEVOS_JUN2024
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| UBIGEO | VARCHAR2 | 100 |  |  | Y |  |
-| DNI_NNA | VARCHAR2 | 8 |  |  | Y |  |
-| SIGLAS_NNA | VARCHAR2 | 50 |  |  | Y |  |
-| DNI_SOLIC | VARCHAR2 | 50 |  |  | Y |  |
-| NOMBRE_SOL | VARCHAR2 | 1000 |  |  | Y |  |
-| CSE | VARCHAR2 | 50 |  |  | Y |  |
-| MONTO_D | VARCHAR2 | 50 |  |  | Y |  |
-| MONTO | NUMBER | 22 |  |  | Y |  |
-| ESTADO | VARCHAR2 | 50 |  |  | Y |  |
-| EXPEDIENTE | VARCHAR2 | 17 |  |  | Y |  |
-| UBIGEO_COD | VARCHAR2 | 6 |  |  | Y |  |
-
 ### SAE_PADRON_NUEVOS_JUNIO2026
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -10278,6 +10429,22 @@
 | ENF_CRONICA_PUNTAJE | NUMBER | 22 |  |  | Y |  |
 | CSE_PUNTAJE | NUMBER | 22 |  |  | Y |  |
 
+### SAE_PADRON_NUEVOS_JUN2024
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| UBIGEO | VARCHAR2 | 100 |  |  | Y |  |
+| DNI_NNA | VARCHAR2 | 8 |  |  | Y |  |
+| SIGLAS_NNA | VARCHAR2 | 50 |  |  | Y |  |
+| DNI_SOLIC | VARCHAR2 | 50 |  |  | Y |  |
+| NOMBRE_SOL | VARCHAR2 | 1000 |  |  | Y |  |
+| CSE | VARCHAR2 | 50 |  |  | Y |  |
+| MONTO_D | VARCHAR2 | 50 |  |  | Y |  |
+| MONTO | NUMBER | 22 |  |  | Y |  |
+| ESTADO | VARCHAR2 | 50 |  |  | Y |  |
+| EXPEDIENTE | VARCHAR2 | 17 |  |  | Y |  |
+| UBIGEO_COD | VARCHAR2 | 6 |  |  | Y |  |
+
 ### SAE_PADRON_NUEVOS_NOV2024
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -10294,6 +10461,30 @@
 | EXPEDIENTE | VARCHAR2 | 17 |  |  | Y |  |
 | UBIGEO_COD | VARCHAR2 | 6 |  |  | Y |  |
 | FECHA_EVALUACION | DATE | 7 |  |  | Y |  |
+
+### SAE_PADRON_NUEVOS_OCTUBRE2026
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| UBIGEO | VARCHAR2 | 100 |  |  | Y |  |
+| DNI_NNA | VARCHAR2 | 8 |  |  | Y |  |
+| SIGLAS_NNA | VARCHAR2 | 50 |  |  | Y |  |
+| DNI_SOLIC | VARCHAR2 | 50 |  |  | Y |  |
+| NOMBRE_SOL | VARCHAR2 | 1000 |  |  | Y |  |
+| CSE | VARCHAR2 | 50 |  |  | Y |  |
+| MONTO_D | VARCHAR2 | 50 |  |  | Y |  |
+| MONTO | NUMBER | 22 |  |  | Y |  |
+| ESTADO | VARCHAR2 | 50 |  |  | Y |  |
+| EXPEDIENTE | VARCHAR2 | 17 |  |  | Y |  |
+| UBIGEO_COD | VARCHAR2 | 6 |  |  | Y |  |
+| FECHA_EVALUACION | DATE | 7 |  |  | Y |  |
+| PUNTAJE | NUMBER | 22 |  |  | Y |  |
+| FECHA_NACIMIENTO | DATE | 7 |  |  | Y |  |
+| A_PADRON | NUMBER | 22 |  |  | Y |  |
+| FECHA_SOLICITUD | DATE | 7 |  |  | Y |  |
+| DISCAPACIDAD_PUNTAJE | NUMBER | 22 |  |  | Y |  |
+| ENF_CRONICA_PUNTAJE | NUMBER | 22 |  |  | Y |  |
+| CSE_PUNTAJE | NUMBER | 22 |  |  | Y |  |
 
 ### SAE_PADRON_NUEVOS_OCT2024
 
@@ -10351,30 +10542,6 @@
 | FECHA_NACIMIENTO | DATE | 7 |  |  | Y |  |
 | A_PADRON | NUMBER | 22 |  |  | Y |  |
 
-### SAE_PADRON_NUEVOS_OCTUBRE2026
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| UBIGEO | VARCHAR2 | 100 |  |  | Y |  |
-| DNI_NNA | VARCHAR2 | 8 |  |  | Y |  |
-| SIGLAS_NNA | VARCHAR2 | 50 |  |  | Y |  |
-| DNI_SOLIC | VARCHAR2 | 50 |  |  | Y |  |
-| NOMBRE_SOL | VARCHAR2 | 1000 |  |  | Y |  |
-| CSE | VARCHAR2 | 50 |  |  | Y |  |
-| MONTO_D | VARCHAR2 | 50 |  |  | Y |  |
-| MONTO | NUMBER | 22 |  |  | Y |  |
-| ESTADO | VARCHAR2 | 50 |  |  | Y |  |
-| EXPEDIENTE | VARCHAR2 | 17 |  |  | Y |  |
-| UBIGEO_COD | VARCHAR2 | 6 |  |  | Y |  |
-| FECHA_EVALUACION | DATE | 7 |  |  | Y |  |
-| PUNTAJE | NUMBER | 22 |  |  | Y |  |
-| FECHA_NACIMIENTO | DATE | 7 |  |  | Y |  |
-| A_PADRON | NUMBER | 22 |  |  | Y |  |
-| FECHA_SOLICITUD | DATE | 7 |  |  | Y |  |
-| DISCAPACIDAD_PUNTAJE | NUMBER | 22 |  |  | Y |  |
-| ENF_CRONICA_PUNTAJE | NUMBER | 22 |  |  | Y |  |
-| CSE_PUNTAJE | NUMBER | 22 |  |  | Y |  |
-
 ### SAE_PADRON_NUEVOS_OF_JUNIO_2026
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -10402,6 +10569,21 @@
 | PUNTAJE | NUMBER | 22 |  |  | Y |  |
 | FECHA_NACIMIENTO | DATE | 7 |  |  | Y |  |
 | A_PADRON | NUMBER | 22 |  |  | N | 0 |
+
+### SAE_PADRON_NUEVOS_2
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| UBIGEO | VARCHAR2 | 100 |  |  | Y |  |
+| DNI_NNA | VARCHAR2 | 8 |  |  | Y |  |
+| SIGLAS_NNA | VARCHAR2 | 50 |  |  | Y |  |
+| DNI_SOLIC | VARCHAR2 | 50 |  |  | Y |  |
+| NOMBRE_SOL | VARCHAR2 | 1000 |  |  | Y |  |
+| CSE | VARCHAR2 | 50 |  |  | Y |  |
+| MONTO_D | VARCHAR2 | 50 |  |  | Y |  |
+| MONTO | NUMBER | 22 |  |  | Y |  |
+| ESTADO | VARCHAR2 | 50 |  |  | Y |  |
+| EXPEDIENTE | VARCHAR2 | 17 |  |  | Y |  |
 
 ### SAE_PADRON_PROCESO
 
@@ -10511,7 +10693,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_PERIODO_CONT | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_222664".nextval |
+| ID_PERIODO_CONT | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83527".nextval |
 | PCO_FECHA_INICIO | DATE | 7 |  |  | Y |  |
 | PCO_FECHA_FIN | DATE | 7 |  |  | Y |  |
 | PCO_DESCRIPCION | VARCHAR2 | 50 |  |  | N |  |
@@ -10616,12 +10798,6 @@
 | PER_ACT_PADRON | NUMBER | 22 |  |  | Y |  |
 | PER_ACT_SOLICITUD | NUMBER | 22 |  |  | Y |  |
 
-### SAE_PGB_202204
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| TEXTO | VARCHAR2 | 200 |  |  | Y |  |
-
 ### SAE_PGB_DNIS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -10633,6 +10809,12 @@
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
 | N_DOC | VARCHAR2 | 15 |  |  | Y |  |
+
+### SAE_PGB_202204
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| TEXTO | VARCHAR2 | 200 |  |  | Y |  |
 
 ### SAE_PLAN_BIENESTAR
 
@@ -10751,18 +10933,6 @@
 |---|---|---:|---:|---:|---|---|
 | NNA_DNI | VARCHAR2 | 8 |  |  | N |  |
 
-### SAE_PRESUPUESTO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| PPT_ANIO | NUMBER | 22 |  |  | N |  |
-| PPT_META | VARCHAR2 | 4 |  |  | Y |  |
-| PPT_ESPECIFICA | VARCHAR2 | 15 |  |  | Y |  |
-| PPT_MONTO | NUMBER | 22 |  |  | Y |  |
-| PPT_ESTADO | NUMBER | 22 |  |  | N | 1 |
-| PPT_FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
-| PPT_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-
 ### SAE_PRE_PADRON_2023
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -10810,6 +10980,18 @@
 | PPA_PRESENTO_DESISTIMIENTO | NUMBER | 22 | 1 |  | N | 0 |
 | PPA_PARA_DATOS | NUMBER | 22 | 1 |  | Y |  |
 
+### SAE_PRESUPUESTO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| PPT_ANIO | NUMBER | 22 |  |  | N |  |
+| PPT_META | VARCHAR2 | 4 |  |  | Y |  |
+| PPT_ESPECIFICA | VARCHAR2 | 15 |  |  | Y |  |
+| PPT_MONTO | NUMBER | 22 |  |  | Y |  |
+| PPT_ESTADO | NUMBER | 22 |  |  | N | 1 |
+| PPT_FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
+| PPT_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+
 ### SAE_PRIORIZADO
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -10841,7 +11023,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_PRUEBA | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_166608".nextval |
+| ID_PRUEBA | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_82743".nextval |
 | FECHA_HORA | DATE | 7 |  |  | N |  |
 | CANTIDAD_SOLICITUDES | NUMBER | 22 |  |  | N |  |
 
@@ -10897,7 +11079,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_REPORTE | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_429256".nextval |
+| ID_REPORTE | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_82972".nextval |
 | REP_TIPO | VARCHAR2 | 100 |  |  | N |  |
 | REP_NOMBRE | VARCHAR2 | 100 |  |  | N |  |
 | REP_RUTA_PLANTILLA | VARCHAR2 | 500 |  |  | Y |  |
@@ -10913,81 +11095,6 @@
 | EXPEDIENTE | VARCHAR2 | 17 |  |  | Y |  |
 
 ### SAE_RINNASO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| DNI | VARCHAR2 | 20 |  |  | Y |  |
-| AP_PATERNO | VARCHAR2 | 100 |  |  | Y |  |
-| AP_MATERNO | VARCHAR2 | 100 |  |  | Y |  |
-| AP_CASADA | VARCHAR2 | 30 |  |  | Y |  |
-| NOMBRES | VARCHAR2 | 50 |  |  | Y |  |
-| SEXO | VARCHAR2 | 5 |  |  | Y |  |
-| NACIMIENTO_FECHA | VARCHAR2 | 10 |  |  | Y |  |
-| RESTRICCION_CODIGO | VARCHAR2 | 50 |  |  | Y |  |
-| UBIGEO_CODIGO_RENIEC | VARCHAR2 | 20 |  |  | Y |  |
-| PADRE_CO_TIPO_DOC | VARCHAR2 | 10 |  |  | Y |  |
-| PADRE_NU_DOC | VARCHAR2 | 20 |  |  | Y |  |
-| PADRE_FEC_NAC | VARCHAR2 | 10 |  |  | Y |  |
-| PADRE_RESTRICCION | VARCHAR2 | 10 |  |  | Y |  |
-| PADRE_FEC_FALLECIDO | VARCHAR2 | 10 |  |  | Y |  |
-| MADRE_CO_TIPO_DOC | VARCHAR2 | 10 |  |  | Y |  |
-| MADRE_NU_DOC | VARCHAR2 | 20 |  |  | Y |  |
-| MADRE_FEC_NAC | VARCHAR2 | 10 |  |  | Y |  |
-| MADRE_RESTRICCION | VARCHAR2 | 10 |  |  | Y |  |
-| MADRE_FEC_FALLECIDO | VARCHAR2 | 10 |  |  | Y |  |
-| FECHA_1 | VARCHAR2 | 10 |  |  | Y |  |
-| FECHA_2 | VARCHAR2 | 10 |  |  | Y |  |
-| FECHA_3 | VARCHAR2 | 10 |  |  | Y |  |
-
-### SAE_RINNASO_09
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| DNI | VARCHAR2 | 20 |  |  | Y |  |
-| AP_PATERNO | VARCHAR2 | 100 |  |  | Y |  |
-| AP_MATERNO | VARCHAR2 | 100 |  |  | Y |  |
-| AP_CASADA | VARCHAR2 | 30 |  |  | Y |  |
-| NOMBRES | VARCHAR2 | 50 |  |  | Y |  |
-| SEXO | VARCHAR2 | 5 |  |  | Y |  |
-| NACIMIENTO_FECHA | VARCHAR2 | 10 |  |  | Y |  |
-| RESTRICCION_CODIGO | VARCHAR2 | 50 |  |  | Y |  |
-| UBIGEO_CODIGO_RENIEC | VARCHAR2 | 20 |  |  | Y |  |
-| PADRE_CO_TIPO_DOC | VARCHAR2 | 10 |  |  | Y |  |
-| PADRE_NU_DOC | VARCHAR2 | 20 |  |  | Y |  |
-| PADRE_FEC_NAC | VARCHAR2 | 10 |  |  | Y |  |
-| PADRE_RESTRICCION | VARCHAR2 | 10 |  |  | Y |  |
-| PADRE_FEC_FALLECIDO | VARCHAR2 | 10 |  |  | Y |  |
-| MADRE_CO_TIPO_DOC | VARCHAR2 | 10 |  |  | Y |  |
-| MADRE_NU_DOC | VARCHAR2 | 20 |  |  | Y |  |
-| MADRE_FEC_NAC | VARCHAR2 | 10 |  |  | Y |  |
-| MADRE_RESTRICCION | VARCHAR2 | 10 |  |  | Y |  |
-| MADRE_FEC_FALLECIDO | VARCHAR2 | 10 |  |  | Y |  |
-
-### SAE_RINNASO_10
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| DNI | VARCHAR2 | 20 |  |  | Y |  |
-| AP_PATERNO | VARCHAR2 | 100 |  |  | Y |  |
-| AP_MATERNO | VARCHAR2 | 100 |  |  | Y |  |
-| AP_CASADA | VARCHAR2 | 30 |  |  | Y |  |
-| NOMBRES | VARCHAR2 | 50 |  |  | Y |  |
-| SEXO | VARCHAR2 | 5 |  |  | Y |  |
-| NACIMIENTO_FECHA | VARCHAR2 | 10 |  |  | Y |  |
-| RESTRICCION_CODIGO | VARCHAR2 | 50 |  |  | Y |  |
-| UBIGEO_CODIGO_RENIEC | VARCHAR2 | 20 |  |  | Y |  |
-| PADRE_CO_TIPO_DOC | VARCHAR2 | 10 |  |  | Y |  |
-| PADRE_NU_DOC | VARCHAR2 | 20 |  |  | Y |  |
-| PADRE_FEC_NAC | VARCHAR2 | 10 |  |  | Y |  |
-| PADRE_RESTRICCION | VARCHAR2 | 10 |  |  | Y |  |
-| PADRE_FEC_FALLECIDO | VARCHAR2 | 10 |  |  | Y |  |
-| MADRE_CO_TIPO_DOC | VARCHAR2 | 10 |  |  | Y |  |
-| MADRE_NU_DOC | VARCHAR2 | 20 |  |  | Y |  |
-| MADRE_FEC_NAC | VARCHAR2 | 10 |  |  | Y |  |
-| MADRE_RESTRICCION | VARCHAR2 | 10 |  |  | Y |  |
-| MADRE_FEC_FALLECIDO | VARCHAR2 | 10 |  |  | Y |  |
-
-### SAE_RINNASO_202302
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
@@ -11586,6 +11693,81 @@
 | TDO_DESCRIPCION | VARCHAR2 | 80 |  |  | Y |  |
 | TDO_DESCRIPCION_CORTA | VARCHAR2 | 40 |  |  | Y |  |
 
+### SAE_RINNASO_09
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DNI | VARCHAR2 | 20 |  |  | Y |  |
+| AP_PATERNO | VARCHAR2 | 100 |  |  | Y |  |
+| AP_MATERNO | VARCHAR2 | 100 |  |  | Y |  |
+| AP_CASADA | VARCHAR2 | 30 |  |  | Y |  |
+| NOMBRES | VARCHAR2 | 50 |  |  | Y |  |
+| SEXO | VARCHAR2 | 5 |  |  | Y |  |
+| NACIMIENTO_FECHA | VARCHAR2 | 10 |  |  | Y |  |
+| RESTRICCION_CODIGO | VARCHAR2 | 50 |  |  | Y |  |
+| UBIGEO_CODIGO_RENIEC | VARCHAR2 | 20 |  |  | Y |  |
+| PADRE_CO_TIPO_DOC | VARCHAR2 | 10 |  |  | Y |  |
+| PADRE_NU_DOC | VARCHAR2 | 20 |  |  | Y |  |
+| PADRE_FEC_NAC | VARCHAR2 | 10 |  |  | Y |  |
+| PADRE_RESTRICCION | VARCHAR2 | 10 |  |  | Y |  |
+| PADRE_FEC_FALLECIDO | VARCHAR2 | 10 |  |  | Y |  |
+| MADRE_CO_TIPO_DOC | VARCHAR2 | 10 |  |  | Y |  |
+| MADRE_NU_DOC | VARCHAR2 | 20 |  |  | Y |  |
+| MADRE_FEC_NAC | VARCHAR2 | 10 |  |  | Y |  |
+| MADRE_RESTRICCION | VARCHAR2 | 10 |  |  | Y |  |
+| MADRE_FEC_FALLECIDO | VARCHAR2 | 10 |  |  | Y |  |
+
+### SAE_RINNASO_10
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DNI | VARCHAR2 | 20 |  |  | Y |  |
+| AP_PATERNO | VARCHAR2 | 100 |  |  | Y |  |
+| AP_MATERNO | VARCHAR2 | 100 |  |  | Y |  |
+| AP_CASADA | VARCHAR2 | 30 |  |  | Y |  |
+| NOMBRES | VARCHAR2 | 50 |  |  | Y |  |
+| SEXO | VARCHAR2 | 5 |  |  | Y |  |
+| NACIMIENTO_FECHA | VARCHAR2 | 10 |  |  | Y |  |
+| RESTRICCION_CODIGO | VARCHAR2 | 50 |  |  | Y |  |
+| UBIGEO_CODIGO_RENIEC | VARCHAR2 | 20 |  |  | Y |  |
+| PADRE_CO_TIPO_DOC | VARCHAR2 | 10 |  |  | Y |  |
+| PADRE_NU_DOC | VARCHAR2 | 20 |  |  | Y |  |
+| PADRE_FEC_NAC | VARCHAR2 | 10 |  |  | Y |  |
+| PADRE_RESTRICCION | VARCHAR2 | 10 |  |  | Y |  |
+| PADRE_FEC_FALLECIDO | VARCHAR2 | 10 |  |  | Y |  |
+| MADRE_CO_TIPO_DOC | VARCHAR2 | 10 |  |  | Y |  |
+| MADRE_NU_DOC | VARCHAR2 | 20 |  |  | Y |  |
+| MADRE_FEC_NAC | VARCHAR2 | 10 |  |  | Y |  |
+| MADRE_RESTRICCION | VARCHAR2 | 10 |  |  | Y |  |
+| MADRE_FEC_FALLECIDO | VARCHAR2 | 10 |  |  | Y |  |
+
+### SAE_RINNASO_202302
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DNI | VARCHAR2 | 20 |  |  | Y |  |
+| AP_PATERNO | VARCHAR2 | 100 |  |  | Y |  |
+| AP_MATERNO | VARCHAR2 | 100 |  |  | Y |  |
+| AP_CASADA | VARCHAR2 | 30 |  |  | Y |  |
+| NOMBRES | VARCHAR2 | 50 |  |  | Y |  |
+| SEXO | VARCHAR2 | 5 |  |  | Y |  |
+| NACIMIENTO_FECHA | VARCHAR2 | 10 |  |  | Y |  |
+| RESTRICCION_CODIGO | VARCHAR2 | 50 |  |  | Y |  |
+| UBIGEO_CODIGO_RENIEC | VARCHAR2 | 20 |  |  | Y |  |
+| PADRE_CO_TIPO_DOC | VARCHAR2 | 10 |  |  | Y |  |
+| PADRE_NU_DOC | VARCHAR2 | 20 |  |  | Y |  |
+| PADRE_FEC_NAC | VARCHAR2 | 10 |  |  | Y |  |
+| PADRE_RESTRICCION | VARCHAR2 | 10 |  |  | Y |  |
+| PADRE_FEC_FALLECIDO | VARCHAR2 | 10 |  |  | Y |  |
+| MADRE_CO_TIPO_DOC | VARCHAR2 | 10 |  |  | Y |  |
+| MADRE_NU_DOC | VARCHAR2 | 20 |  |  | Y |  |
+| MADRE_FEC_NAC | VARCHAR2 | 10 |  |  | Y |  |
+| MADRE_RESTRICCION | VARCHAR2 | 10 |  |  | Y |  |
+| MADRE_FEC_FALLECIDO | VARCHAR2 | 10 |  |  | Y |  |
+| FECHA_1 | VARCHAR2 | 10 |  |  | Y |  |
+| FECHA_2 | VARCHAR2 | 10 |  |  | Y |  |
+| FECHA_3 | VARCHAR2 | 10 |  |  | Y |  |
+
 ### SAE_RIN_13_PADRES
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -11923,6 +12105,17 @@
 | FEC_FIN | VARCHAR2 | 10 |  |  | Y |  |
 
 ### SAE_SISFOH_202609_I
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DNI | VARCHAR2 | 8 |  |  | Y |  |
+| CSE | VARCHAR2 | 20 |  |  | Y |  |
+| FEC_FIN_VIGENCIA | DATE | 7 |  |  | Y |  |
+| ESTADO | NUMBER | 22 | 1 |  | N | 1 |
+| VERSION | VARCHAR2 | 20 |  |  | Y |  |
+| FEC_FIN | VARCHAR2 | 10 |  |  | Y |  |
+
+### SAE_SISFOH_202610
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
@@ -12888,6 +13081,31 @@
 | ARC_USUMODIFICA | NUMBER | 22 | 11 |  | Y |  |
 | ARC_FECMODIFICA | DATE | 7 |  |  | Y |  |
 
+### SAI_EXP_BEN_RESPUESTA
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDEXPEDIENTE | NUMBER | 22 | 11 |  | N |  |
+| IDEXPEDIENTEANO | NUMBER | 22 | 11 |  | N |  |
+| IDPERSONA | NUMBER | 22 | 11 |  | N |  |
+| IDEXPEDIENTERESPUESTA | NUMBER | 22 | 11 |  | N |  |
+| RES_PADRE | NUMBER | 22 | 11 |  | Y |  |
+| RES_ORDEN | NUMBER | 22 | 11 |  | Y |  |
+| RES_GRUPO | NUMBER | 22 | 11 |  | Y |  |
+| RES_SUBGRUPO | NUMBER | 22 | 11 |  | Y |  |
+| RES_TIPO | NUMBER | 22 | 11 |  | Y |  |
+| RES_PREGUNTA | VARCHAR2 | 500 |  |  | Y |  |
+| RES_OPCION | VARCHAR2 | 500 |  |  | Y |  |
+| RES_RESPUESTA | CHAR | 1 |  |  | Y |  |
+| RES_OTROS | VARCHAR2 | 500 |  |  | Y |  |
+| RES_CONTROL | VARCHAR2 | 200 |  |  | Y |  |
+| RES_CATEGORIA | VARCHAR2 | 200 |  |  | Y |  |
+| RES_ESTADO | NUMBER | 22 | 1 |  | N |  |
+| RES_USUREGISTRA | NUMBER | 22 | 11 |  | N |  |
+| RES_FECREGISTRA | DATE | 7 |  |  | N |  |
+| RES_USUMODIFICA | NUMBER | 22 | 11 |  | Y |  |
+| RES_FECMODIFICA | DATE | 7 |  |  | Y |  |
+
 ### SAI_EXPEDIENTE
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -13155,31 +13373,6 @@
 | EXP_FECREGISTRA | DATE | 7 |  |  | N |  |
 | EXP_USUMODIFICA | NUMBER | 22 | 11 |  | Y |  |
 | EXP_FECMODIFICA | DATE | 7 |  |  | Y |  |
-
-### SAI_EXP_BEN_RESPUESTA
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDEXPEDIENTE | NUMBER | 22 | 11 |  | N |  |
-| IDEXPEDIENTEANO | NUMBER | 22 | 11 |  | N |  |
-| IDPERSONA | NUMBER | 22 | 11 |  | N |  |
-| IDEXPEDIENTERESPUESTA | NUMBER | 22 | 11 |  | N |  |
-| RES_PADRE | NUMBER | 22 | 11 |  | Y |  |
-| RES_ORDEN | NUMBER | 22 | 11 |  | Y |  |
-| RES_GRUPO | NUMBER | 22 | 11 |  | Y |  |
-| RES_SUBGRUPO | NUMBER | 22 | 11 |  | Y |  |
-| RES_TIPO | NUMBER | 22 | 11 |  | Y |  |
-| RES_PREGUNTA | VARCHAR2 | 500 |  |  | Y |  |
-| RES_OPCION | VARCHAR2 | 500 |  |  | Y |  |
-| RES_RESPUESTA | CHAR | 1 |  |  | Y |  |
-| RES_OTROS | VARCHAR2 | 500 |  |  | Y |  |
-| RES_CONTROL | VARCHAR2 | 200 |  |  | Y |  |
-| RES_CATEGORIA | VARCHAR2 | 200 |  |  | Y |  |
-| RES_ESTADO | NUMBER | 22 | 1 |  | N |  |
-| RES_USUREGISTRA | NUMBER | 22 | 11 |  | N |  |
-| RES_FECREGISTRA | DATE | 7 |  |  | N |  |
-| RES_USUMODIFICA | NUMBER | 22 | 11 |  | Y |  |
-| RES_FECMODIFICA | DATE | 7 |  |  | Y |  |
 
 ### SAI_EXP_PROF_ACCIONES
 
@@ -13696,6 +13889,17 @@
 | FK_CA_PE | NUMBER | 22 |  |  | N |  |
 | TIPO | VARCHAR2 | 1 |  |  | Y |  |
 
+### SAL_PEDIDO_DETALLE
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_PE | NUMBER | 22 |  |  | N |  |
+| FK_PE_PDE | NUMBER | 22 |  |  | N |  |
+| FK_ALIM_PDE | NUMBER | 22 |  |  | N |  |
+| CANTIDAD_TOTAL | NUMBER | 22 |  |  | N |  |
+| ESTADO | NUMBER | 22 |  |  | N |  |
+| NUMERO_REMISION | VARCHAR2 | 30 |  |  | Y |  |
+
 ### SAL_PEDIDOS_AUD
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -13761,17 +13965,6 @@
 | FLAG_PED_PECOSA | VARCHAR2 | 1 |  |  | Y |  |
 | FLAG_EXP_DATO | VARCHAR2 | 1 |  |  | Y | 'N' |
 | EMPLEADO_PECOSA | VARCHAR2 | 15 |  |  | Y |  |
-
-### SAL_PEDIDO_DETALLE
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_PE | NUMBER | 22 |  |  | N |  |
-| FK_PE_PDE | NUMBER | 22 |  |  | N |  |
-| FK_ALIM_PDE | NUMBER | 22 |  |  | N |  |
-| CANTIDAD_TOTAL | NUMBER | 22 |  |  | N |  |
-| ESTADO | NUMBER | 22 |  |  | N |  |
-| NUMERO_REMISION | VARCHAR2 | 30 |  |  | Y |  |
 
 ### SAL_PERIODO
 
@@ -14212,6 +14405,186 @@
 | FEC_ELIMINA | DATE | 7 |  |  | Y |  |
 | ESTADO | VARCHAR2 | 1 |  |  | Y | 'A' |
 
+### SG_ARCHIVO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_SG_ARCHIVO | NUMBER | 22 |  |  | N |  |
+| SGA_TABLA | VARCHAR2 | 30 |  |  | N |  |
+| SGA_COLUMNA | VARCHAR2 | 30 |  |  | N |  |
+| SGA_ID | NUMBER | 22 |  |  | N |  |
+| SGA_SECUENCIA | NUMBER | 22 |  |  | Y |  |
+| SGA_TIPO_CONTENIDO | VARCHAR2 | 50 |  |  | Y |  |
+| SGA_NOMBRE | VARCHAR2 | 260 |  |  | Y |  |
+| SGA_CONTENIDO | BLOB | 4000 |  |  | Y |  |
+| SGA_ESTADO | NUMBER | 22 |  |  | Y | 1 |
+| SGA_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| SGA_FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
+| SGA_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| SGA_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+
+### SG_BENEFICIARIO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_BENEFICIARIO | NUMBER | 22 |  |  | N |  |
+| FK_PERSONA | NUMBER | 22 |  |  | Y |  |
+| FK_CENTRO | NUMBER | 22 |  |  | N |  |
+| BEN_REGISTRA_DATOS_DEFINITIVOS | NUMBER | 22 | 1 |  | Y | 0 |
+| BEN_TIENE_FICHA_INGRESO | NUMBER | 22 | 1 |  | Y | 0 |
+| BEN_USU_REGISTRA | NUMBER | 22 | 11 |  | Y |  |
+| BEN_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
+| BEN_USU_ACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
+| BEN_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| BEN_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
+| BEN_TIPO_DOCUMENTO | NUMBER | 22 |  |  | Y |  |
+| BEN_NRO_DOCUMENTO | VARCHAR2 | 15 |  |  | Y |  |
+| BEN_PRIMER_APELLIDO | VARCHAR2 | 40 |  |  | Y |  |
+| BEN_SEGUNDO_APELLIDO | VARCHAR2 | 40 |  |  | Y |  |
+| BEN_NOMBRES | VARCHAR2 | 50 |  |  | Y |  |
+| BEN_SEXO | NUMBER | 22 | 1 |  | Y |  |
+| BEN_FEC_NACIMIENTO | DATE | 7 |  |  | Y |  |
+| BEN_NAC_PAIS | NUMBER | 22 |  |  | Y |  |
+| BEN_NAC_UBIGEO | VARCHAR2 | 6 |  |  | Y |  |
+| BEN_PROC_PAIS | NUMBER | 22 |  |  | Y |  |
+| BEN_PROC_UBIGEO | VARCHAR2 | 6 |  |  | Y |  |
+| BEN_ELIMINADO | NUMBER | 22 | 1 |  | N | 0 |
+| BEN_FEC_INGRESO | DATE | 7 |  |  | Y |  |
+| BEN_ESTADO_FICHA | NUMBER | 22 |  |  | Y | 1 |
+| BEN_DATOS_RENIEC | NUMBER | 22 |  |  | Y |  |
+| BEN_RASGOS_FISICOS | VARCHAR2 | 500 |  |  | Y |  |
+
+### SG_BORRADOR_TEMPORAL
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| BT_IDUSUARIO | NUMBER | 22 | 10 |  | N |  |
+| BT_FORMKEY | VARCHAR2 | 120 |  |  | N |  |
+| BT_PAYLOAD | CLOB | 4000 |  |  | N |  |
+| BT_FECCREACION | DATE | 7 |  |  | N |  |
+| BT_FECACTUALIZACION | DATE | 7 |  |  | N |  |
+| BT_FECEXPIRACION | DATE | 7 |  |  | N |  |
+
+### SG_CAR_DIRECTORIO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_CAR | NUMBER | 22 | 10 |  | N | "USRSEGURIDAD"."ISEQ$$_92499".nextval |
+| CAR_CODIGO | VARCHAR2 | 20 |  |  | N |  |
+| CAR_NOMBRE | VARCHAR2 | 250 |  |  | N |  |
+| CAR_TIPO | VARCHAR2 | 60 |  |  | Y |  |
+| CAR_ADMINISTRACION | VARCHAR2 | 60 |  |  | Y |  |
+| CAR_SITUACION | VARCHAR2 | 200 |  |  | Y |  |
+| CAR_DEPARTAMENTO | VARCHAR2 | 80 |  |  | Y |  |
+| CAR_PROVINCIA | VARCHAR2 | 80 |  |  | Y |  |
+| CAR_DISTRITO | VARCHAR2 | 80 |  |  | Y |  |
+| CAR_UBIGEO | VARCHAR2 | 6 |  |  | Y |  |
+| CAR_DIRECCION | VARCHAR2 | 400 |  |  | Y |  |
+| CAR_TELEFONO | VARCHAR2 | 50 |  |  | Y |  |
+| CAR_FECHA_CORTE | DATE | 7 |  |  | Y |  |
+| CAR_ESTADO | NUMBER | 22 | 1 |  | N | 1 |
+| USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
+
+### SG_CARGO_USUARIO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| SFP_UNIDAD | NUMBER | 22 |  |  | Y |  |
+| SFP_CENTRO | NUMBER | 22 |  |  | Y |  |
+| SFP_CARGO | NUMBER | 22 |  |  | Y |  |
+| SFP_USUARIO | NUMBER | 22 |  |  | Y |  |
+| SFP_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
+| SFP_FEC_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
+| SFP_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| SFP_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| SFP_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+
+### SG_CATALOGO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_CATALOGO | NUMBER | 22 |  |  | N |  |
+| CAT_GRUPO | NUMBER | 22 | 4 |  | Y | 38 |
+| CAT_SUBGRUPO | NUMBER | 22 | 4 |  | Y |  |
+| CAT_TIPO | NUMBER | 22 | 5 |  | Y |  |
+| CAT_DESCRIPCION | VARCHAR2 | 150 |  |  | Y |  |
+| CAT_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
+
+### SG_CENTRO_EDUCATIVO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| COD_MOD | VARCHAR2 | 8 |  |  | N |  |
+| ANEXO | NUMBER | 22 | 1 |  | Y |  |
+| CODLOCAL | VARCHAR2 | 10 |  |  | Y |  |
+| CEN_EDU | VARCHAR2 | 150 |  |  | Y |  |
+| NIV_MOD | VARCHAR2 | 2 |  |  | Y |  |
+| D_NIV_MOD | VARCHAR2 | 50 |  |  | Y |  |
+| D_FORMA | VARCHAR2 | 25 |  |  | Y |  |
+| COD_CAR | VARCHAR2 | 1 |  |  | Y |  |
+| D_COD_CAR | VARCHAR2 | 25 |  |  | Y |  |
+| TIPSSEXO | NUMBER | 22 | 1 |  | Y |  |
+| D_TIPSSEXO | VARCHAR2 | 10 |  |  | Y |  |
+| GESTION | NUMBER | 22 | 1 |  | Y |  |
+| D_GESTION | VARCHAR2 | 30 |  |  | Y |  |
+| GES_DEP | VARCHAR2 | 2 |  |  | Y |  |
+| D_GES_DEP | VARCHAR2 | 50 |  |  | Y |  |
+| DIRECTOR | VARCHAR2 | 150 |  |  | Y |  |
+| TELEFONO | VARCHAR2 | 50 |  |  | Y |  |
+| EMAIL | VARCHAR2 | 50 |  |  | Y |  |
+| PAGWEB | VARCHAR2 | 50 |  |  | Y |  |
+| DIR_CEN | VARCHAR2 | 150 |  |  | Y |  |
+| REFERENCIA | VARCHAR2 | 200 |  |  | Y |  |
+| LOCALIDAD | VARCHAR2 | 80 |  |  | Y |  |
+| CODCP_INEI | VARCHAR2 | 10 |  |  | Y |  |
+| CODCCPP | VARCHAR2 | 6 |  |  | Y |  |
+| CEN_POB | VARCHAR2 | 50 |  |  | Y |  |
+| AREA_CENSO | NUMBER | 22 | 2 |  | Y |  |
+| DAREACENSO | VARCHAR2 | 10 |  |  | Y |  |
+| CODGEO | VARCHAR2 | 6 |  |  | Y |  |
+| D_DPTO | VARCHAR2 | 50 |  |  | Y |  |
+| D_PROV | VARCHAR2 | 50 |  |  | Y |  |
+| D_DIST | VARCHAR2 | 50 |  |  | Y |  |
+| D_REGION | VARCHAR2 | 50 |  |  | Y |  |
+| CODOOII | VARCHAR2 | 6 |  |  | Y |  |
+| D_DREUGEL | VARCHAR2 | 80 |  |  | Y |  |
+| NLAT_IE | VARCHAR2 | 15 |  |  | Y |  |
+| NLONG_IE | VARCHAR2 | 15 |  |  | Y |  |
+| TIPOPROG | NUMBER | 22 | 2 |  | Y |  |
+| D_TIPOPROG | VARCHAR2 | 50 |  |  | Y |  |
+| COD_TUR | NUMBER | 22 | 2 |  | Y |  |
+| D_COD_TUR | VARCHAR2 | 50 |  |  | Y |  |
+| ESTADO | NUMBER | 22 | 1 |  | Y |  |
+| D_ESTADO | VARCHAR2 | 10 |  |  | Y |  |
+| D_FTE_DATO | VARCHAR2 | 10 |  |  | Y |  |
+| TALUM_HOM | NUMBER | 22 | 8 |  | Y |  |
+| TALUM_MUJ | NUMBER | 22 | 8 |  | Y |  |
+| TALUMNO | NUMBER | 22 | 8 |  | Y |  |
+| TDOCENTE | NUMBER | 22 | 8 |  | Y |  |
+| TSECCION | NUMBER | 22 | 8 |  | Y |  |
+
+### SG_CIE_10
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_CIE | NUMBER | 22 |  |  | N |  |
+| CIE_NOMBRE | VARCHAR2 | 250 |  |  | N |  |
+| CIE_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
+
+### SG_CONSULTA_AVANZADA_ACC
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| CAV_UNIDAD | NUMBER | 22 |  |  | N |  |
+| CAV_PERSONAL | NUMBER | 22 |  |  | N |  |
+| CAV_CLAVE | VARCHAR2 | 500 |  |  | N |  |
+| CAV_FEC_INICIO | DATE | 7 |  |  | Y |  |
+| CAV_FEC_FIN | DATE | 7 |  |  | Y |  |
+| CAV_ESTADO | NUMBER | 22 | 1 |  | N | 1 |
+| CAV_FEC_REGISTRO | DATE | 7 |  |  | N | SYSDATE |
+| CAV_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+
 ### SGCR_TDR
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -14326,40 +14699,95 @@
 | N_TIPO_ORDEN_CONTRATO | NUMBER | 22 |  |  | Y | 5703 |
 | V_NRO_ORDEN_2 | VARCHAR2 | 10 |  |  | Y |  |
 
-### SGEO_POBLACION_ATENDIDA
+### SG_DATOS_SALUD
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_POBLACION | NUMBER | 22 |  |  | N |  |
-| POB_TIPO_SERVICIO | NUMBER | 22 |  |  | N |  |
-| POB_ID_SPDF | NUMBER | 22 |  |  | N |  |
-| POB_ANIO | NUMBER | 22 | 4 |  | N |  |
-| POB_MES | NUMBER | 22 | 2 |  | N |  |
-| POB_TOTAL | NUMBER | 22 |  |  | N |  |
-| POB_ESTADO | NUMBER | 22 |  |  | N | 1 |
-| POB_ELIMINADO | NUMBER | 22 |  |  | N | 0 |
-| POB_USU_REGISTRO | NUMBER | 22 | 11 |  | Y |  |
-| POB_FEC_REGISTRO | DATE | 7 |  |  | Y | SYSDATE |
-| POB_USU_ACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
-| POB_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-| POB_USU_ELIMINA | NUMBER | 22 | 11 |  | Y |  |
-| POB_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+| ID_SALUD | NUMBER | 22 |  |  | N |  |
+| FK_BENEFICIARIO | NUMBER | 22 |  |  | N |  |
+| TIENE_DISCAPACIDAD | NUMBER | 22 |  |  | Y |  |
+| GRADO_DISCAPACIDAD_FISICA | NUMBER | 22 |  |  | Y |  |
+| GRADO_DISCAPACIDAD_INTELECTUAL | NUMBER | 22 |  |  | Y |  |
+| GRADO_DISCAPACIDAD_SENSORIAL | NUMBER | 22 |  |  | Y |  |
+| GRADO_DISCAPACIDAD_MENTAL | NUMBER | 22 |  |  | Y |  |
+| DIAGNOSTICO_CERTIFICADO_MINSA | NUMBER | 22 |  |  | Y |  |
+| POSEE_CARNET_DISCAPACIDAD | NUMBER | 22 |  |  | Y |  |
+| TIPO_DESPLAZAMIENTO | NUMBER | 22 |  |  | Y |  |
+| MOTIVO_DIFICULTAD_DESPLAZ | NUMBER | 22 |  |  | Y |  |
+| TIPO_DIFICULTAD_MOV_EXTREMIDAD | NUMBER | 22 |  |  | Y |  |
+| TIENE_DIFICULTAD_HABLA | NUMBER | 22 |  |  | Y |  |
+| METODO_COMUNICACION | NUMBER | 22 |  |  | Y |  |
+| TIENE_PATOLOGIA_CRONICA | NUMBER | 22 |  |  | Y |  |
+| NIVEL_HEMOGLOBINA | NUMBER | 22 |  |  | Y |  |
+| GRADO_ANEMIA | NUMBER | 22 |  |  | Y |  |
+| PESO | NUMBER | 22 |  |  | Y |  |
+| TALLA | NUMBER | 22 |  |  | Y |  |
+| IMC | NUMBER | 22 |  |  | Y |  |
+| TIENE_TRANSTORNO_NEUROLOGICO | NUMBER | 22 |  |  | Y |  |
+| TIENE_TRANSTORNO_PSIQUIATRICO | NUMBER | 22 |  |  | Y |  |
+| TRANSTORNO_NEUROLOGICO | NUMBER | 22 |  |  | Y |  |
+| TRANSTORNO_PSIQUIATRICO | NUMBER | 22 |  |  | Y |  |
+| TIPO_TRANSTORNO_CONDUCTA | NUMBER | 22 |  |  | Y |  |
+| TIENE_DIFICULTAD_COMPRENSION | NUMBER | 22 |  |  | Y |  |
+| TIPO_DIFICULTAD_COMPRESION | NUMBER | 22 |  |  | Y |  |
+| REALIZA_ACTIVIDAD_VIDA_DIARIA | NUMBER | 22 |  |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 11 |  | Y |  |
+| FEC_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
+| USU_ACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
+| FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| DS_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
+| DS_ACTIVIDADES | VARCHAR2 | 15 |  |  | Y |  |
+| DS_NO_COME_SOLO | NUMBER | 22 |  |  | Y |  |
+| DS_NO_VISTE_SOLO | NUMBER | 22 |  |  | Y |  |
+| DS_NO_ACUDE_BANO_SOLO | NUMBER | 22 |  |  | Y |  |
+| DS_NO_BANA_SOLO | NUMBER | 22 |  |  | Y |  |
+| DS_RES_EVAL_FUNCIONAL | NUMBER | 22 |  |  | Y |  |
+| DS_RES_EVAL_COGNITIVA | NUMBER | 22 |  |  | Y |  |
+| DS_RES_EVAL_AFECTIVA | NUMBER | 22 |  |  | Y |  |
+| DS_RES_EVAL_SOCIAL | NUMBER | 22 |  |  | Y |  |
+| DS_DIAGNOSTICO_CERT_AREA | NUMBER | 22 |  |  | Y |  |
+| DS_CATEGORIA_SALUD_PAM | NUMBER | 22 |  |  | Y |  |
+| DS_TRASTORNO_MENTAL | NUMBER | 22 |  |  | Y |  |
+| DS_TRASTORNO_MENTAL_TIPO | NUMBER | 22 |  |  | Y |  |
+| DS_PRUEBA_COVID | NUMBER | 22 | 1 |  | Y |  |
+| DS_PRUEBA_COVID_TIPO | NUMBER | 22 | 6 |  | Y |  |
+| DS_PRUEBA_COVID_FECHA | DATE | 7 |  |  | Y |  |
+| DS_PRUEBA_COVID_RESULTADO | NUMBER | 22 | 1 |  | Y |  |
+| DS_ALERGIA_MED | NUMBER | 22 | 1 |  | Y |  |
+| DS_ALERGIA_MED_DET | VARCHAR2 | 100 |  |  | Y |  |
+| DS_ALERGIA_ALIM | NUMBER | 22 | 1 |  | Y |  |
+| DS_ALERGIA_ALIM_DET | VARCHAR2 | 100 |  |  | Y |  |
+| DS_TIENE_ENFERMEDAD_1 | NUMBER | 22 |  |  | Y |  |
+| DS_TIENE_ENFERMEDAD_2 | NUMBER | 22 |  |  | Y |  |
+| DS_ENFERMEDAD_TRANSMISIBLE_1 | NUMBER | 22 |  |  | Y |  |
+| DS_ENFERMEDAD_TRANSMISIBLE_2 | NUMBER | 22 |  |  | Y |  |
+| DS_ENFERMEDAD_1 | NUMBER | 22 |  |  | Y |  |
+| DS_ENFERMEDAD_2 | NUMBER | 22 |  |  | Y |  |
+| DS_TIPO_MOVIMIENTO_DESPL | NUMBER | 22 |  |  | Y |  |
+| DS_ELIMINADO | NUMBER | 22 | 1 |  | N | 0 |
 
-### SGEO_USUARIO_PERFIL
+### SG_DOCUMENTO
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_USUARIO_PERFIL | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_375181".nextval |
-| ID_USUARIO | NUMBER | 22 |  |  | N |  |
-| ID_PERFIL | NUMBER | 22 |  |  | N |  |
-| USP_ESTADO | NUMBER | 22 |  |  | N | 1 |
-| USP_ELIMINADO | NUMBER | 22 |  |  | N | 0 |
-| USP_USU_REGISTRO | NUMBER | 22 | 11 |  | Y |  |
-| USP_FEC_REGISTRO | DATE | 7 |  |  | Y |  |
-| USP_USU_ACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
-| USP_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-| USP_USU_ELIMINA | NUMBER | 22 | 11 |  | Y |  |
-| USP_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+| ID_DOCUMENTO | NUMBER | 22 |  |  | N |  |
+| DOC_ESTADIA | NUMBER | 22 |  |  | Y |  |
+| DOC_TIPO | NUMBER | 22 |  |  | Y |  |
+| DOC_PRESENTO | NUMBER | 22 | 1 |  | Y |  |
+| DOC_ARCHIVO | BLOB | 4000 |  |  | Y |  |
+| DOC_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
+| DOC_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| DOC_FEC_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
+| DOC_BENEFICIARIO_TEMP | NUMBER | 22 |  |  | Y |  |
+| DOC_ELIMINADO | NUMBER | 22 |  |  | N | 0 |
+| DOC_USU_ELIMINA | NUMBER | 22 | 11 |  | Y | NULL |
+| DOC_FEC_ELIMINA | DATE | 7 |  |  | Y | NULL |
+| DOC_NOMBRE | VARCHAR2 | 500 |  |  | Y |  |
+| DOC_NUM_DOCUMENTO | VARCHAR2 | 500 |  |  | Y |  |
+| DOC_FEC_EMISION | DATE | 7 |  |  | Y |  |
+| DOC_DESCRIPCION | VARCHAR2 | 150 |  |  | Y |  |
+| DOC_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| DOC_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
 
 ### SGE_CHEQUE
 
@@ -14553,6 +14981,57 @@
 | GC_IDGIRADOR_CP | NUMBER | 22 |  |  | Y |  |
 | GC_ID_COMPROBANTE_PAGO | NUMBER | 22 |  |  | Y |  |
 | GC_ID_GIRADOR | NUMBER | 22 |  |  | Y |  |
+
+### SG_EGRESO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_ESTADIA | NUMBER | 22 |  |  | Y |  |
+| CENTRO | NUMBER | 22 |  |  | Y |  |
+| RESIDENTE | NUMBER | 22 |  |  | Y |  |
+| FECHA | DATE | 7 |  |  | Y |  |
+| MOTIVO | NUMBER | 22 |  |  | Y |  |
+| DESCRIPCION | VARCHAR2 | 200 |  |  | Y |  |
+| TIPO_DOCUMENTO | NUMBER | 22 |  |  | Y |  |
+| NUMERO_DOCUMENTO | VARCHAR2 | 100 |  |  | Y |  |
+| FECHA_DOCUMENTO | DATE | 7 |  |  | Y |  |
+| DOCUMENTO | BLOB | 4000 |  |  | Y |  |
+| OBSERVACIONES | VARCHAR2 | 500 |  |  | Y |  |
+
+### SGEO_POBLACION_ATENDIDA
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_POBLACION | NUMBER | 22 |  |  | N |  |
+| POB_TIPO_SERVICIO | NUMBER | 22 |  |  | N |  |
+| POB_ID_SPDF | NUMBER | 22 |  |  | N |  |
+| POB_ANIO | NUMBER | 22 | 4 |  | N |  |
+| POB_MES | NUMBER | 22 | 2 |  | N |  |
+| POB_TOTAL | NUMBER | 22 |  |  | N |  |
+| POB_ESTADO | NUMBER | 22 |  |  | N | 1 |
+| POB_ELIMINADO | NUMBER | 22 |  |  | N | 0 |
+| POB_USU_REGISTRO | NUMBER | 22 | 11 |  | Y |  |
+| POB_FEC_REGISTRO | DATE | 7 |  |  | Y | SYSDATE |
+| POB_USU_ACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
+| POB_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| POB_USU_ELIMINA | NUMBER | 22 | 11 |  | Y |  |
+| POB_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+
+### SGEO_USUARIO_PERFIL
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_USUARIO_PERFIL | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83563".nextval |
+| ID_USUARIO | NUMBER | 22 |  |  | N |  |
+| ID_PERFIL | NUMBER | 22 |  |  | N |  |
+| USP_ESTADO | NUMBER | 22 |  |  | N | 1 |
+| USP_ELIMINADO | NUMBER | 22 |  |  | N | 0 |
+| USP_USU_REGISTRO | NUMBER | 22 | 11 |  | Y |  |
+| USP_FEC_REGISTRO | DATE | 7 |  |  | Y |  |
+| USP_USU_ACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
+| USP_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| USP_USU_ELIMINA | NUMBER | 22 | 11 |  | Y |  |
+| USP_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
 
 ### SGE_PAPELETA
 
@@ -14752,283 +15231,6 @@
 | USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
 | FEC_ELIMINA | DATE | 7 |  |  | Y |  |
 
-### SGE_T6
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID | NUMBER | 22 |  |  | Y |  |
-| ANIO | VARCHAR2 | 4 |  |  | Y |  |
-| META | VARCHAR2 | 5 |  |  | Y |  |
-| EXPEDIENTE | VARCHAR2 | 10 |  |  | Y |  |
-| USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-| FEC_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
-| USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
-| FEC_ELIMINA | DATE | 7 |  |  | Y |  |
-| USU_MODIFICA | NUMBER | 22 |  |  | Y |  |
-| FEC_MODIFICA | DATE | 7 |  |  | Y |  |
-
-### SGE_VAUCHER_DEP
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID | NUMBER | 22 |  |  | Y |  |
-| ANIO | VARCHAR2 | 4 |  |  | Y |  |
-| META | VARCHAR2 | 5 |  |  | Y |  |
-| EXPEDIENTE | VARCHAR2 | 10 |  |  | Y |  |
-| USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-| FEC_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
-| USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
-| FEC_ELIMINA | DATE | 7 |  |  | Y |  |
-| USU_MODIFICA | NUMBER | 22 |  |  | Y |  |
-| FEC_MODIFICA | DATE | 7 |  |  | Y |  |
-
-### SG_ARCHIVO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_SG_ARCHIVO | NUMBER | 22 |  |  | N |  |
-| SGA_TABLA | VARCHAR2 | 30 |  |  | N |  |
-| SGA_COLUMNA | VARCHAR2 | 30 |  |  | N |  |
-| SGA_ID | NUMBER | 22 |  |  | N |  |
-| SGA_SECUENCIA | NUMBER | 22 |  |  | Y |  |
-| SGA_TIPO_CONTENIDO | VARCHAR2 | 50 |  |  | Y |  |
-| SGA_NOMBRE | VARCHAR2 | 260 |  |  | Y |  |
-| SGA_CONTENIDO | BLOB | 4000 |  |  | Y |  |
-| SGA_ESTADO | NUMBER | 22 |  |  | Y | 1 |
-| SGA_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-| SGA_FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
-| SGA_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
-| SGA_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-
-### SG_BENEFICIARIO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_BENEFICIARIO | NUMBER | 22 |  |  | N |  |
-| FK_PERSONA | NUMBER | 22 |  |  | Y |  |
-| FK_CENTRO | NUMBER | 22 |  |  | N |  |
-| BEN_REGISTRA_DATOS_DEFINITIVOS | NUMBER | 22 | 1 |  | Y | 0 |
-| BEN_TIENE_FICHA_INGRESO | NUMBER | 22 | 1 |  | Y | 0 |
-| BEN_USU_REGISTRA | NUMBER | 22 | 11 |  | Y |  |
-| BEN_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
-| BEN_USU_ACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
-| BEN_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-| BEN_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
-| BEN_TIPO_DOCUMENTO | NUMBER | 22 |  |  | Y |  |
-| BEN_NRO_DOCUMENTO | VARCHAR2 | 15 |  |  | Y |  |
-| BEN_PRIMER_APELLIDO | VARCHAR2 | 40 |  |  | Y |  |
-| BEN_SEGUNDO_APELLIDO | VARCHAR2 | 40 |  |  | Y |  |
-| BEN_NOMBRES | VARCHAR2 | 50 |  |  | Y |  |
-| BEN_SEXO | NUMBER | 22 | 1 |  | Y |  |
-| BEN_FEC_NACIMIENTO | DATE | 7 |  |  | Y |  |
-| BEN_NAC_PAIS | NUMBER | 22 |  |  | Y |  |
-| BEN_NAC_UBIGEO | VARCHAR2 | 6 |  |  | Y |  |
-| BEN_PROC_PAIS | NUMBER | 22 |  |  | Y |  |
-| BEN_PROC_UBIGEO | VARCHAR2 | 6 |  |  | Y |  |
-| BEN_ELIMINADO | NUMBER | 22 | 1 |  | N | 0 |
-| BEN_FEC_INGRESO | DATE | 7 |  |  | Y |  |
-| BEN_ESTADO_FICHA | NUMBER | 22 |  |  | Y | 1 |
-| BEN_DATOS_RENIEC | NUMBER | 22 |  |  | Y |  |
-
-### SG_CARGO_USUARIO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| SFP_UNIDAD | NUMBER | 22 |  |  | Y |  |
-| SFP_CENTRO | NUMBER | 22 |  |  | Y |  |
-| SFP_CARGO | NUMBER | 22 |  |  | Y |  |
-| SFP_USUARIO | NUMBER | 22 |  |  | Y |  |
-| SFP_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
-| SFP_FEC_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
-| SFP_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-| SFP_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-| SFP_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
-
-### SG_CATALOGO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_CATALOGO | NUMBER | 22 |  |  | N |  |
-| CAT_GRUPO | NUMBER | 22 | 4 |  | Y | 38 |
-| CAT_SUBGRUPO | NUMBER | 22 | 4 |  | Y |  |
-| CAT_TIPO | NUMBER | 22 | 5 |  | Y |  |
-| CAT_DESCRIPCION | VARCHAR2 | 150 |  |  | Y |  |
-| CAT_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
-
-### SG_CENTRO_EDUCATIVO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| COD_MOD | VARCHAR2 | 8 |  |  | N |  |
-| ANEXO | NUMBER | 22 | 1 |  | Y |  |
-| CODLOCAL | VARCHAR2 | 10 |  |  | Y |  |
-| CEN_EDU | VARCHAR2 | 150 |  |  | Y |  |
-| NIV_MOD | VARCHAR2 | 2 |  |  | Y |  |
-| D_NIV_MOD | VARCHAR2 | 50 |  |  | Y |  |
-| D_FORMA | VARCHAR2 | 25 |  |  | Y |  |
-| COD_CAR | VARCHAR2 | 1 |  |  | Y |  |
-| D_COD_CAR | VARCHAR2 | 25 |  |  | Y |  |
-| TIPSSEXO | NUMBER | 22 | 1 |  | Y |  |
-| D_TIPSSEXO | VARCHAR2 | 10 |  |  | Y |  |
-| GESTION | NUMBER | 22 | 1 |  | Y |  |
-| D_GESTION | VARCHAR2 | 30 |  |  | Y |  |
-| GES_DEP | VARCHAR2 | 2 |  |  | Y |  |
-| D_GES_DEP | VARCHAR2 | 50 |  |  | Y |  |
-| DIRECTOR | VARCHAR2 | 150 |  |  | Y |  |
-| TELEFONO | VARCHAR2 | 50 |  |  | Y |  |
-| EMAIL | VARCHAR2 | 50 |  |  | Y |  |
-| PAGWEB | VARCHAR2 | 50 |  |  | Y |  |
-| DIR_CEN | VARCHAR2 | 150 |  |  | Y |  |
-| REFERENCIA | VARCHAR2 | 200 |  |  | Y |  |
-| LOCALIDAD | VARCHAR2 | 80 |  |  | Y |  |
-| CODCP_INEI | VARCHAR2 | 10 |  |  | Y |  |
-| CODCCPP | VARCHAR2 | 6 |  |  | Y |  |
-| CEN_POB | VARCHAR2 | 50 |  |  | Y |  |
-| AREA_CENSO | NUMBER | 22 | 2 |  | Y |  |
-| DAREACENSO | VARCHAR2 | 10 |  |  | Y |  |
-| CODGEO | VARCHAR2 | 6 |  |  | Y |  |
-| D_DPTO | VARCHAR2 | 50 |  |  | Y |  |
-| D_PROV | VARCHAR2 | 50 |  |  | Y |  |
-| D_DIST | VARCHAR2 | 50 |  |  | Y |  |
-| D_REGION | VARCHAR2 | 50 |  |  | Y |  |
-| CODOOII | VARCHAR2 | 6 |  |  | Y |  |
-| D_DREUGEL | VARCHAR2 | 80 |  |  | Y |  |
-| NLAT_IE | VARCHAR2 | 15 |  |  | Y |  |
-| NLONG_IE | VARCHAR2 | 15 |  |  | Y |  |
-| TIPOPROG | NUMBER | 22 | 2 |  | Y |  |
-| D_TIPOPROG | VARCHAR2 | 50 |  |  | Y |  |
-| COD_TUR | NUMBER | 22 | 2 |  | Y |  |
-| D_COD_TUR | VARCHAR2 | 50 |  |  | Y |  |
-| ESTADO | NUMBER | 22 | 1 |  | Y |  |
-| D_ESTADO | VARCHAR2 | 10 |  |  | Y |  |
-| D_FTE_DATO | VARCHAR2 | 10 |  |  | Y |  |
-| TALUM_HOM | NUMBER | 22 | 8 |  | Y |  |
-| TALUM_MUJ | NUMBER | 22 | 8 |  | Y |  |
-| TALUMNO | NUMBER | 22 | 8 |  | Y |  |
-| TDOCENTE | NUMBER | 22 | 8 |  | Y |  |
-| TSECCION | NUMBER | 22 | 8 |  | Y |  |
-
-### SG_CIE_10
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_CIE | NUMBER | 22 |  |  | N |  |
-| CIE_NOMBRE | VARCHAR2 | 250 |  |  | N |  |
-| CIE_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
-
-### SG_CONSULTA_AVANZADA_ACC
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| CAV_UNIDAD | NUMBER | 22 |  |  | N |  |
-| CAV_PERSONAL | NUMBER | 22 |  |  | N |  |
-| CAV_CLAVE | VARCHAR2 | 500 |  |  | N |  |
-| CAV_FEC_INICIO | DATE | 7 |  |  | Y |  |
-| CAV_FEC_FIN | DATE | 7 |  |  | Y |  |
-| CAV_ESTADO | NUMBER | 22 | 1 |  | N | 1 |
-| CAV_FEC_REGISTRO | DATE | 7 |  |  | N | SYSDATE |
-| CAV_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-
-### SG_DATOS_SALUD
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_SALUD | NUMBER | 22 |  |  | N |  |
-| FK_BENEFICIARIO | NUMBER | 22 |  |  | N |  |
-| TIENE_DISCAPACIDAD | NUMBER | 22 |  |  | Y |  |
-| GRADO_DISCAPACIDAD_FISICA | NUMBER | 22 |  |  | Y |  |
-| GRADO_DISCAPACIDAD_INTELECTUAL | NUMBER | 22 |  |  | Y |  |
-| GRADO_DISCAPACIDAD_SENSORIAL | NUMBER | 22 |  |  | Y |  |
-| GRADO_DISCAPACIDAD_MENTAL | NUMBER | 22 |  |  | Y |  |
-| DIAGNOSTICO_CERTIFICADO_MINSA | NUMBER | 22 |  |  | Y |  |
-| POSEE_CARNET_DISCAPACIDAD | NUMBER | 22 |  |  | Y |  |
-| TIPO_DESPLAZAMIENTO | NUMBER | 22 |  |  | Y |  |
-| MOTIVO_DIFICULTAD_DESPLAZ | NUMBER | 22 |  |  | Y |  |
-| TIPO_DIFICULTAD_MOV_EXTREMIDAD | NUMBER | 22 |  |  | Y |  |
-| TIENE_DIFICULTAD_HABLA | NUMBER | 22 |  |  | Y |  |
-| METODO_COMUNICACION | NUMBER | 22 |  |  | Y |  |
-| TIENE_PATOLOGIA_CRONICA | NUMBER | 22 |  |  | Y |  |
-| NIVEL_HEMOGLOBINA | NUMBER | 22 |  |  | Y |  |
-| GRADO_ANEMIA | NUMBER | 22 |  |  | Y |  |
-| PESO | NUMBER | 22 |  |  | Y |  |
-| TALLA | NUMBER | 22 |  |  | Y |  |
-| IMC | NUMBER | 22 |  |  | Y |  |
-| TIENE_TRANSTORNO_NEUROLOGICO | NUMBER | 22 |  |  | Y |  |
-| TIENE_TRANSTORNO_PSIQUIATRICO | NUMBER | 22 |  |  | Y |  |
-| TRANSTORNO_NEUROLOGICO | NUMBER | 22 |  |  | Y |  |
-| TRANSTORNO_PSIQUIATRICO | NUMBER | 22 |  |  | Y |  |
-| TIPO_TRANSTORNO_CONDUCTA | NUMBER | 22 |  |  | Y |  |
-| TIENE_DIFICULTAD_COMPRENSION | NUMBER | 22 |  |  | Y |  |
-| TIPO_DIFICULTAD_COMPRESION | NUMBER | 22 |  |  | Y |  |
-| REALIZA_ACTIVIDAD_VIDA_DIARIA | NUMBER | 22 |  |  | Y |  |
-| USU_REGISTRA | NUMBER | 22 | 11 |  | Y |  |
-| FEC_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
-| USU_ACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
-| FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-| DS_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
-| DS_ACTIVIDADES | VARCHAR2 | 15 |  |  | Y |  |
-| DS_NO_COME_SOLO | NUMBER | 22 |  |  | Y |  |
-| DS_NO_VISTE_SOLO | NUMBER | 22 |  |  | Y |  |
-| DS_NO_ACUDE_BANO_SOLO | NUMBER | 22 |  |  | Y |  |
-| DS_NO_BANA_SOLO | NUMBER | 22 |  |  | Y |  |
-| DS_RES_EVAL_FUNCIONAL | NUMBER | 22 |  |  | Y |  |
-| DS_RES_EVAL_COGNITIVA | NUMBER | 22 |  |  | Y |  |
-| DS_RES_EVAL_AFECTIVA | NUMBER | 22 |  |  | Y |  |
-| DS_RES_EVAL_SOCIAL | NUMBER | 22 |  |  | Y |  |
-| DS_DIAGNOSTICO_CERT_AREA | NUMBER | 22 |  |  | Y |  |
-| DS_CATEGORIA_SALUD_PAM | NUMBER | 22 |  |  | Y |  |
-| DS_TRASTORNO_MENTAL | NUMBER | 22 |  |  | Y |  |
-| DS_TRASTORNO_MENTAL_TIPO | NUMBER | 22 |  |  | Y |  |
-| DS_PRUEBA_COVID | NUMBER | 22 | 1 |  | Y |  |
-| DS_PRUEBA_COVID_TIPO | NUMBER | 22 | 6 |  | Y |  |
-| DS_PRUEBA_COVID_FECHA | DATE | 7 |  |  | Y |  |
-| DS_PRUEBA_COVID_RESULTADO | NUMBER | 22 | 1 |  | Y |  |
-| DS_ALERGIA_MED | NUMBER | 22 | 1 |  | Y |  |
-| DS_ALERGIA_MED_DET | VARCHAR2 | 100 |  |  | Y |  |
-| DS_ALERGIA_ALIM | NUMBER | 22 | 1 |  | Y |  |
-| DS_ALERGIA_ALIM_DET | VARCHAR2 | 100 |  |  | Y |  |
-| DS_TIENE_ENFERMEDAD_1 | NUMBER | 22 |  |  | Y |  |
-| DS_TIENE_ENFERMEDAD_2 | NUMBER | 22 |  |  | Y |  |
-| DS_ENFERMEDAD_TRANSMISIBLE_1 | NUMBER | 22 |  |  | Y |  |
-| DS_ENFERMEDAD_TRANSMISIBLE_2 | NUMBER | 22 |  |  | Y |  |
-| DS_ENFERMEDAD_1 | NUMBER | 22 |  |  | Y |  |
-| DS_ENFERMEDAD_2 | NUMBER | 22 |  |  | Y |  |
-| DS_TIPO_MOVIMIENTO_DESPL | NUMBER | 22 |  |  | Y |  |
-| DS_ELIMINADO | NUMBER | 22 | 1 |  | N | 0 |
-
-### SG_DOCUMENTO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_DOCUMENTO | NUMBER | 22 |  |  | N |  |
-| DOC_ESTADIA | NUMBER | 22 |  |  | Y |  |
-| DOC_TIPO | NUMBER | 22 |  |  | Y |  |
-| DOC_PRESENTO | NUMBER | 22 | 1 |  | Y |  |
-| DOC_ARCHIVO | BLOB | 4000 |  |  | Y |  |
-| DOC_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
-| DOC_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-| DOC_FEC_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
-| DOC_BENEFICIARIO_TEMP | NUMBER | 22 |  |  | Y |  |
-| DOC_ELIMINADO | NUMBER | 22 |  |  | N | 0 |
-| DOC_USU_ELIMINA | NUMBER | 22 | 11 |  | Y | NULL |
-| DOC_FEC_ELIMINA | DATE | 7 |  |  | Y | NULL |
-
-### SG_EGRESO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_ESTADIA | NUMBER | 22 |  |  | Y |  |
-| CENTRO | NUMBER | 22 |  |  | Y |  |
-| RESIDENTE | NUMBER | 22 |  |  | Y |  |
-| FECHA | DATE | 7 |  |  | Y |  |
-| MOTIVO | NUMBER | 22 |  |  | Y |  |
-| DESCRIPCION | VARCHAR2 | 200 |  |  | Y |  |
-| TIPO_DOCUMENTO | NUMBER | 22 |  |  | Y |  |
-| NUMERO_DOCUMENTO | VARCHAR2 | 100 |  |  | Y |  |
-| FECHA_DOCUMENTO | DATE | 7 |  |  | Y |  |
-| DOCUMENTO | BLOB | 4000 |  |  | Y |  |
-| OBSERVACIONES | VARCHAR2 | 500 |  |  | Y |  |
-
 ### SG_ESTADIA
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -15087,7 +15289,7 @@
 | EST_TIPO_FAMILIA | NUMBER | 22 |  |  | Y |  |
 | EST_HIJO_EN_CENTRO | NUMBER | 22 | 1 |  | Y |  |
 | EST_GESTANDO | NUMBER | 22 |  |  | Y |  |
-| EST_TIPOLOGIA_INGRESO | VARCHAR2 | 80 |  |  | Y |  |
+| EST_TIPOLOGIA_INGRESO | VARCHAR2 | 200 |  |  | Y |  |
 | EST_GRUPO_ETARIO | NUMBER | 22 |  |  | Y |  |
 | EST_ESTA_INST_EDUC | NUMBER | 22 | 1 |  | Y |  |
 | EST_VICTIMA_IND_FEMINICIDIO | NUMBER | 22 |  |  | Y |  |
@@ -15124,6 +15326,20 @@
 | EST_ELIMINADO_MOTIVO | VARCHAR2 | 50 |  |  | Y |  |
 | EST_FECHA_POSIBLE_PARTO | DATE | 7 |  |  | Y |  |
 | EST_FECHA_PARTO | DATE | 7 |  |  | Y |  |
+| EST_MEDIDA_PROTECCION | NUMBER | 22 | 5 |  | Y |  |
+| EST_ES_OTRO_CAR | NUMBER | 22 | 1 |  | Y |  |
+| EST_ES_OTRO_CAR_TIEMPO | VARCHAR2 | 500 |  |  | Y |  |
+| EST_EXPEDIENTE | VARCHAR2 | 50 |  |  | Y |  |
+| EST_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| EST_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| EST_MEDIDA_PROTECCION_MOTIVO | VARCHAR2 | 500 |  |  | Y |  |
+| EST_VINCULO_MADRE | NUMBER | 22 | 10 |  | Y |  |
+| EST_OTRO_CAR_CENTRO | NUMBER | 22 | 10 |  | Y |  |
+| EST_OTRO_CAR_OTRO | VARCHAR2 | 250 |  |  | Y |  |
+| EST_OTRO_CAR_DIRECCION | VARCHAR2 | 400 |  |  | Y |  |
+| EST_OTRO_CAR_REFERENCIA | VARCHAR2 | 300 |  |  | Y |  |
+| EST_OTRO_CAR_TELEFONO | VARCHAR2 | 50 |  |  | Y |  |
+| EST_OTRO_CAR_UBIGEO | VARCHAR2 | 6 |  |  | Y |  |
 
 ### SG_ESTADIA_ALT
 
@@ -15138,6 +15354,80 @@
 | TRASLADO_INGRESO | NUMBER | 22 |  |  | Y |  |
 | TRASLADO_SALIDA | NUMBER | 22 |  |  | Y |  |
 | ESTADO | NUMBER | 22 | 1 |  | Y |  |
+
+### SG_ESTADIA_OTRO_CAR
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_OTRO_CAR | NUMBER | 22 | 10 |  | N | "USRSEGURIDAD"."ISEQ$$_92753".nextval |
+| FK_ESTADIA | NUMBER | 22 |  |  | N |  |
+| OCA_ORDEN | NUMBER | 22 | 3 |  | N |  |
+| OCA_CENTRO | NUMBER | 22 | 10 |  | Y |  |
+| OCA_CENTRO_OTRO | VARCHAR2 | 250 |  |  | Y |  |
+| OCA_TIEMPO | VARCHAR2 | 100 |  |  | Y |  |
+| OCA_DIRECCION | VARCHAR2 | 400 |  |  | Y |  |
+| OCA_REFERENCIA | VARCHAR2 | 300 |  |  | Y |  |
+| OCA_TELEFONO | VARCHAR2 | 50 |  |  | Y |  |
+| OCA_UBIGEO | VARCHAR2 | 6 |  |  | Y |  |
+| OCA_ESTADIA_ORIGEN | NUMBER | 22 |  |  | Y |  |
+| OCA_ELIMINADO | NUMBER | 22 | 1 |  | N | 0 |
+| USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
+| USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+
+### SGE_T6
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 |  |  | Y |  |
+| ANIO | VARCHAR2 | 4 |  |  | Y |  |
+| META | VARCHAR2 | 5 |  |  | Y |  |
+| EXPEDIENTE | VARCHAR2 | 10 |  |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| FEC_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
+| USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+| USU_MODIFICA | NUMBER | 22 |  |  | Y |  |
+| FEC_MODIFICA | DATE | 7 |  |  | Y |  |
+
+### SGE_VAUCHER_DEP
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 |  |  | Y |  |
+| ANIO | VARCHAR2 | 4 |  |  | Y |  |
+| META | VARCHAR2 | 5 |  |  | Y |  |
+| EXPEDIENTE | VARCHAR2 | 10 |  |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| FEC_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
+| USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+| USU_MODIFICA | NUMBER | 22 |  |  | Y |  |
+| FEC_MODIFICA | DATE | 7 |  |  | Y |  |
+
+### SG_FAMILIAR_HISTORIAL
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_HISTORIAL | NUMBER | 22 | 10 |  | N |  |
+| FK_FAMILIAR | NUMBER | 22 | 10 |  | N |  |
+| FK_BENEFICIARIO | NUMBER | 22 | 10 |  | N |  |
+| ACCION | VARCHAR2 | 20 |  |  | N |  |
+| ORIGEN | VARCHAR2 | 30 |  |  | Y |  |
+| DESCRIPCION | VARCHAR2 | 1000 |  |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 10 |  | N |  |
+| FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
+
+### SG_FAMILIAR_HISTORIAL_DETALLE
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_DETALLE | NUMBER | 22 | 10 |  | N |  |
+| FK_HISTORIAL | NUMBER | 22 | 10 |  | N |  |
+| CAMPO | VARCHAR2 | 50 |  |  | N |  |
+| VALOR_ANTERIOR | VARCHAR2 | 500 |  |  | Y |  |
+| VALOR_NUEVO | VARCHAR2 | 500 |  |  | Y |  |
 
 ### SG_FICHA_DATOS
 
@@ -15167,7 +15457,7 @@
 | FIC_TIPO_DOC_INGRESO | NUMBER | 22 |  |  | Y |  |
 | FIC_NUMERO_DOC_INGRESO | VARCHAR2 | 100 |  |  | Y |  |
 | FIC_PERFIL_INGRESO | NUMBER | 22 |  |  | Y |  |
-| FIC_TIPOLOGIA_INGRESO | VARCHAR2 | 50 |  |  | Y |  |
+| FIC_TIPOLOGIA_INGRESO | VARCHAR2 | 200 |  |  | Y |  |
 | FIC_SITUACION_LEGAL | NUMBER | 22 |  |  | Y |  |
 | FIC_MOTIVO_DIPAM | NUMBER | 22 |  |  | Y |  |
 | FIC_DERIVADO_POR | NUMBER | 22 |  |  | Y |  |
@@ -15245,6 +15535,376 @@
 | FIC_CERTIFICADO_MINSA | NUMBER | 22 |  |  | Y |  |
 | FIC_FECHA_POSIBLE_PARTO | DATE | 7 |  |  | Y |  |
 | FIC_FECHA_PARTO | DATE | 7 |  |  | Y |  |
+| FIC_CERRADA | NUMBER | 22 | 1 |  | Y | 0 |
+
+### SG_FICHA_EDUCACION
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_FICHA_EDUCACION | NUMBER | 22 | 10 |  | N |  |
+| FK_BENEFICIARIO | NUMBER | 22 | 10 |  | N |  |
+| FIC_ASISTE_COLEGIO | NUMBER | 22 | 1 |  | Y |  |
+| FIC_ULTIMO_GRADO_ESTUDIO | VARCHAR2 | 100 |  |  | Y |  |
+| FIC_ULTIMO_ANIO_ESTUDIO | VARCHAR2 | 10 |  |  | Y |  |
+| FIC_MODALIDAD_SISTEMA_EDUCATIVO | VARCHAR2 | 50 |  |  | Y |  |
+| FIC_NIVEL_QUE_CURSA | VARCHAR2 | 50 |  |  | Y |  |
+| FIC_GRADO_ESTUDIO_ACTUAL | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_CODIGO_MODULAR_IE | VARCHAR2 | 30 |  |  | Y |  |
+| FIC_NOMBRE_IE | VARCHAR2 | 250 |  |  | Y |  |
+| FIC_NIVEL_MODALIDAD_IE | VARCHAR2 | 150 |  |  | Y |  |
+| FIC_TIPO_GESTION_IE | VARCHAR2 | 80 |  |  | Y |  |
+| FIC_CULMINO_ANIO_ESCOLAR | NUMBER | 22 | 1 |  | Y |  |
+| FIC_FUE_PROMOVIDO | NUMBER | 22 | 1 |  | Y |  |
+| FIC_GRADO_PROMOVIDO | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_CETPRO_ASISTE | NUMBER | 22 | 1 |  | Y |  |
+| FIC_CETPRO_CODIGO_MODULAR | VARCHAR2 | 30 |  |  | Y |  |
+| FIC_CETPRO_NOMBRE | VARCHAR2 | 250 |  |  | Y |  |
+| FIC_CETPRO_CURSO | VARCHAR2 | 150 |  |  | Y |  |
+| FIC_SUP_UNIVERSITARIA | NUMBER | 22 | 1 |  | Y |  |
+| FIC_SUP_TECNOLOGICA | NUMBER | 22 | 1 |  | Y |  |
+| FIC_SUP_ARTISTICA | NUMBER | 22 | 1 |  | Y |  |
+| FIC_SUP_PEDAGOGICA | NUMBER | 22 | 1 |  | Y |  |
+| ADJUNTO_ARCHIVO | BLOB | 4000 |  |  | Y |  |
+| ADJUNTO_NOMBRE | VARCHAR2 | 250 |  |  | Y |  |
+| FIC_CERRADA | NUMBER | 22 | 1 |  | N | 0 |
+| ESTADO | NUMBER | 22 | 1 |  | N | 1 |
+| ELIMINADO | NUMBER | 22 | 1 |  | N | 0 |
+| USU_REGISTRA | NUMBER | 22 | 10 |  | N |  |
+| FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
+| USU_ACTUALIZA | NUMBER | 22 | 10 |  | Y |  |
+| FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| FIC_OBSERVACIONES | VARCHAR2 | 500 |  |  | Y |  |
+
+### SG_FICHA_PSICO_AGRESOR
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_DETALLE | NUMBER | 22 | 10 |  | N |  |
+| FK_FICHA_PSICOLOGICA | NUMBER | 22 | 10 |  | N |  |
+| FK_FAMILIAR | NUMBER | 22 | 10 |  | Y |  |
+| RELACION | VARCHAR2 | 50 |  |  | Y |  |
+| NOMBRE_OTRO | VARCHAR2 | 200 |  |  | Y |  |
+| FISICO | NUMBER | 22 | 1 |  | N | 0 |
+| SEXUAL | NUMBER | 22 | 1 |  | N | 0 |
+| PSICOLOGICO | NUMBER | 22 | 1 |  | N | 0 |
+| NEGLIGENCIA | NUMBER | 22 | 1 |  | N | 0 |
+
+### SG_FICHA_PSICO_CONDUCTA
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_DETALLE | NUMBER | 22 | 10 |  | N |  |
+| FK_FICHA_PSICOLOGICA | NUMBER | 22 | 10 |  | N |  |
+| CONDUCTA | VARCHAR2 | 50 |  |  | N |  |
+| NOMBRE_OTRO | VARCHAR2 | 100 |  |  | Y |  |
+| MARCADO | NUMBER | 22 | 1 |  | N | 0 |
+| OBSERVACION | VARCHAR2 | 300 |  |  | Y |  |
+
+### SG_FICHA_PSICO_INDICADOR
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_DETALLE | NUMBER | 22 | 10 |  | N |  |
+| FK_FICHA_PSICOLOGICA | NUMBER | 22 | 10 |  | N |  |
+| INDICADOR | VARCHAR2 | 50 |  |  | N |  |
+| MARCADO | NUMBER | 22 | 1 |  | N | 0 |
+| OBSERVACION | VARCHAR2 | 300 |  |  | Y |  |
+
+### SG_FICHA_PSICOLOGICA
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_FICHA_PSICOLOGICA | NUMBER | 22 | 10 |  | N |  |
+| FK_BENEFICIARIO | NUMBER | 22 | 10 |  | N |  |
+| RANGO_ETARIO | VARCHAR2 | 20 |  |  | N |  |
+| FIC_PSICOLOGO | VARCHAR2 | 200 |  |  | Y |  |
+| FIC_FECHA_APLICACION | VARCHAR2 | 10 |  |  | Y |  |
+| FIC_CONDICION_DISCAPACIDAD | NUMBER | 22 | 1 |  | Y |  |
+| FIC_DISC_INTELECTUAL | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_DISC_FISICO | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_DISC_SENSORIAL | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_DISC_MENTAL | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_SINDROME_DOWN | NUMBER | 22 | 1 |  | Y |  |
+| FIC_TRASTORNO_AUTISTA | NUMBER | 22 | 1 |  | Y |  |
+| FIC_HABLA | NUMBER | 22 | 1 |  | Y |  |
+| FIC_ESCUCHA | NUMBER | 22 | 1 |  | Y |  |
+| FIC_METODO_COMUNICACION | VARCHAR2 | 50 |  |  | Y |  |
+| FIC_DIFICULTAD_MOVILIDAD | NUMBER | 22 | 1 |  | Y |  |
+| FIC_MALTRATO_EXISTE | NUMBER | 22 | 1 |  | Y |  |
+| FIC_MALTRATO_FISICO | NUMBER | 22 | 1 |  | Y |  |
+| FIC_MALTRATO_SEXUAL | NUMBER | 22 | 1 |  | Y |  |
+| FIC_MALTRATO_PSICOLOGICO | NUMBER | 22 | 1 |  | Y |  |
+| FIC_MALTRATO_NEGLIGENCIA | NUMBER | 22 | 1 |  | Y |  |
+| FIC_OBSERVACIONES | VARCHAR2 | 500 |  |  | Y |  |
+| FIC_DESARROLLO_COORDINACION | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_DESARROLLO_LENGUAJE | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_DESARROLLO_MOTRICIDAD | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_DESARROLLO_SOCIAL | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_TRISTEZA | NUMBER | 22 | 1 |  | Y |  |
+| FIC_AGRESIVIDAD | NUMBER | 22 | 1 |  | Y |  |
+| FIC_APATICO | NUMBER | 22 | 1 |  | Y |  |
+| FIC_ANGUSTIA | NUMBER | 22 | 1 |  | Y |  |
+| FIC_IMPULSIVIDAD | NUMBER | 22 | 1 |  | Y |  |
+| FIC_RETRAIDO | NUMBER | 22 | 1 |  | Y |  |
+| FIC_LLANTO | NUMBER | 22 | 1 |  | Y |  |
+| FIC_ENURESIS_DIURNO | NUMBER | 22 | 1 |  | Y |  |
+| FIC_ENURESIS_NOCTURNO | NUMBER | 22 | 1 |  | Y |  |
+| FIC_ENCOPRESIS | NUMBER | 22 | 1 |  | Y |  |
+| FIC_MODALIDAD_EDUCATIVA | VARCHAR2 | 50 |  |  | Y |  |
+| FIC_NIVEL_CURSA | VARCHAR2 | 50 |  |  | Y |  |
+| FIC_GRADO_ESTUDIO | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_PROBLEMA_APETITO | NUMBER | 22 | 1 |  | Y |  |
+| FIC_MAGNITUD_APETITO | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_CONSUMO_SPA | NUMBER | 22 | 1 |  | Y |  |
+| FIC_MENSTRUACION | NUMBER | 22 | 1 |  | Y |  |
+| FIC_EDAD_MENARQUIA | VARCHAR2 | 10 |  |  | Y |  |
+| FIC_RELACION_CONSENTIDA | NUMBER | 22 | 1 |  | Y |  |
+| FIC_ADOLESCENTE_GESTANTE | NUMBER | 22 | 1 |  | Y |  |
+| FIC_PERIODO_GESTACION | VARCHAR2 | 50 |  |  | Y |  |
+| FIC_CONTROL_PROFILAXIS | NUMBER | 22 | 1 |  | Y |  |
+| FIC_ADOLESCENTE_MADRE | NUMBER | 22 | 1 |  | Y |  |
+| FIC_EDAD_HIJO1 | VARCHAR2 | 10 |  |  | Y |  |
+| FIC_EDAD_HIJO2 | VARCHAR2 | 10 |  |  | Y |  |
+| FIC_VICTIMA_TRATA | NUMBER | 22 | 1 |  | Y |  |
+| FIC_VICTIMA_ESNNA | NUMBER | 22 | 1 |  | Y |  |
+| FIC_ITS | NUMBER | 22 | 1 |  | Y |  |
+| FIC_TRATAMIENTO | NUMBER | 22 | 1 |  | Y |  |
+| FIC_SUENO_DISMINUIDO | NUMBER | 22 | 1 |  | Y |  |
+| FIC_SUENO_AUMENTADO | NUMBER | 22 | 1 |  | Y |  |
+| FIC_SUENO_PESADILLAS | NUMBER | 22 | 1 |  | Y |  |
+| FIC_SUENO_TERROR_NOCTURNO | NUMBER | 22 | 1 |  | Y |  |
+| FIC_HAB_ARTISTICAS | VARCHAR2 | 200 |  |  | Y |  |
+| FIC_HAB_DEPORTIVAS | VARCHAR2 | 200 |  |  | Y |  |
+| FIC_HAB_OTRAS | VARCHAR2 | 200 |  |  | Y |  |
+| FIC_USA_REDES_SOCIALES | NUMBER | 22 | 1 |  | Y |  |
+| ADJUNTO_ARCHIVO | BLOB | 4000 |  |  | Y |  |
+| ADJUNTO_NOMBRE | VARCHAR2 | 250 |  |  | Y |  |
+| FIC_CERRADA | NUMBER | 22 | 1 |  | N | 0 |
+| ESTADO | NUMBER | 22 | 1 |  | N | 1 |
+| ELIMINADO | NUMBER | 22 | 1 |  | N | 0 |
+| USU_REGISTRA | NUMBER | 22 | 10 |  | N |  |
+| FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
+| USU_ACTUALIZA | NUMBER | 22 | 10 |  | Y |  |
+| FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| FIC_RELACION_MADRE | VARCHAR2 | 1000 |  |  | Y |  |
+| FIC_RELACION_PADRE | VARCHAR2 | 1000 |  |  | Y |  |
+| FIC_VICTIMA_EXPLOT_SEXUAL | NUMBER | 22 | 1 |  | Y |  |
+| FIC_FECHA_ULTIMO_CONSUMO | VARCHAR2 | 10 |  |  | Y |  |
+
+### SG_FICHA_PSICO_RED_SOCIAL
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_DETALLE | NUMBER | 22 | 10 |  | N |  |
+| FK_FICHA_PSICOLOGICA | NUMBER | 22 | 10 |  | N |  |
+| RED | VARCHAR2 | 50 |  |  | N |  |
+
+### SG_FICHA_PSICO_SPA
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_DETALLE | NUMBER | 22 | 10 |  | N |  |
+| FK_FICHA_PSICOLOGICA | NUMBER | 22 | 10 |  | N |  |
+| SUSTANCIA | VARCHAR2 | 50 |  |  | N |  |
+| NOMBRE_OTRO | VARCHAR2 | 100 |  |  | Y |  |
+| ANIOS | VARCHAR2 | 10 |  |  | Y |  |
+| MESES | VARCHAR2 | 10 |  |  | Y |  |
+| DIAS | VARCHAR2 | 10 |  |  | Y |  |
+| FRECUENCIA | VARCHAR2 | 20 |  |  | Y |  |
+
+### SG_FICHA_PSICO_TEMOR
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_DETALLE | NUMBER | 22 | 10 |  | N |  |
+| FK_FICHA_PSICOLOGICA | NUMBER | 22 | 10 |  | N |  |
+| FK_FAMILIAR | NUMBER | 22 | 10 |  | Y |  |
+| RELACION | VARCHAR2 | 50 |  |  | Y |  |
+| NOMBRE_OTRO | VARCHAR2 | 200 |  |  | Y |  |
+
+### SG_FICHA_SALUD
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_FICHA_SALUD | NUMBER | 22 | 10 |  | N |  |
+| FK_BENEFICIARIO | NUMBER | 22 | 10 |  | N |  |
+| FIC_FECHA_EVAL_MEDICA_INICIAL | VARCHAR2 | 10 |  |  | Y |  |
+| FIC_PERSONAL_SALUD | VARCHAR2 | 250 |  |  | Y |  |
+| FIC_PESO_KG | NUMBER | 22 | 6 | 2 | Y |  |
+| FIC_TALLA_CM | NUMBER | 22 | 6 | 2 | Y |  |
+| FIC_PERIMETRO_CEFALICO_CM | NUMBER | 22 | 6 | 2 | Y |  |
+| FIC_PRESION_SISTOLICA | NUMBER | 22 | 5 |  | Y |  |
+| FIC_PRESION_DIASTOLICA | NUMBER | 22 | 5 |  | Y |  |
+| FIC_FRECUENCIA_CARDIACA | NUMBER | 22 | 5 |  | Y |  |
+| FIC_FRECUENCIA_RESPIRATORIA | NUMBER | 22 | 5 |  | Y |  |
+| FIC_TEMPERATURA | NUMBER | 22 | 5 | 2 | Y |  |
+| FIC_ANTECEDENTES_PERSONALES | VARCHAR2 | 2000 |  |  | Y |  |
+| FIC_VACUNAS_COMPLETAS | NUMBER | 22 | 1 |  | Y |  |
+| FIC_FECHA_ULTIMA_VACUNA | VARCHAR2 | 10 |  |  | Y |  |
+| FIC_DATOS_SALUD_OBSERVACIONES | VARCHAR2 | 2000 |  |  | Y |  |
+| FIC_EC_PIEL_FANERAS | VARCHAR2 | 1000 |  |  | Y |  |
+| FIC_EC_RESPIRATORIO | VARCHAR2 | 1000 |  |  | Y |  |
+| FIC_EC_GENITOURINARIO | VARCHAR2 | 1000 |  |  | Y |  |
+| FIC_EC_CONDUCTUAL_EMOCIONAL | VARCHAR2 | 1000 |  |  | Y |  |
+| FIC_EC_CABEZA_CUELLO | VARCHAR2 | 1000 |  |  | Y |  |
+| FIC_EC_CARDIOVASCULAR | VARCHAR2 | 1000 |  |  | Y |  |
+| FIC_EC_MUSCULO_ESQUELETICO | VARCHAR2 | 1000 |  |  | Y |  |
+| FIC_EC_DIAGNOSTICO_INICIAL | VARCHAR2 | 2000 |  |  | Y |  |
+| FIC_EC_ORGANOS_SENTIDOS | VARCHAR2 | 1000 |  |  | Y |  |
+| FIC_EC_DIGESTIVO | VARCHAR2 | 1000 |  |  | Y |  |
+| FIC_EC_NEUROLOGICO | VARCHAR2 | 1000 |  |  | Y |  |
+| FIC_EC_TRATAMIENTO_INMEDIATO | VARCHAR2 | 2000 |  |  | Y |  |
+| FIC_EC_RECOMENDACIONES | VARCHAR2 | 2000 |  |  | Y |  |
+| FIC_IA_MEDICAMENTOS | VARCHAR2 | 1000 |  |  | Y |  |
+| FIC_IA_ALERGIAS | VARCHAR2 | 1000 |  |  | Y |  |
+| FIC_IA_DISCAPACIDAD | VARCHAR2 | 1000 |  |  | Y |  |
+| FIC_IA_APOYOS_REQUERIDOS | VARCHAR2 | 1000 |  |  | Y |  |
+| FIC_FIRMA_PERSONAL_SALUD | VARCHAR2 | 250 |  |  | Y |  |
+| FIC_FIRMA_PERSONAL_SALUD_FIRMO | NUMBER | 22 | 1 |  | Y |  |
+| FIC_FIRMA_RESPONSABLE_CARH | VARCHAR2 | 250 |  |  | Y |  |
+| FIC_FIRMA_RESPONSABLE_CARH_FIRMO | NUMBER | 22 | 1 |  | Y |  |
+| FIC_FIRMA_FECHA_APERTURA | VARCHAR2 | 10 |  |  | Y |  |
+| FIC_CERRADA | NUMBER | 22 | 1 |  | N | 0 |
+| ESTADO | NUMBER | 22 | 1 |  | N | 1 |
+| ELIMINADO | NUMBER | 22 | 1 |  | N | 0 |
+| USU_REGISTRA | NUMBER | 22 | 10 |  | N |  |
+| FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
+| USU_ACTUALIZA | NUMBER | 22 | 10 |  | Y |  |
+| FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+
+### SG_FICHA_SALUD_ANTECEDENTE
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_DETALLE | NUMBER | 22 | 10 |  | N |  |
+| FK_FICHA_SALUD | NUMBER | 22 | 10 |  | N |  |
+| ORDEN | NUMBER | 22 | 5 |  | Y |  |
+| FAMILIAR_DOCUMENTO | VARCHAR2 | 20 |  |  | Y |  |
+| ANTECEDENTE_FAMILIAR | VARCHAR2 | 1000 |  |  | Y |  |
+
+### SG_FICHA_SOCIAL
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_FICHA_SOCIAL | NUMBER | 22 | 10 |  | N |  |
+| FK_BENEFICIARIO | NUMBER | 22 | 10 |  | N |  |
+| FIC_INFO_FAMILIAR | NUMBER | 22 | 1 |  | Y |  |
+| FIC_INFO_FAMILIAR_MOTIVO | VARCHAR2 | 500 |  |  | Y |  |
+| FIC_TIPO_FAMILIA | VARCHAR2 | 100 |  |  | Y |  |
+| FIC_TIPO_FAMILIA_OTRO | VARCHAR2 | 200 |  |  | Y |  |
+| FIC_TRATA_PERSONAS | VARCHAR2 | 200 |  |  | Y |  |
+| FIC_PROBLEMATICA_OTRO_DESCR | VARCHAR2 | 300 |  |  | Y |  |
+| FIC_VIVIENDA_UBICADA | NUMBER | 22 | 1 |  | Y |  |
+| FIC_VIVIENDA_UBICADA_MOTIVO | VARCHAR2 | 300 |  |  | Y |  |
+| FIC_LATITUD | VARCHAR2 | 50 |  |  | Y |  |
+| FIC_LONGITUD | VARCHAR2 | 50 |  |  | Y |  |
+| FIC_ZONA | VARCHAR2 | 100 |  |  | Y |  |
+| FIC_ZONA_OPCION | VARCHAR2 | 100 |  |  | Y |  |
+| FIC_ZONA_OTRO | VARCHAR2 | 200 |  |  | Y |  |
+| FIC_TIPO_VIVIENDA | VARCHAR2 | 100 |  |  | Y |  |
+| FIC_PAREDES_OTRO_DESCR | VARCHAR2 | 200 |  |  | Y |  |
+| FIC_PISOS_OTRO_DESCR | VARCHAR2 | 200 |  |  | Y |  |
+| FIC_TECHOS_OTRO_DESCR | VARCHAR2 | 200 |  |  | Y |  |
+| FIC_NRO_PERSONAS_VIVIENDA | NUMBER | 22 | 3 |  | Y |  |
+| FIC_NRO_AMBIENTES_VIVIENDA | NUMBER | 22 | 3 |  | Y |  |
+| FIC_NRO_HABITACIONES_DORMIR | NUMBER | 22 | 3 |  | Y |  |
+| FIC_AMBIENTES_OBSERVACIONES | VARCHAR2 | 500 |  |  | Y |  |
+| FIC_TENENCIA_VIVIENDA | VARCHAR2 | 100 |  |  | Y |  |
+| FIC_TENENCIA_VIVIENDA_OTRA | VARCHAR2 | 200 |  |  | Y |  |
+| FIC_SERV_LUZ | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_SERV_AGUA | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_SERV_DESAGUE | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_SERV_GAS_NATURAL | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_SERV_TELEFONO | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_SERV_INTERNET | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_SERV_CABLE | VARCHAR2 | 20 |  |  | Y |  |
+| FIC_EGR_ALIMENTACION | NUMBER | 22 | 10 | 2 | Y |  |
+| FIC_EGR_VIVIENDA | NUMBER | 22 | 10 | 2 | Y |  |
+| FIC_EGR_ESTUDIOS | NUMBER | 22 | 10 | 2 | Y |  |
+| FIC_EGR_LUZ | NUMBER | 22 | 10 | 2 | Y |  |
+| FIC_EGR_AGUA | NUMBER | 22 | 10 | 2 | Y |  |
+| FIC_RS_PROG_SOC_NACIONALES | NUMBER | 22 | 1 |  | Y |  |
+| FIC_RS_PROGRAMA_ESPECIFICAR | VARCHAR2 | 200 |  |  | Y |  |
+| FIC_RS_USUARIO_CEDIF | NUMBER | 22 | 1 |  | Y |  |
+| FIC_RS_PRONABEC | NUMBER | 22 | 1 |  | Y |  |
+| FIC_RS_ONG | NUMBER | 22 | 1 |  | Y |  |
+| FIC_RS_OMAPED | NUMBER | 22 | 1 |  | Y |  |
+| FIC_RS_MTPE | NUMBER | 22 | 1 |  | Y |  |
+| FIC_RS_VASO_LECHE | NUMBER | 22 | 1 |  | Y |  |
+| FIC_RS_COMEDORES_POP | NUMBER | 22 | 1 |  | Y |  |
+| FIC_RS_OTRO | NUMBER | 22 | 1 |  | Y |  |
+| FIC_RS_OTRO_DESCR | VARCHAR2 | 200 |  |  | Y |  |
+| FIC_RS_OBSERVACIONES | VARCHAR2 | 500 |  |  | Y |  |
+| FIC_SALUD_FAMILIA | VARCHAR2 | 500 |  |  | Y |  |
+| FIC_DIAGNOSTICO_SOCIAL | VARCHAR2 | 2000 |  |  | Y |  |
+| FIC_CERRADA | NUMBER | 22 | 1 |  | N | 0 |
+| ESTADO | NUMBER | 22 | 1 |  | N | 1 |
+| ELIMINADO | NUMBER | 22 | 1 |  | N | 0 |
+| USU_REGISTRA | NUMBER | 22 | 10 |  | N |  |
+| FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
+| USU_ACTUALIZA | NUMBER | 22 | 10 |  | Y |  |
+| FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| FIC_VIVIENDA_OBSERVACIONES | VARCHAR2 | 500 |  |  | Y |  |
+| FIC_SERVICIOS_OBSERVACIONES | VARCHAR2 | 500 |  |  | Y |  |
+| FIC_ECONOMICO_OBSERVACIONES | VARCHAR2 | 500 |  |  | Y |  |
+
+### SG_FICHA_SOCIAL_AMBIENTE
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_DETALLE | NUMBER | 22 | 10 |  | N |  |
+| FK_FICHA_SOCIAL | NUMBER | 22 | 10 |  | N |  |
+| OPCION | VARCHAR2 | 50 |  |  | N |  |
+
+### SG_FICHA_SOCIAL_EGRESO_OTRO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_DETALLE | NUMBER | 22 | 10 |  | N |  |
+| FK_FICHA_SOCIAL | NUMBER | 22 | 10 |  | N |  |
+| CONCEPTO | VARCHAR2 | 200 |  |  | N |  |
+| MONTO | NUMBER | 22 | 10 | 2 | N |  |
+
+### SG_FICHA_SOCIAL_INGRESO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_DETALLE | NUMBER | 22 | 10 |  | N |  |
+| FK_FICHA_SOCIAL | NUMBER | 22 | 10 |  | N |  |
+| CONCEPTO | VARCHAR2 | 200 |  |  | N |  |
+| MONTO | NUMBER | 22 | 10 | 2 | N |  |
+
+### SG_FICHA_SOCIAL_PARED
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_DETALLE | NUMBER | 22 | 10 |  | N |  |
+| FK_FICHA_SOCIAL | NUMBER | 22 | 10 |  | N |  |
+| OPCION | VARCHAR2 | 50 |  |  | N |  |
+
+### SG_FICHA_SOCIAL_PISO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_DETALLE | NUMBER | 22 | 10 |  | N |  |
+| FK_FICHA_SOCIAL | NUMBER | 22 | 10 |  | N |  |
+| OPCION | VARCHAR2 | 50 |  |  | N |  |
+
+### SG_FICHA_SOCIAL_PROBLEMATICA
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_DETALLE | NUMBER | 22 | 10 |  | N |  |
+| FK_FICHA_SOCIAL | NUMBER | 22 | 10 |  | N |  |
+| OPCION | VARCHAR2 | 50 |  |  | N |  |
+
+### SG_FICHA_SOCIAL_TECHO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_DETALLE | NUMBER | 22 | 10 |  | N |  |
+| FK_FICHA_SOCIAL | NUMBER | 22 | 10 |  | N |  |
+| OPCION | VARCHAR2 | 50 |  |  | N |  |
 
 ### SG_INCIDENCIA
 
@@ -15294,12 +15954,19 @@
 | INC_USU_HAB_ACC_MED | NUMBER | 22 |  |  | Y |  |
 | INC_FEC_HAB_ACC_MED | DATE | 7 |  |  | Y |  |
 | INC_FEC_REG_HAB_ACC_MED | DATE | 7 |  |  | Y |  |
+| INC_SI_ENVIO_SGD | NUMBER | 22 | 1 |  | Y |  |
+| INC_SGD_NU_ANN | VARCHAR2 | 4 |  |  | Y |  |
+| INC_SGD_NU_EMI | VARCHAR2 | 10 |  |  | Y |  |
+| INC_SGD_NU_EXPEDIENTE | VARCHAR2 | 20 |  |  | Y |  |
+| INC_SGD_MENSAJE | VARCHAR2 | 1000 |  |  | Y |  |
+| INC_SGD_USU_REG | NUMBER | 22 |  |  | Y |  |
+| INC_SGD_FEC_REG | DATE | 7 |  |  | Y |  |
 
 ### SG_INCIDENCIA_ACCESO_ESP
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_ACCESO_ESPECIAL | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_430442".nextval |
+| ID_ACCESO_ESPECIAL | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83672".nextval |
 | IAE_ID_USUARIO | NUMBER | 22 | 11 |  | N |  |
 | IAE_ID_CENTRO | NUMBER | 22 |  |  | N |  |
 | IAE_FEC_INICIO | DATE | 7 |  |  | N |  |
@@ -15364,7 +16031,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_EXTEMPORANEA | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_395909".nextval |
+| ID_EXTEMPORANEA | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83467".nextval |
 | IEX_CODIGO | VARCHAR2 | 20 |  |  | N |  |
 | IEX_ID_CENTRO | NUMBER | 22 |  |  | N |  |
 | IEX_ID_TIPO_INCIDENCIA | NUMBER | 22 |  |  | N |  |
@@ -15474,7 +16141,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_VALORACION_NUTRICIONAL | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_165850".nextval |
+| ID_VALORACION_NUTRICIONAL | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83693".nextval |
 | NOMBRE | VARCHAR2 | 15 |  |  | Y |  |
 
 ### SG_PARENTESCO
@@ -15489,6 +16156,39 @@
 | PAR_FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
 | PAR_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
 | PAR_ELIMINADO | NUMBER | 22 | 1 |  | N | 0 |
+
+### SG_PARENTESCO_FAMILIAR
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 |  |  | N |  |
+| FAM_IDPERSONA | NUMBER | 22 |  |  | Y |  |
+| FAM_PARENTESCO | VARCHAR2 | 100 |  |  | Y |  |
+| FAM_GRADOINSTRUCCION | VARCHAR2 | 100 |  |  | Y |  |
+| FAM_OCUPACION | VARCHAR2 | 100 |  |  | Y |  |
+| FAM_ESTADO_SALUD | VARCHAR2 | 10 |  |  | Y |  |
+| FAM_COND_LABORAL | VARCHAR2 | 50 |  |  | Y |  |
+| FAM_COND_LABORAL_OTRO | VARCHAR2 | 100 |  |  | Y |  |
+| FAM_INGRESO | NUMBER | 22 | 1 |  | Y |  |
+| FAM_INGRESO_MONTO | NUMBER | 22 | 15 | 2 | Y |  |
+| FAM_ESRECLUIDO | NUMBER | 22 | 1 |  | Y |  |
+| FAM_CENTROPENITENCIARIO | VARCHAR2 | 300 |  |  | Y |  |
+| FAM_MOTIVO | VARCHAR2 | 300 |  |  | Y |  |
+| FAM_ANTEPOLICIAL | VARCHAR2 | 300 |  |  | Y |  |
+| FAM_ANTEPENAL | VARCHAR2 | 300 |  |  | Y |  |
+| FAM_ANTEJUDICIAL | VARCHAR2 | 300 |  |  | Y |  |
+| FAM_ANTE_SALUD | NUMBER | 22 | 1 |  | Y |  |
+| FAM_ANTE_SALUD_DETALLE | VARCHAR2 | 300 |  |  | Y |  |
+| FAM_OBSERVACIONES | VARCHAR2 | 500 |  |  | Y |  |
+| FAM_ORDEN | NUMBER | 22 | 3 |  | Y |  |
+| FAM_ESTADO | NUMBER | 22 | 1 |  | Y |  |
+| FAM_ELIMINADO | NUMBER | 22 | 1 |  | Y |  |
+| FAM_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| FAM_FECHA_MODIFICA | DATE | 7 |  |  | Y |  |
+| FK_BENEFICIARIO | NUMBER | 22 | 10 |  | N |  |
+| FAM_ANTEPOLICIAL_OPC | NUMBER | 22 | 1 |  | Y |  |
+| FAM_ANTEPENAL_OPC | NUMBER | 22 | 1 |  | Y |  |
+| FAM_ANTEJUDICIAL_OPC | NUMBER | 22 | 1 |  | Y |  |
 
 ### SG_PERFIL_INGRESO
 
@@ -15543,6 +16243,246 @@
 | PRU_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
 | PRU_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
 
+### SGR_AMBIENTE
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94693".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| AREA_M2 | NUMBER | 22 | 12 | 2 | Y |  |
+| BLOQUE | VARCHAR2 | 80 |  |  | Y |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| NOMBRE | VARCHAR2 | 180 |  |  | N |  |
+| NUM_PISO | NUMBER | 22 | 10 |  | Y |  |
+| CANT_PUERTA | NUMBER | 22 | 10 |  | Y |  |
+| UBICACION | VARCHAR2 | 1000 |  |  | Y |  |
+| FEC_PINTADO_INFORMADO | DATE | 7 |  |  | Y |  |
+| CANT_VENTANA | NUMBER | 22 | 10 |  | Y |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_CONDICION | NUMBER | 22 | 19 |  | N |  |
+| ID_MODULO | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_ATENCION
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94737".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| AUTOR_REFERENCIA | VARCHAR2 | 180 |  |  | Y |  |
+| DETALLE | VARCHAR2 | 1000 |  |  | Y |  |
+| FEC_ATENCION | DATE | 7 |  |  | N |  |
+| V_UNICO_1_1 | NUMBER | 22 | 19 |  | Y | CASE  WHEN ("ESTADO"=1 AND "ELIMINADO"=0) THEN "ID_INCIDENTE" END |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_INCIDENTE | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_BAJA
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94740".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| AUTOR_REFERENCIA | VARCHAR2 | 180 |  |  | Y |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| ORDEN_IMPORTACION | NUMBER | 22 | 10 |  | Y |  |
+| DETALLE | VARCHAR2 | 1000 |  |  | Y |  |
+| FEC_BAJA | DATE | 7 |  |  | N |  |
+| TITULO_HIST | VARCHAR2 | 1000 |  |  | Y |  |
+| V_UNICO_1_1 | NUMBER | 22 | 19 |  | Y | CASE  WHEN ("ESTADO"=1 AND "ELIMINADO"=0) THEN "ID_BIEN" END |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_AMBIENTE | NUMBER | 22 | 19 |  | Y |  |
+| ID_BIEN | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_BIEN
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94743".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| CANT_UNIDAD | NUMBER | 22 | 10 |  | N |  |
+| CODIGO_PATRIMONIAL | VARCHAR2 | 80 |  |  | Y |  |
+| MONTO_ADQUISICION | NUMBER | 22 | 14 | 2 | Y |  |
+| DESCRIPCION | VARCHAR2 | 1000 |  |  | Y |  |
+| DETERIORO | VARCHAR2 | 1000 |  |  | Y |  |
+| FEC_ADQUISICION | DATE | 7 |  |  | Y |  |
+| MARCA_MODELO | VARCHAR2 | 180 |  |  | Y |  |
+| NOMBRE | VARCHAR2 | 180 |  |  | N |  |
+| POSICION_COMPONENTE | VARCHAR2 | 180 |  |  | Y |  |
+| PRECISION_ADQ | VARCHAR2 | 4 |  |  | Y |  |
+| ROTULO | VARCHAR2 | 80 |  |  | N |  |
+| SERIE | VARCHAR2 | 120 |  |  | Y |  |
+| CANT_ANIO_VIDA_UTIL | NUMBER | 22 | 10 |  | Y |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_AMBIENTE | NUMBER | 22 | 19 |  | N |  |
+| ID_CATEGORIA_BIEN | NUMBER | 22 | 19 |  | N |  |
+| ID_CONDICION | NUMBER | 22 | 19 |  | Y |  |
+| ID_PRINCIPAL_BIEN | NUMBER | 22 | 19 |  | Y |  |
+| ID_TIPO_BIEN | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_BIEN_IMPLICADO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94746".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| CANT_AFECTADA | NUMBER | 22 | 10 |  | Y |  |
+| FEC_RESOLUCION | DATE | 7 |  |  | Y |  |
+| FUENTE_EVALUACION | VARCHAR2 | 12 |  |  | Y |  |
+| POSICION | VARCHAR2 | 180 |  |  | Y |  |
+| REQUIERE_REPOSICION | NUMBER | 22 | 10 |  | Y |  |
+| RESOLUCION | VARCHAR2 | 25 |  |  | Y |  |
+| ROL | VARCHAR2 | 12 |  |  | N |  |
+| V_UNICO_1_1 | NUMBER | 22 | 19 |  | Y | CASE  WHEN ("ESTADO"=1 AND "ELIMINADO"=0 AND "ID_INCIDENTE" IS NOT NULL) THEN "ID_INCIDENTE" END |
+| V_UNICO_1_2 | NUMBER | 22 | 19 |  | Y | CASE  WHEN ("ESTADO"=1 AND "ELIMINADO"=0 AND "ID_INCIDENTE" IS NOT NULL) THEN "ID_BIEN" END |
+| V_UNICO_2_1 | NUMBER | 22 | 19 |  | Y | CASE  WHEN ("ESTADO"=1 AND "ELIMINADO"=0 AND "ID_BAJA" IS NOT NULL) THEN "ID_BAJA" END |
+| V_UNICO_2_2 | NUMBER | 22 | 19 |  | Y | CASE  WHEN ("ESTADO"=1 AND "ELIMINADO"=0 AND "ID_BAJA" IS NOT NULL) THEN "ID_BIEN" END |
+| V_UNICO_3_1 | NUMBER | 22 | 19 |  | Y | CASE  WHEN ("ESTADO"=1 AND "ELIMINADO"=0 AND "ID_REPOSICION" IS NOT NULL) THEN "ID_REPOSICION" END |
+| V_UNICO_3_2 | NUMBER | 22 | 19 |  | Y | CASE  WHEN ("ESTADO"=1 AND "ELIMINADO"=0 AND "ID_REPOSICION" IS NOT NULL) THEN "ID_BIEN" END |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_BAJA | NUMBER | 22 | 19 |  | Y |  |
+| ID_BIEN | NUMBER | 22 | 19 |  | N |  |
+| ID_CONDICION | NUMBER | 22 | 19 |  | Y |  |
+| ID_INCIDENTE | NUMBER | 22 | 19 |  | Y |  |
+| ID_REPOSICION | NUMBER | 22 | 19 |  | Y |  |
+
+### SGR_CATALOGO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94696".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| DESCRIPCION | VARCHAR2 | 500 |  |  | Y |  |
+| DOMINIO | VARCHAR2 | 30 |  |  | N |  |
+| CANT_MES_SUGERIDO | NUMBER | 22 | 10 |  | Y |  |
+| NOMBRE | VARCHAR2 | 180 |  |  | N |  |
+| OBJETIVO | VARCHAR2 | 8 |  |  | Y |  |
+| CANT_ANIO_VIDA_UTIL | NUMBER | 22 | 10 |  | Y |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_CATEGORIA_BIEN | NUMBER | 22 | 19 |  | Y |  |
+
+### SGR_CENTRO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94699".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| ANTIGUEDAD | VARCHAR2 | 100 |  |  | Y |  |
+| NOTA_ANTIGUEDAD | VARCHAR2 | 1000 |  |  | Y |  |
+| AREA_CONSTRUIDA_M2 | NUMBER | 22 | 12 | 2 | Y |  |
+| AREA_TERRENO_M2 | NUMBER | 22 | 12 | 2 | Y |  |
+| ARRENDADOR | VARCHAR2 | 180 |  |  | Y |  |
+| CARACTERISTICAS | VARCHAR2 | 1000 |  |  | Y |  |
+| CODIGO | VARCHAR2 | 3 |  |  | N |  |
+| CONDICION_INMUEBLE | VARCHAR2 | 10 |  |  | N |  |
+| FEC_FIN_CONTRATO | DATE | 7 |  |  | Y |  |
+| DIRECCION | VARCHAR2 | 250 |  |  | Y |  |
+| CANT_EXTINTOR_REQUERIDO | NUMBER | 22 | 10 |  | Y |  |
+| REFERENCIA_FUNDACION | VARCHAR2 | 180 |  |  | Y |  |
+| NOTA_FUNDACION | VARCHAR2 | 1000 |  |  | Y |  |
+| LITIGIOS | VARCHAR2 | 1000 |  |  | Y |  |
+| MATERIAL | VARCHAR2 | 180 |  |  | Y |  |
+| NOMBRE | VARCHAR2 | 180 |  |  | N |  |
+| CANT_PISO | NUMBER | 22 | 10 |  | Y |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_CONDICION | NUMBER | 22 | 19 |  | Y |  |
+| ID_UNIDAD_ORGANICA | NUMBER | 22 | 19 |  | Y |  |
+
+### SGR_COMBUSTIBLE
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94842".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| AUTOR_REFERENCIA | VARCHAR2 | 180 |  |  | Y |  |
+| CANT_LITRO | NUMBER | 22 | 12 | 3 | N |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| FEC_COMBUSTIBLE | DATE | 7 |  |  | N |  |
+| ITINERARIO_VIGENTE | NUMBER | 22 | 19 |  | Y | CASE  WHEN ("ESTADO"=1 AND "ELIMINADO"=0) THEN "ID_ITINERARIO" END |
+| SUSTENTO | VARCHAR2 | 1000 |  |  | Y |  |
+| TIPO | VARCHAR2 | 7 |  |  | N |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_ITINERARIO | NUMBER | 22 | 19 |  | Y |  |
+| ID_VEHICULO | NUMBER | 22 | 19 |  | Y |  |
+
+### SGR_ELEMENTO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94702".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| CLAVE_NORMALIZADA | VARCHAR2 | 80 |  |  | N |  |
+| NOMBRE | VARCHAR2 | 40 |  |  | Y |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_AMBIENTE | NUMBER | 22 | 19 |  | Y |  |
+| ID_ELEMENTO_BASE | NUMBER | 22 | 19 |  | Y |  |
+| ID_CENTRO | NUMBER | 22 | 19 |  | Y |  |
+| ID_CONDICION | NUMBER | 22 | 19 |  | Y |  |
+| ID_MODULO | NUMBER | 22 | 19 |  | Y |  |
+| ICONO | VARCHAR2 | 60 |  |  | Y |  |
+
 ### SG_RESIDENTE_FOTO
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -15554,6 +16494,510 @@
 | REF_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
 | REF_MODO_REGISTRO | VARCHAR2 | 20 |  |  | Y |  |
 | REF_ESTADO | NUMBER | 22 |  |  | N | 1 |
+
+### SGR_FOTO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94865".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| AUTOR_REFERENCIA | VARCHAR2 | 180 |  |  | Y |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| ORDEN_IMPORTACION | NUMBER | 22 | 10 |  | Y |  |
+| CONTENIDO | BLOB | 4000 |  |  | Y |  |
+| FEC_FOTO | DATE | 7 |  |  | N |  |
+| NOMBRE_ARCHIVO | VARCHAR2 | 255 |  |  | Y |  |
+| NOTA | VARCHAR2 | 1000 |  |  | Y |  |
+| TIPO_MIME | VARCHAR2 | 100 |  |  | Y |  |
+| TITULO | VARCHAR2 | 180 |  |  | N |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_AMBIENTE | NUMBER | 22 | 19 |  | Y |  |
+| ID_BIEN | NUMBER | 22 | 19 |  | Y |  |
+| ID_CENTRO | NUMBER | 22 | 19 |  | Y |  |
+
+### SGR_HECHO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94828".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| AUTOR_REFERENCIA | VARCHAR2 | 180 |  |  | Y |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| ORDEN_IMPORTACION | NUMBER | 22 | 10 |  | Y |  |
+| SITUACION_ANTERIOR | VARCHAR2 | 10 |  |  | Y |  |
+| DETALLE | VARCHAR2 | 1000 |  |  | Y |  |
+| FEC_HECHO | DATE | 7 |  |  | N |  |
+| SITUACION_NUEVA | VARCHAR2 | 10 |  |  | Y |  |
+| TIPO | VARCHAR2 | 18 |  |  | N |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_PERIODO | NUMBER | 22 | 19 |  | Y |  |
+| ID_SERVICIO | NUMBER | 22 | 19 |  | Y |  |
+
+### SGR_HISTORIAL_BIEN
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94749".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| AUTOR_REFERENCIA | VARCHAR2 | 180 |  |  | Y |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| ORDEN_IMPORTACION | NUMBER | 22 | 10 |  | Y |  |
+| CARGA_INICIAL | NUMBER | 22 | 1 |  | N |  |
+| DETALLE | VARCHAR2 | 1000 |  |  | Y |  |
+| FEC_EVENTO | DATE | 7 |  |  | N |  |
+| POSICION_ANTERIOR | VARCHAR2 | 180 |  |  | Y |  |
+| POSICION_NUEVA | VARCHAR2 | 180 |  |  | Y |  |
+| RESULTADO | VARCHAR2 | 15 |  |  | Y |  |
+| TIPO | VARCHAR2 | 15 |  |  | N |  |
+| TITULO_HIST | VARCHAR2 | 1000 |  |  | Y |  |
+| V_UNICO_1_1 | NUMBER | 22 | 19 |  | Y | CASE  WHEN ("ESTADO"=1 AND "ELIMINADO"=0 AND "ID_TRASLADO" IS NOT NULL) THEN "ID_TRASLADO" END |
+| V_UNICO_1_2 | NUMBER | 22 | 19 |  | Y | CASE  WHEN ("ESTADO"=1 AND "ELIMINADO"=0 AND "ID_TRASLADO" IS NOT NULL) THEN "ID_BIEN" END |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_AMBIENTE | NUMBER | 22 | 19 |  | Y |  |
+| ID_BIEN | NUMBER | 22 | 19 |  | N |  |
+| ID_ANTERIOR_CONDICION | NUMBER | 22 | 19 |  | Y |  |
+| ID_NUEVA_CONDICION | NUMBER | 22 | 19 |  | Y |  |
+| ID_DESTINO_AMBIENTE | NUMBER | 22 | 19 |  | Y |  |
+| ID_INCIDENTE | NUMBER | 22 | 19 |  | Y |  |
+| ID_ANTERIOR_BIEN | NUMBER | 22 | 19 |  | Y |  |
+| ID_NUEVO_BIEN | NUMBER | 22 | 19 |  | Y |  |
+| ID_TRASLADO | NUMBER | 22 | 19 |  | Y |  |
+
+### SGR_INCIDENTE
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94752".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| AUTOR_REFERENCIA | VARCHAR2 | 180 |  |  | Y |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| ORDEN_IMPORTACION | NUMBER | 22 | 10 |  | Y |  |
+| CLASE | VARCHAR2 | 10 |  |  | N |  |
+| DETALLE | VARCHAR2 | 1000 |  |  | Y |  |
+| FEC_INCIDENTE | DATE | 7 |  |  | N |  |
+| NOMBRE_ORIGEN_HIST | VARCHAR2 | 180 |  |  | Y |  |
+| NOMBRE_PADRE_HIST | VARCHAR2 | 360 |  |  | Y |  |
+| ORIGEN | VARCHAR2 | 12 |  |  | N |  |
+| REQUIERE_EVALUACION | NUMBER | 22 | 10 |  | N |  |
+| TITULO | VARCHAR2 | 180 |  |  | N |  |
+| UBICACION | VARCHAR2 | 1000 |  |  | Y |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_AMBIENTE | NUMBER | 22 | 19 |  | Y |  |
+| ID_ORIGEN_BIEN | NUMBER | 22 | 19 |  | Y |  |
+| ID_CENTRO | NUMBER | 22 | 19 |  | N |  |
+| ID_MODULO | NUMBER | 22 | 19 |  | Y |  |
+| ID_PRINCIPAL_BIEN | NUMBER | 22 | 19 |  | Y |  |
+| ID_TIPO_INCIDENCIA | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_INTERVENCION
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94870".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| AUTOR_REFERENCIA | VARCHAR2 | 180 |  |  | Y |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| ORDEN_IMPORTACION | NUMBER | 22 | 10 |  | Y |  |
+| DESCRIPCION | VARCHAR2 | 1000 |  |  | N |  |
+| FEC_INTERVENCION | DATE | 7 |  |  | Y |  |
+| ES_PINTADO | NUMBER | 22 | 10 |  | N |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_AMBIENTE | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_INVENTARIO_PREVIO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94755".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| CODIGO_PATRIMONIAL | VARCHAR2 | 80 |  |  | Y |  |
+| FEC_ADQUISICION | DATE | 7 |  |  | Y |  |
+| MARCA_MODELO | VARCHAR2 | 180 |  |  | Y |  |
+| NOMBRE | VARCHAR2 | 180 |  |  | N |  |
+| PRECISION_ADQ | VARCHAR2 | 4 |  |  | Y |  |
+| SERIE | VARCHAR2 | 120 |  |  | Y |  |
+| UBICACION_PREVIA | VARCHAR2 | 1000 |  |  | Y |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_BIEN | NUMBER | 22 | 19 |  | Y |  |
+| ID_CENTRO | NUMBER | 22 | 19 |  | N |  |
+| ID_CONDICION | NUMBER | 22 | 19 |  | Y |  |
+| ID_TIPO_BIEN | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_ITINERARIO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94845".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| DESTINOS | CLOB | 4000 |  |  | Y |  |
+| DISTANCIA_RUTA_M | NUMBER | 22 | 14 | 3 | Y |  |
+| EJECUTADO | NUMBER | 22 | 10 |  | N |  |
+| FEC_ITINERARIO | DATE | 7 |  |  | N |  |
+| GEOMETRIA_RUTA | CLOB | 4000 |  |  | Y |  |
+| DISTANCIA_KM | NUMBER | 22 | 12 | 2 | Y |  |
+| DISTANCIA_KM_REAL | NUMBER | 22 | 12 | 2 | Y |  |
+| MIN_LLEGADA | NUMBER | 22 | 10 |  | Y |  |
+| MIN_LLEGADA_REAL | NUMBER | 22 | 10 |  | Y |  |
+| MODO_RUTA | VARCHAR2 | 6 |  |  | N |  |
+| PROPOSITO | VARCHAR2 | 500 |  |  | N |  |
+| PROVEEDOR_RUTA | VARCHAR2 | 60 |  |  | Y |  |
+| MIN_SALIDA | NUMBER | 22 | 10 |  | Y |  |
+| MIN_SALIDA_REAL | NUMBER | 22 | 10 |  | Y |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_VEHICULO | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_MANTENIMIENTO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94873".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| AUTOR_REFERENCIA | VARCHAR2 | 180 |  |  | Y |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| ORDEN_IMPORTACION | NUMBER | 22 | 10 |  | Y |  |
+| DETALLE | VARCHAR2 | 1000 |  |  | Y |  |
+| FEC_MANTENIMIENTO | DATE | 7 |  |  | N |  |
+| MONTO_IMPORTE | NUMBER | 22 | 14 | 2 | Y |  |
+| FEC_PROXIMO | DATE | 7 |  |  | Y |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_BIEN | NUMBER | 22 | 19 |  | Y |  |
+| ID_CENTRO | NUMBER | 22 | 19 |  | Y |  |
+| ID_TIPO_MANTENIMIENTO | NUMBER | 22 | 19 |  | N |  |
+| ID_VEHICULO | NUMBER | 22 | 19 |  | Y |  |
+
+### SGR_MODULO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94705".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| AREA_M2 | NUMBER | 22 | 12 | 2 | Y |  |
+| CANT_CAPACIDAD | NUMBER | 22 | 10 |  | Y |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| NOMBRE | VARCHAR2 | 180 |  |  | N |  |
+| CANT_PISO | NUMBER | 22 | 10 |  | Y |  |
+| TIPO | VARCHAR2 | 8 |  |  | N |  |
+| UBICACION | VARCHAR2 | 1000 |  |  | Y |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_CENTRO | NUMBER | 22 | 19 |  | N |  |
+| ID_CONDICION | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_PERFIL
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94708".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| DESCRIPCION | VARCHAR2 | 500 |  |  | Y |  |
+| NOMBRE | VARCHAR2 | 120 |  |  | N |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_PERFIL_PERMISO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94711".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| ORDEN | NUMBER | 22 | 10 |  | Y |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_PERFIL | NUMBER | 22 | 19 |  | N |  |
+| ID_PERMISO | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_PERIODO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94832".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| ANIO | NUMBER | 22 | 10 |  | N |  |
+| DETALLE_PENDIENTE | VARCHAR2 | 1000 |  |  | Y |  |
+| CANT_MES_PERIODICIDAD | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_PENDIENTE | VARCHAR2 | 500 |  |  | Y |  |
+| NUM_PERIODO | NUMBER | 22 | 10 |  | N |  |
+| FEC_PAGO | DATE | 7 |  |  | Y |  |
+| MONTO_PAGO | NUMBER | 22 | 14 | 2 | Y |  |
+| SUSTENTO_PAGO | VARCHAR2 | 1000 |  |  | Y |  |
+| SITUACION | VARCHAR2 | 10 |  |  | N |  |
+| FEC_VENCE | DATE | 7 |  |  | Y |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_SERVICIO | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_PERMISO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94714".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| DESCRIPCION | VARCHAR2 | 500 |  |  | Y |  |
+| NOMBRE | VARCHAR2 | 120 |  |  | N |  |
+| TIPO | VARCHAR2 | 6 |  |  | N |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_PRECIO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94819".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| FEC_PRECIO | DATE | 7 |  |  | Y |  |
+| MONTO_PRECIO | NUMBER | 22 | 14 | 2 | N |  |
+| PROCEDENCIA | VARCHAR2 | 1000 |  |  | Y |  |
+| FEC_REEMPLAZA | DATE | 7 |  |  | Y |  |
+| TIPO_VIGENTE | NUMBER | 22 | 19 |  | Y | CASE  WHEN ("ESTADO"=1 AND "ELIMINADO"=0 AND "FEC_REEMPLAZA" IS NULL) THEN "ID_TIPO_BIEN" END |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_REEMPLAZA_USUARIO | NUMBER | 22 | 19 |  | Y |  |
+| ID_TIPO_BIEN | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_REPOSICION
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94758".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| AUTOR_REFERENCIA | VARCHAR2 | 180 |  |  | Y |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| ORDEN_IMPORTACION | NUMBER | 22 | 10 |  | Y |  |
+| DETALLE | VARCHAR2 | 1000 |  |  | Y |  |
+| FEC_REPOSICION | DATE | 7 |  |  | N |  |
+| TITULO_HIST | VARCHAR2 | 180 |  |  | Y |  |
+| V_UNICO_1_1 | NUMBER | 22 | 19 |  | Y | CASE  WHEN ("ESTADO"=1 AND "ELIMINADO"=0) THEN "ID_BAJA" END |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_BAJA | NUMBER | 22 | 19 |  | N |  |
+| ID_NUEVO_BIEN | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_SERVICIO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94835".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| CENTRO_VIGENTE | NUMBER | 22 | 19 |  | Y | CASE  WHEN ("ESTADO"=1 AND "ELIMINADO"=0) THEN "ID_CENTRO" END |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| CONTACTO | VARCHAR2 | 180 |  |  | Y |  |
+| CONTRATACION | VARCHAR2 | 1000 |  |  | Y |  |
+| DETALLE_RENOVACION | VARCHAR2 | 1000 |  |  | Y |  |
+| FEC_INICIO | DATE | 7 |  |  | Y |  |
+| CANT_MES_PERIODICIDAD | NUMBER | 22 | 10 |  | N |  |
+| OBSERVACIONES | VARCHAR2 | 1000 |  |  | Y |  |
+| PRECISION_INICIO | VARCHAR2 | 4 |  |  | Y |  |
+| PROVEEDOR | VARCHAR2 | 180 |  |  | N |  |
+| FEC_RENOVACION | DATE | 7 |  |  | Y |  |
+| SUMINISTRO | VARCHAR2 | 100 |  |  | Y |  |
+| TELEFONO_CONTACTO | VARCHAR2 | 40 |  |  | Y |  |
+| TIPO_VIGENTE | NUMBER | 22 | 19 |  | Y | CASE  WHEN ("ESTADO"=1 AND "ELIMINADO"=0) THEN "ID_TIPO_SERVICIO" END |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_CENTRO | NUMBER | 22 | 19 |  | N |  |
+| ID_TIPO_SERVICIO | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_SESION
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| JTI_HASH | VARCHAR2 | 64 |  |  | N |  |
+| FEC_EXPIRA | TIMESTAMP(6) WITH TIME ZONE | 13 |  | 6 | N |  |
+| FEC_REVOCA | TIMESTAMP(6) WITH TIME ZONE | 13 |  | 6 | Y |  |
+| ID_USUARIO | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_USUARIO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94719".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| NOMBRE | VARCHAR2 | 180 |  |  | N |  |
+| PASSWORD_HASH | VARCHAR2 | 60 |  |  | Y |  |
+| PROVEEDOR_IDENTIDAD | VARCHAR2 | 80 |  |  | Y |  |
+| SUJETO_IDENTIDAD | VARCHAR2 | 250 |  |  | Y |  |
+| TIPO | VARCHAR2 | 10 |  |  | N |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_USUARIO_PERFIL
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94722".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| ALCANCE | VARCHAR2 | 8 |  |  | N |  |
+| CODIGO_VEHICULO | VARCHAR2 | 40 |  |  | Y |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_CENTRO | NUMBER | 22 | 19 |  | Y |  |
+| ID_PERFIL | NUMBER | 22 | 19 |  | N |  |
+| ID_USUARIO | NUMBER | 22 | 19 |  | N |  |
+
+### SGR_VEHICULO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_94852".nextval |
+| FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FEC_ELIMINA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| ELIMINADO | NUMBER | 22 | 10 |  | N |  |
+| ESTADO | NUMBER | 22 | 10 |  | N |  |
+| MOTIVO_ELIMINA | VARCHAR2 | 500 |  |  | Y |  |
+| FEC_REGISTRA | TIMESTAMP(6) | 11 |  | 6 | N |  |
+| CHOFER_REFERENCIA | VARCHAR2 | 180 |  |  | Y |  |
+| CODIGO | VARCHAR2 | 40 |  |  | N |  |
+| COMBUSTIBLE | VARCHAR2 | 100 |  |  | N |  |
+| ESTADO_OPERATIVO | VARCHAR2 | 25 |  |  | Y |  |
+| MONTO_MANTENIMIENTO | NUMBER | 22 | 14 | 2 | Y |  |
+| MOTIVO_MANTENIMIENTO | VARCHAR2 | 1000 |  |  | Y |  |
+| PLACA | VARCHAR2 | 20 |  |  | N |  |
+| PLACA_VIGENTE | VARCHAR2 | 20 |  |  | Y | CASE  WHEN ("ESTADO"=1 AND "ELIMINADO"=0) THEN UPPER(TRIM("PLACA")) END |
+| RENDIMIENTO_KM_L | NUMBER | 22 | 10 | 3 | Y |  |
+| TIPO | VARCHAR2 | 100 |  |  | N |  |
+| USU_ACTUALIZA | NUMBER | 22 | 19 |  | Y |  |
+| USU_ELIMINA | NUMBER | 22 | 19 |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 19 |  | N |  |
+| ID_CENTRO | NUMBER | 22 | 19 |  | N |  |
+
+### SG_SEG_NUT_DOSAJE
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_NUT_DOSAJE | NUMBER | 22 |  |  | N |  |
+| NDO_ANIO | NUMBER | 22 | 4 |  | N |  |
+| NDO_MES | NUMBER | 22 | 2 |  | N |  |
+| NDO_RESIDENTE | NUMBER | 22 |  |  | N |  |
+| NDO_CENTRO | NUMBER | 22 |  |  | N |  |
+| NDO_FECHA_EVALUACION | DATE | 7 |  |  | N |  |
+| NDO_TIPO_MUESTRA | NUMBER | 22 |  |  | Y |  |
+| NDO_MUESTRA | NUMBER | 22 |  |  | Y |  |
+| NDO_PROCEDENCIA | NUMBER | 22 |  |  | Y |  |
+| NDO_VALOR_HB_1 | NUMBER | 22 | 8 | 2 | Y |  |
+| NDO_VALOR_HB_2 | NUMBER | 22 | 8 | 2 | Y |  |
+| NDO_AJUSTE | CHAR | 1 |  |  | Y |  |
+| NDO_DIAGNOSTICO | NUMBER | 22 |  |  | Y |  |
 
 ### SG_SEGUIMIENTO
 
@@ -15728,6 +17172,14 @@
 | SGE_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
 | SGE_ESTADO_T | NUMBER | 22 |  |  | Y |  |
 | SGE_NNA_EST | NUMBER | 22 |  |  | Y | NULL |
+| SGE_TIENE_ACT_SOC_1 | NUMBER | 22 |  |  | Y |  |
+| SGE_TIP_ACT_SOC_1 | NUMBER | 22 |  |  | Y |  |
+| SGE_FEC_ACT_SOC_1 | DATE | 7 |  |  | Y |  |
+| SGE_NUM_ACT_SOC_1 | NUMBER | 22 |  |  | Y |  |
+| SGE_TIENE_ACT_SOC_2 | NUMBER | 22 |  |  | Y |  |
+| SGE_TIP_ACT_SOC_2 | NUMBER | 22 |  |  | Y |  |
+| SGE_FEC_ACT_SOC_2 | DATE | 7 |  |  | Y |  |
+| SGE_NUM_ACT_SOC_2 | NUMBER | 22 |  |  | Y |  |
 
 ### SG_SEGUIMIENTO_FORM
 
@@ -15833,6 +17285,19 @@
 | SGP_RES_EVA_PSI | NUMBER | 22 |  |  | Y | NULL |
 | SGP_RES_EVA_TEM | NUMBER | 22 |  |  | Y | NULL |
 | SGP_NUM_TAL_MES | NUMBER | 22 |  |  | Y | NULL |
+| SGP_RES_EVA_EN_1 | NUMBER | 22 |  |  | Y | NULL |
+| SGP_RES_EVA_SA_1 | NUMBER | 22 |  |  | Y | NULL |
+| SGP_TAL_CALIFICA_1 | VARCHAR2 | 15 |  |  | Y | NULL |
+| SGP_TEM_TAL_2 | NUMBER | 22 |  |  | Y | NULL |
+| SGP_FEC_TAL_2 | DATE | 7 |  |  | Y | NULL |
+| SGP_RES_EVA_EN_2 | NUMBER | 22 |  |  | Y | NULL |
+| SGP_RES_EVA_SA_2 | NUMBER | 22 |  |  | Y | NULL |
+| SGP_TAL_CALIFICA_2 | VARCHAR2 | 15 |  |  | Y | NULL |
+| SGP_TEM_TAL_3 | NUMBER | 22 |  |  | Y | NULL |
+| SGP_FEC_TAL_3 | DATE | 7 |  |  | Y | NULL |
+| SGP_RES_EVA_EN_3 | NUMBER | 22 |  |  | Y | NULL |
+| SGP_RES_EVA_SA_3 | NUMBER | 22 |  |  | Y | NULL |
+| SGP_TAL_CALIFICA_3 | VARCHAR2 | 15 |  |  | Y | NULL |
 
 ### SG_SEGUIMIENTO_SALUD
 
@@ -16002,6 +17467,25 @@
 | SGS_NUM_MET | NUMBER | 22 |  |  | Y | NULL |
 | SGS_FEC_EVA_PLAN | DATE | 7 |  |  | Y | NULL |
 | SGS_POR_CUM_MET | NUMBER | 22 |  |  | Y | NULL |
+| SGS_TIENE_INT_ORIENT_FAM | NUMBER | 22 |  |  | Y |  |
+| SGS_TIENE_INT_VINC_AFEC_FAM | NUMBER | 22 |  |  | Y |  |
+| SGS_NUM_VINC_AFEC_FAM | NUMBER | 22 |  |  | Y |  |
+| SGS_FEC_VINC_AFEC_FAM | DATE | 7 |  |  | Y |  |
+| SGS_MEDIO_FORTALECIMIENTO | VARCHAR2 | 30 |  |  | Y |  |
+| SGS_TIENE_INT_VIS_DOM | NUMBER | 22 |  |  | Y |  |
+| SGS_NUM_VIS_DOM | NUMBER | 22 |  |  | Y |  |
+| SGS_FEC_VIS_DOM | DATE | 7 |  |  | Y |  |
+| SGS_TIENE_INT_ESC_PADRES | NUMBER | 22 |  |  | Y |  |
+| SGS_FEC_ESC_PADRES | DATE | 7 |  |  | Y |  |
+| SGS_FEC_INT_FAM_2 | DATE | 7 |  |  | Y |  |
+| SGS_FEC_INT_FAM_3 | DATE | 7 |  |  | Y |  |
+| SGS_FEC_VINC_AFEC_FAM_2 | DATE | 7 |  |  | Y |  |
+| SGS_FEC_VINC_AFEC_FAM_3 | DATE | 7 |  |  | Y |  |
+| SGS_FEC_VIS_DOM_2 | DATE | 7 |  |  | Y |  |
+| SGS_FEC_VIS_DOM_3 | DATE | 7 |  |  | Y |  |
+| SGS_FEC_ESC_PADRES_2 | DATE | 7 |  |  | Y |  |
+| SGS_FEC_ESC_PADRES_3 | DATE | 7 |  |  | Y |  |
+| SGS_MOTIVO_NO_INT | VARCHAR2 | 200 |  |  | Y |  |
 
 ### SG_SEGUIMIENTO_TALLER
 
@@ -16038,24 +17522,6 @@
 | SGT_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
 | SGT_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
 | SGT_ESTADO_T | NUMBER | 22 |  |  | Y |  |
-
-### SG_SEG_NUT_DOSAJE
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_NUT_DOSAJE | NUMBER | 22 |  |  | N |  |
-| NDO_ANIO | NUMBER | 22 | 4 |  | N |  |
-| NDO_MES | NUMBER | 22 | 2 |  | N |  |
-| NDO_RESIDENTE | NUMBER | 22 |  |  | N |  |
-| NDO_CENTRO | NUMBER | 22 |  |  | N |  |
-| NDO_FECHA_EVALUACION | DATE | 7 |  |  | N |  |
-| NDO_TIPO_MUESTRA | NUMBER | 22 |  |  | Y |  |
-| NDO_MUESTRA | NUMBER | 22 |  |  | Y |  |
-| NDO_PROCEDENCIA | NUMBER | 22 |  |  | Y |  |
-| NDO_VALOR_HB_1 | NUMBER | 22 | 8 | 2 | Y |  |
-| NDO_VALOR_HB_2 | NUMBER | 22 | 8 | 2 | Y |  |
-| NDO_AJUSTE | CHAR | 1 |  |  | Y |  |
-| NDO_DIAGNOSTICO | NUMBER | 22 |  |  | Y |  |
 
 ### SG_TRASLADO
 
@@ -16950,6 +18416,26 @@
 | EXP_SIGA | NUMBER | 22 | 10 |  | Y |  |
 | EXP_SIAF | NUMBER | 22 | 10 |  | Y |  |
 
+### SIGA_UNIDAD_MEDIDA
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| UNIDAD_MEDIDA | NUMBER | 22 | 3 |  | N |  |
+| NOMBRE | VARCHAR2 | 100 |  |  | Y |  |
+| ESTADO | VARCHAR2 | 1 |  |  | Y |  |
+| ABREVIATURA | VARCHAR2 | 15 |  |  | Y |  |
+| ES_PRESUPUESTAL | VARCHAR2 | 1 |  |  | Y |  |
+| ES_LOGISTICA | VARCHAR2 | 1 |  |  | Y |  |
+| ES_GOBLOCAL | VARCHAR2 | 1 |  |  | Y |  |
+| ES_GOBREGIONAL | VARCHAR2 | 1 |  |  | Y |  |
+| ES_GOBNACIONAL | VARCHAR2 | 1 |  |  | Y |  |
+| ES_ETE | VARCHAR2 | 1 |  |  | Y |  |
+| FECHA_ALTA | DATE | 7 |  |  | Y |  |
+| FECHA_ACT | DATE | 7 |  |  | Y |  |
+| FECHA_BAJA | DATE | 7 |  |  | Y |  |
+| UNIDAD_MEDIDA_SIAF | NUMBER | 22 | 3 |  | Y |  |
+| ES_PATRIMONIO | VARCHAR2 | 1 |  |  | Y |  |
+
 ### SIGA_UNID_ORG
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -17028,6 +18514,36 @@
 | ANX_REQ_OBLIGATORIEDAD | NUMBER | 22 | 1 |  | Y | 1 |
 | ANX_REQ_DIRECTOR | NUMBER | 22 | 1 |  | Y | 1 |
 | ID_SERVICIO_PADRE | NUMBER | 22 |  |  | Y |  |
+
+### SSI_ANEXO_CABECERA_AUDIO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ACA_ID_AUDIO | NUMBER | 22 |  |  | N |  |
+| ID_ANEXO_CABECERA | NUMBER | 22 |  |  | N |  |
+| ACA_AUDIO | BLOB | 4000 |  |  | N |  |
+| ACA_NOMBRE_ARCHIVO | VARCHAR2 | 500 |  |  | N |  |
+| ACA_FECHA_REGISTRO | DATE | 7 |  |  | Y | SYSDATE |
+| ACA_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
+| ACA_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
+
+### SSI_ANEXO_FASES
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| SF_ID_FASE | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83113".nextval |
+| SF_NOMBRE | VARCHAR2 | 30 |  |  | Y |  |
+| SF_ID_SERVICIO | NUMBER | 22 |  |  | Y |  |
+| SF_NUM_ANEXO | NUMBER | 22 |  |  | Y |  |
+| SF_ORDEN | NUMBER | 22 | 1 |  | Y | 1 |
+| FF_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
+| FF_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
+| FF_USU_REGISTRA | NUMBER | 22 |  |  | N |  |
+| FF_FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
+| FF_USU_MODIFICA | NUMBER | 22 |  |  | Y |  |
+| FF_FEC_MODIFICA | DATE | 7 |  |  | Y |  |
+| FF_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| FF_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
 
 ### SSI_ANEXOS_CABECERA
 
@@ -17169,36 +18685,6 @@
 | PR_ID_PERSONAL | NUMBER | 22 |  |  | Y |  |
 | AR_RESPUESTA2 | VARCHAR2 | 4000 |  |  | Y |  |
 
-### SSI_ANEXO_CABECERA_AUDIO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ACA_ID_AUDIO | NUMBER | 22 |  |  | N |  |
-| ID_ANEXO_CABECERA | NUMBER | 22 |  |  | N |  |
-| ACA_AUDIO | BLOB | 4000 |  |  | N |  |
-| ACA_NOMBRE_ARCHIVO | VARCHAR2 | 500 |  |  | N |  |
-| ACA_FECHA_REGISTRO | DATE | 7 |  |  | Y | SYSDATE |
-| ACA_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
-| ACA_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
-
-### SSI_ANEXO_FASES
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| SF_ID_FASE | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_311776".nextval |
-| SF_NOMBRE | VARCHAR2 | 30 |  |  | Y |  |
-| SF_ID_SERVICIO | NUMBER | 22 |  |  | Y |  |
-| SF_NUM_ANEXO | NUMBER | 22 |  |  | Y |  |
-| SF_ORDEN | NUMBER | 22 | 1 |  | Y | 1 |
-| FF_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
-| FF_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
-| FF_USU_REGISTRA | NUMBER | 22 |  |  | N |  |
-| FF_FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
-| FF_USU_MODIFICA | NUMBER | 22 |  |  | Y |  |
-| FF_FEC_MODIFICA | DATE | 7 |  |  | Y |  |
-| FF_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
-| FF_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
-
 ### SSI_CODIGOS_FAMILIAS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -17272,7 +18758,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| DT_ID_DOMINIO | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_311792".nextval |
+| DT_ID_DOMINIO | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83648".nextval |
 | DT_DESCRIPCION | VARCHAR2 | 255 |  |  | Y |  |
 | DT_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
 | DT_USU_REGISTRA | NUMBER | 22 |  |  | N |  |
@@ -17281,6 +18767,21 @@
 | DT_FEC_MODIFICA | DATE | 7 |  |  | Y |  |
 | DT_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
 | DT_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+
+### SSI_EJEC_SESION_INTEGRANTES
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| SI_ID_SESION_INTEGRANTE | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."SSI_EJEC_SESION_INTEGRANTES_SEQ"."NEXTVAL" |
+| ES_ID_EJECUCION | NUMBER | 22 |  |  | N |  |
+| FI_ID_INTEGRANTE | NUMBER | 22 |  |  | N |  |
+| SI_ASISTIO | NUMBER | 22 |  |  | Y | 0 |
+| SI_USU_REGISTRA | NUMBER | 22 |  |  | N |  |
+| SI_FECHA_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
+| SI_USUARIO_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| SI_FECHA_ELIMINA | DATE | 7 |  |  | Y |  |
+| SI_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
+| SI_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
 
 ### SSI_EJECUCION_SESIONES
 
@@ -17325,21 +18826,6 @@
 | ES_DURACION | NUMBER | 22 |  |  | Y |  |
 | ES_PARTICIPANTES | VARCHAR2 | 200 |  |  | Y |  |
 
-### SSI_EJEC_SESION_INTEGRANTES
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| SI_ID_SESION_INTEGRANTE | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."SSI_EJEC_SESION_INTEGRANTES_SEQ"."NEXTVAL" |
-| ES_ID_EJECUCION | NUMBER | 22 |  |  | N |  |
-| FI_ID_INTEGRANTE | NUMBER | 22 |  |  | N |  |
-| SI_ASISTIO | NUMBER | 22 |  |  | Y | 0 |
-| SI_USU_REGISTRA | NUMBER | 22 |  |  | N |  |
-| SI_FECHA_REGISTRA | DATE | 7 |  |  | Y | SYSDATE |
-| SI_USUARIO_ELIMINA | NUMBER | 22 |  |  | Y |  |
-| SI_FECHA_ELIMINA | DATE | 7 |  |  | Y |  |
-| SI_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
-| SI_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
-
 ### SSI_EQUIPO_TRABAJO
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -17378,26 +18864,6 @@
 | ID_UNIDADORGANICA_PADRE | NUMBER | 22 |  |  | Y |  |
 | ID_SERVICIO_PADRE | NUMBER | 22 |  |  | Y |  |
 | SEDE | VARCHAR2 | 500 |  |  | Y |  |
-
-### SSI_FAMILIAS_FICHAS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| FF_ID_FAMFICHA | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_311798".nextval |
-| FF_ID_FAMILIA | NUMBER | 22 |  |  | Y |  |
-| FF_ID_SERVICIO | NUMBER | 22 |  |  | Y |  |
-| FF_ID_ZONA | NUMBER | 22 |  |  | Y |  |
-| FF_FICHA_ANEXO | NUMBER | 22 |  |  | Y |  |
-| FF_FICHA_GRUPO | NUMBER | 22 |  |  | Y |  |
-| FF_ESTADO_FICHA | VARCHAR2 | 1 |  |  | Y | 'A' |
-| FF_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
-| FF_USU_REGISTRA | NUMBER | 22 |  |  | N |  |
-| FF_FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
-| FF_USU_MODIFICA | NUMBER | 22 |  |  | Y |  |
-| FF_FEC_MODIFICA | DATE | 7 |  |  | Y |  |
-| FF_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
-| FF_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
-| FF_ID_INTEGRANTE | NUMBER | 22 |  |  | Y |  |
 
 ### SSI_FAMILIA_INTEGRANTES
 
@@ -17514,6 +18980,26 @@
 | MR_ID_MOTIVO | NUMBER | 22 |  |  | N |  |
 | FMR_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
 | FMR_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
+
+### SSI_FAMILIAS_FICHAS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| FF_ID_FAMFICHA | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83292".nextval |
+| FF_ID_FAMILIA | NUMBER | 22 |  |  | Y |  |
+| FF_ID_SERVICIO | NUMBER | 22 |  |  | Y |  |
+| FF_ID_ZONA | NUMBER | 22 |  |  | Y |  |
+| FF_FICHA_ANEXO | NUMBER | 22 |  |  | Y |  |
+| FF_FICHA_GRUPO | NUMBER | 22 |  |  | Y |  |
+| FF_ESTADO_FICHA | VARCHAR2 | 1 |  |  | Y | 'A' |
+| FF_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
+| FF_USU_REGISTRA | NUMBER | 22 |  |  | N |  |
+| FF_FEC_REGISTRA | DATE | 7 |  |  | N | SYSDATE |
+| FF_USU_MODIFICA | NUMBER | 22 |  |  | Y |  |
+| FF_FEC_MODIFICA | DATE | 7 |  |  | Y |  |
+| FF_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| FF_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+| FF_ID_INTEGRANTE | NUMBER | 22 |  |  | Y |  |
 
 ### SSI_GRUPO_SOCIAL
 
@@ -17644,7 +19130,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| PT_ID_PROG | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_311804".nextval |
+| PT_ID_PROG | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_84013".nextval |
 | PT_ID_ACTIVIDAD | NUMBER | 22 |  |  | Y |  |
 | PT_ID_POBLACION | NUMBER | 22 |  |  | Y |  |
 | TA_ID_TALLER | NUMBER | 22 |  |  | Y |  |
@@ -17663,7 +19149,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| TF_ID_PROG_FEC | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_311807".nextval |
+| TF_ID_PROG_FEC | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83416".nextval |
 | TF_FEC_HORA_INI | TIMESTAMP(6) | 11 |  | 6 | Y |  |
 | TF_FEC_HORA_FIN | TIMESTAMP(6) | 11 |  | 6 | Y |  |
 | PE_ID_PERSONAL | NUMBER | 22 |  |  | Y |  |
@@ -17682,7 +19168,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| TF_ID_PROG_FEC_ASIS | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_323952".nextval |
+| TF_ID_PROG_FEC_ASIS | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_82904".nextval |
 | TP_ID_PARTICIPANTE | NUMBER | 22 |  |  | Y |  |
 | TF_ID_PROG_FEC | NUMBER | 22 |  |  | Y |  |
 | TF_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
@@ -17697,7 +19183,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| TP_ID_PROG_PARTI | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_311810".nextval |
+| TP_ID_PROG_PARTI | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83623".nextval |
 | PT_ID_PROG | NUMBER | 22 |  |  | Y |  |
 | TP_ID_PARTICIPANTE | NUMBER | 22 |  |  | Y |  |
 | TP_ASISTIO | NUMBER | 22 | 1 |  | Y |  |
@@ -17733,7 +19219,7 @@
 | PT_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
 | PT_TIPO_EVENTO | NUMBER | 22 |  |  | Y |  |
 | PT_TIPO_RESPONSABLE_DICTADO | NUMBER | 22 | 1 |  | Y |  |
-| PT_RESPONSABLES_DICTADO | VARCHAR2 | 300 |  |  | Y |  |
+| PT_RESPONSABLES_DICTADO | VARCHAR2 | 4000 |  |  | Y |  |
 
 ### SSI_PROG_TALLER_FAMILIAS
 
@@ -17766,7 +19252,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| SES_ID_SESION | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_311789".nextval |
+| SES_ID_SESION | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83034".nextval |
 | SES_DOMINIO_TEMATICO | VARCHAR2 | 255 |  |  | Y |  |
 | SES_SESIONES | VARCHAR2 | 255 |  |  | Y |  |
 | SES_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
@@ -17812,6 +19298,7 @@
 | TA_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
 | TA_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
 | SI_ID_SERVICIO | NUMBER | 22 |  |  | Y |  |
+| ZO_ID_ZONA | NUMBER | 22 |  |  | Y |  |
 
 ### SSI_TEMAS
 
@@ -17876,7 +19363,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| VD_ID_VISITA | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_311795".nextval |
+| VD_ID_VISITA | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83332".nextval |
 | VD_ID_UO | NUMBER | 22 |  |  | Y |  |
 | VD_ID_EQUIPO | NUMBER | 22 |  |  | Y |  |
 | VD_ID_INTEGRANTE | NUMBER | 22 |  |  | Y |  |
@@ -17933,6 +19420,66 @@
 | ZO_GEOJSON | CLOB | 4000 |  |  | Y |  |
 | ZO_LIMITES | VARCHAR2 | 700 |  |  | Y |  |
 | ZO_DIRECCION | VARCHAR2 | 255 |  |  | Y |  |
+
+### SSO_AUDIT_LOG
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDAUDITLOG | NUMBER | 22 | 19 |  | N | "USRSEGURIDAD"."ISEQ$$_88543".nextval |
+| AL_EVENTO | VARCHAR2 | 40 |  |  | N |  |
+| AL_IDUSUARIO | NUMBER | 22 | 10 |  | Y |  |
+| AL_IDSISTEMA | VARCHAR2 | 50 |  |  | Y |  |
+| AL_SESIONFAMILIA | VARCHAR2 | 36 |  |  | Y |  |
+| AL_IP | VARCHAR2 | 45 |  |  | Y |  |
+| AL_FECHA_HORA | DATE | 7 |  |  | N |  |
+| AL_DETALLE | VARCHAR2 | 500 |  |  | Y |  |
+| AL_ESTADO | NUMBER | 22 | 1 |  | N | 1 |
+| AL_USUREGISTRA | NUMBER | 22 | 10 |  | N |  |
+| AL_FECHAREGISTRA | DATE | 7 |  |  | N | SYSDATE |
+| AL_ELIMINADO | NUMBER | 22 | 1 |  | N | 0 |
+| AL_USUELIMINA | NUMBER | 22 | 10 |  | Y |  |
+| AL_FECHAELIMINA | DATE | 7 |  |  | Y |  |
+
+### SSO_CODIGO_AUTORIZACION
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDACODIGOAUTO | NUMBER | 22 | 11 |  | N | "USRSEGURIDAD"."ISEQ$$_88548".nextval |
+| CA_CODIDOHASH | VARCHAR2 | 64 |  |  | N |  |
+| CA_IDUSUARIO | NUMBER | 22 | 10 |  | N |  |
+| CA_IDSISTEMA | NUMBER | 22 | 10 |  | N |  |
+| CA_REDIRECURI | VARCHAR2 | 500 |  |  | N |  |
+| CA_CODIGOCAMBIO | VARCHAR2 | 128 |  |  | N |  |
+| CA_METODOCODIGOCAMBIO | VARCHAR2 | 10 |  |  | N |  |
+| CA_FECINICIOVIGENCIA | DATE | 7 |  |  | N |  |
+| CA_FECFINVIGENCIA | DATE | 7 |  |  | N |  |
+| CA_FECREVOCACION | DATE | 7 |  |  | Y |  |
+| CA_ESTADO | NUMBER | 22 | 1 |  | N | 1 |
+| CA_USUREGISTRA | NUMBER | 22 | 10 |  | N |  |
+| CA_FECHAREGISTRA | DATE | 7 |  |  | N | SYSDATE |
+| CA_ELIMINADO | NUMBER | 22 | 1 |  | N | 0 |
+| CA_USUELIMINA | NUMBER | 22 | 10 |  | Y |  |
+| CA_FECHAELIMINA | DATE | 7 |  |  | Y |  |
+
+### SSO_TOKEN_RENOVACION
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDTOKENRENOVACION | NUMBER | 22 | 11 |  | N | "USRSEGURIDAD"."ISEQ$$_88553".nextval |
+| TR_TOKENHASH | VARCHAR2 | 64 |  |  | N |  |
+| TR_IDUSUARIO | NUMBER | 22 | 10 |  | N |  |
+| TR_IDSISTEMA | NUMBER | 22 | 10 |  | N |  |
+| TR_IDFAMILIA | VARCHAR2 | 36 |  |  | N |  |
+| TR_MOTIVOREVOCACION | VARCHAR2 | 100 |  |  | Y |  |
+| TR_FECINICIOVIGENCIA | DATE | 7 |  |  | N |  |
+| TR_FECFINVIGENCIA | DATE | 7 |  |  | N |  |
+| TR_FECREVOCACION | DATE | 7 |  |  | Y |  |
+| TR_ESTADO | NUMBER | 22 | 1 |  | N | 1 |
+| TR_USUREGISTRA | NUMBER | 22 | 10 |  | N |  |
+| TR_FECHAREGISTRA | DATE | 7 |  |  | N | SYSDATE |
+| TR_ELIMINADO | NUMBER | 22 | 1 |  | N | 0 |
+| TR_USUELIMINA | NUMBER | 22 | 10 |  | Y |  |
+| TR_FECHAELIMINA | DATE | 7 |  |  | Y |  |
 
 ### SV_LUGAR_REUNION
 
@@ -20264,21 +21811,1745 @@
 | WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
 | XML_CLOB | CLOB | 4000 |  |  | Y |  |
 
-### TAWEBSERVICE
+### SYS_EXPORT_SCHEMA_21
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| IDWS | NUMBER | 22 |  |  | N |  |
-| WSUSUARIO | VARCHAR2 | 10 |  |  | Y |  |
-| WSDNICONSULTA | VARCHAR2 | 8 |  |  | Y |  |
-| WSRENIEC | VARCHAR2 | 5 |  |  | Y |  |
-| WSJUDICIAL | VARCHAR2 | 5 |  |  | Y |  |
-| WSPOLICIAL | VARCHAR2 | 5 |  |  | Y |  |
-| WSPENAL | VARCHAR2 | 5 |  |  | Y |  |
-| WSSUNEDU | VARCHAR2 | 5 |  |  | Y |  |
-| WSSUNAT | VARCHAR2 | 5 |  |  | Y |  |
-| WSFCONSULTA | DATE | 7 |  |  | Y |  |
-| WSPCCONSULTA | VARCHAR2 | 20 |  |  | Y |  |
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_22
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_23
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_24
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_25
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_26
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_27
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_28
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_29
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_30
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_31
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_32
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_33
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_34
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
+
+### SYS_EXPORT_SCHEMA_35
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ABORT_STEP | NUMBER | 22 |  |  | Y |  |
+| ACCESS_METHOD | VARCHAR2 | 16 |  |  | Y |  |
+| ANCESTOR_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| ANCESTOR_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| BASE_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| BLOCK_SIZE | NUMBER | 22 |  |  | Y |  |
+| CLUSTER_OK | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_BYTES | NUMBER | 22 |  |  | Y |  |
+| COMPLETED_ROWS | NUMBER | 22 |  |  | Y |  |
+| COMPLETION_TIME | DATE | 7 |  |  | Y |  |
+| CONTROL_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| CREATION_LEVEL | NUMBER | 22 |  |  | Y |  |
+| CREATION_TIME | DATE | 7 |  |  | Y |  |
+| CUMULATIVE_TIME | NUMBER | 22 |  |  | Y |  |
+| DATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| DATA_IO | NUMBER | 22 |  |  | Y |  |
+| DATAOBJ_NUM | NUMBER | 22 |  |  | Y |  |
+| DB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| DEGREE | NUMBER | 22 |  |  | Y |  |
+| DOMAIN_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| DUMP_ALLOCATION | NUMBER | 22 |  |  | Y |  |
+| DUMP_FILEID | NUMBER | 22 |  |  | Y |  |
+| DUMP_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_ORIG_LENGTH | NUMBER | 22 |  |  | Y |  |
+| DUMP_POSITION | NUMBER | 22 |  |  | Y |  |
+| DUPLICATE | NUMBER | 22 |  |  | Y |  |
+| ELAPSED_TIME | NUMBER | 22 |  |  | Y |  |
+| ERROR_COUNT | NUMBER | 22 |  |  | Y |  |
+| EXTEND_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_MAX_SIZE | NUMBER | 22 |  |  | Y |  |
+| FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| FILE_TYPE | NUMBER | 22 |  |  | Y |  |
+| FLAGS | NUMBER | 22 |  |  | Y |  |
+| GRANTOR | VARCHAR2 | 128 |  |  | Y |  |
+| GRANULES | NUMBER | 22 |  |  | Y |  |
+| GUID | RAW | 16 |  |  | Y |  |
+| IN_PROGRESS | CHAR | 1 |  |  | Y |  |
+| INSTANCE | VARCHAR2 | 60 |  |  | Y |  |
+| INSTANCE_ID | NUMBER | 22 |  |  | Y |  |
+| IS_DEFAULT | NUMBER | 22 |  |  | Y |  |
+| JOB_MODE | VARCHAR2 | 21 |  |  | Y |  |
+| JOB_VERSION | VARCHAR2 | 60 |  |  | Y |  |
+| LAST_FILE | NUMBER | 22 |  |  | Y |  |
+| LAST_UPDATE | DATE | 7 |  |  | Y |  |
+| LOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| METADATA_BUFFER_SIZE | NUMBER | 22 |  |  | Y |  |
+| METADATA_IO | NUMBER | 22 |  |  | Y |  |
+| NAME | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_INT_OID | VARCHAR2 | 130 |  |  | Y |  |
+| OBJECT_LONG_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| OBJECT_NAME | VARCHAR2 | 200 |  |  | Y |  |
+| OBJECT_NUMBER | NUMBER | 22 |  |  | Y |  |
+| OBJECT_PATH_SEQNO | NUMBER | 22 |  |  | Y |  |
+| OBJECT_ROW | NUMBER | 22 |  |  | Y |  |
+| OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TABLESPACE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE | VARCHAR2 | 128 |  |  | Y |  |
+| OBJECT_TYPE_PATH | VARCHAR2 | 200 |  |  | Y |  |
+| OLD_VALUE | VARCHAR2 | 4000 |  |  | Y |  |
+| OPERATION | VARCHAR2 | 8 |  |  | Y |  |
+| OPTION_TAG | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIG_BASE_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| ORIGINAL_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PACKET_NUMBER | NUMBER | 22 |  |  | Y |  |
+| PARALLELIZATION | NUMBER | 22 |  |  | Y |  |
+| PARENT_OBJECT_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_OBJECT_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PARENT_PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PHASE | NUMBER | 22 |  |  | Y |  |
+| PLATFORM | VARCHAR2 | 101 |  |  | Y |  |
+| PROCESS_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| PROCESS_ORDER | NUMBER | 22 |  |  | Y |  |
+| PROCESSING_STATE | CHAR | 1 |  |  | Y |  |
+| PROCESSING_STATUS | CHAR | 1 |  |  | Y |  |
+| PROPERTY | NUMBER | 22 |  |  | Y |  |
+| PROXY_SCHEMA | VARCHAR2 | 128 |  |  | Y |  |
+| PROXY_VIEW | VARCHAR2 | 128 |  |  | Y |  |
+| QUEUE_TABNUM | NUMBER | 22 |  |  | Y |  |
+| REMOTE_LINK | VARCHAR2 | 128 |  |  | Y |  |
+| SCN | NUMBER | 22 |  |  | Y |  |
+| SEED | NUMBER | 22 |  |  | Y |  |
+| SERVICE_NAME | VARCHAR2 | 64 |  |  | Y |  |
+| SIZE_ESTIMATE | NUMBER | 22 |  |  | Y |  |
+| SRC_COMPAT | VARCHAR2 | 60 |  |  | Y |  |
+| START_TIME | DATE | 7 |  |  | Y |  |
+| STATE | VARCHAR2 | 12 |  |  | Y |  |
+| STATUS_QUEUE | VARCHAR2 | 128 |  |  | Y |  |
+| SUBPARTITION_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| TARGET_XML_CLOB | CLOB | 4000 |  |  | Y |  |
+| TDE_REWRAPPED_KEY | RAW | 2000 |  |  | Y |  |
+| TEMPLATE_TABLE | VARCHAR2 | 128 |  |  | Y |  |
+| TIMEZONE | VARCHAR2 | 64 |  |  | Y |  |
+| TOTAL_BYTES | NUMBER | 22 |  |  | Y |  |
+| TRIGFLAG | NUMBER | 22 |  |  | Y |  |
+| UNLOAD_METHOD | NUMBER | 22 |  |  | Y |  |
+| USER_DIRECTORY | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_FILE_NAME | VARCHAR2 | 4000 |  |  | Y |  |
+| USER_NAME | VARCHAR2 | 128 |  |  | Y |  |
+| VALUE_N | NUMBER | 22 |  |  | Y |  |
+| VALUE_T | VARCHAR2 | 4000 |  |  | Y |  |
+| VERSION | NUMBER | 22 |  |  | Y |  |
+| WORK_ITEM | VARCHAR2 | 21 |  |  | Y |  |
+| XML_CLOB | CLOB | 4000 |  |  | Y |  |
 
 ### TA_ASISDETALLE
 
@@ -20316,41 +23587,6 @@
 | AD_TIPOREGISTRO | VARCHAR2 | 20 |  |  | Y |  |
 
 ### TA_ASISDETALLE_F1
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDASISDETALLE | NUMBER | 22 |  |  | N |  |
-| AD_IDASISTENCIA | NUMBER | 22 |  |  | Y |  |
-| AD_IDHORARIOMAESTRO | NUMBER | 22 |  |  | Y |  |
-| AD_FECHAINGRESO | DATE | 7 |  |  | Y |  |
-| AD_FECHASALIDA | DATE | 7 |  |  | Y |  |
-| AD_FECHAMINGRESO | TIMESTAMP(6) | 11 |  | 6 | Y |  |
-| AD_FECHAMSALIDA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
-| AD_IDOCURRENCIA | NUMBER | 22 |  |  | Y |  |
-| AD_DESCRIPCIONO | VARCHAR2 | 100 |  |  | Y |  |
-| AD_FECHARSALIDA | DATE | 7 |  |  | Y |  |
-| AD_FECHARINGRESO | DATE | 7 |  |  | Y |  |
-| AD_FECHAMRSALIDA | DATE | 7 |  |  | Y |  |
-| AD_FECHAMRINGRESO | DATE | 7 |  |  | Y |  |
-| AD_DIALABORADO2 | NUMBER | 22 |  |  | Y |  |
-| AD_HORASRECUPERACION | DATE | 7 |  |  | Y |  |
-| AD_PERMISOHORAS | NUMBER | 22 |  |  | Y |  |
-| AD_DSCTOINGRESO | NUMBER | 22 | 8 | 2 | Y |  |
-| AD_DSCTOSALIDA | NUMBER | 22 | 8 | 2 | Y |  |
-| AD_DSCTOPERMISO | NUMBER | 22 | 8 | 2 | Y |  |
-| AD_PERMUTA | NUMBER | 22 |  |  | Y |  |
-| AD_IDSALIDA | NUMBER | 22 |  |  | Y |  |
-| AD_ESTADO | NUMBER | 22 |  |  | Y |  |
-| AD_ELIMINADO | NUMBER | 22 |  |  | Y |  |
-| AD_USUREGISTRA | NUMBER | 22 |  |  | Y |  |
-| AD_FECREGISTRA | DATE | 7 |  |  | N |  |
-| AD_USUACTUALIZA | NUMBER | 22 |  |  | Y |  |
-| AD_FECACTUALIZA | DATE | 7 |  |  | Y |  |
-| AD_USUELIMINA | NUMBER | 22 |  |  | Y |  |
-| AD_FECELIMINA | DATE | 7 |  |  | Y |  |
-| AD_TIPOREGISTRO | VARCHAR2 | 20 |  |  | Y |  |
-
-### TA_ASISDETALLE_T2
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
@@ -20427,6 +23663,41 @@
 | SUBSIDIO | VARCHAR2 | 20 |  |  | Y |  |
 | FERIADO | VARCHAR2 | 20 |  |  | Y |  |
 
+### TA_ASISDETALLE_T2
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDASISDETALLE | NUMBER | 22 |  |  | N |  |
+| AD_IDASISTENCIA | NUMBER | 22 |  |  | Y |  |
+| AD_IDHORARIOMAESTRO | NUMBER | 22 |  |  | Y |  |
+| AD_FECHAINGRESO | DATE | 7 |  |  | Y |  |
+| AD_FECHASALIDA | DATE | 7 |  |  | Y |  |
+| AD_FECHAMINGRESO | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| AD_FECHAMSALIDA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| AD_IDOCURRENCIA | NUMBER | 22 |  |  | Y |  |
+| AD_DESCRIPCIONO | VARCHAR2 | 100 |  |  | Y |  |
+| AD_FECHARSALIDA | DATE | 7 |  |  | Y |  |
+| AD_FECHARINGRESO | DATE | 7 |  |  | Y |  |
+| AD_FECHAMRSALIDA | DATE | 7 |  |  | Y |  |
+| AD_FECHAMRINGRESO | DATE | 7 |  |  | Y |  |
+| AD_DIALABORADO2 | NUMBER | 22 |  |  | Y |  |
+| AD_HORASRECUPERACION | DATE | 7 |  |  | Y |  |
+| AD_PERMISOHORAS | NUMBER | 22 |  |  | Y |  |
+| AD_DSCTOINGRESO | NUMBER | 22 | 8 | 2 | Y |  |
+| AD_DSCTOSALIDA | NUMBER | 22 | 8 | 2 | Y |  |
+| AD_DSCTOPERMISO | NUMBER | 22 | 8 | 2 | Y |  |
+| AD_PERMUTA | NUMBER | 22 |  |  | Y |  |
+| AD_IDSALIDA | NUMBER | 22 |  |  | Y |  |
+| AD_ESTADO | NUMBER | 22 |  |  | Y |  |
+| AD_ELIMINADO | NUMBER | 22 |  |  | Y |  |
+| AD_USUREGISTRA | NUMBER | 22 |  |  | Y |  |
+| AD_FECREGISTRA | DATE | 7 |  |  | N |  |
+| AD_USUACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| AD_FECACTUALIZA | DATE | 7 |  |  | Y |  |
+| AD_USUELIMINA | NUMBER | 22 |  |  | Y |  |
+| AD_FECELIMINA | DATE | 7 |  |  | Y |  |
+| AD_TIPOREGISTRO | VARCHAR2 | 20 |  |  | Y |  |
+
 ### TA_ASISTENCIA
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -20460,38 +23731,6 @@
 | AS_MINTARDANZAS | NUMBER | 22 | 3 |  | Y |  |
 
 ### TA_ASISTENCIA_F1
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDASISTENCIA | NUMBER | 22 | 8 |  | N |  |
-| AS_IDPERSONAL | NUMBER | 22 | 11 |  | Y |  |
-| AS_FECHA | DATE | 7 |  |  | Y |  |
-| AS_DMES | NUMBER | 22 | 2 |  | Y |  |
-| AS_DLABORABLES | NUMBER | 22 | 2 |  | Y |  |
-| AS_DFERIADOS | NUMBER | 22 | 2 |  | Y |  |
-| AS_DLABORADOS | NUMBER | 22 | 2 |  | Y |  |
-| AS_LCGH | NUMBER | 22 | 2 |  | Y |  |
-| AS_DSUBSIDIADOS | NUMBER | 22 | 2 |  | Y |  |
-| AS_VACACIONES | NUMBER | 22 | 2 |  | Y |  |
-| AS_LSGH | NUMBER | 22 | 2 |  | Y |  |
-| AS_DNLABORADOS | NUMBER | 22 | 2 |  | Y |  |
-| AS_FALTAS | NUMBER | 22 | 2 |  | Y |  |
-| AS_PERMISOS | NUMBER | 22 | 6 | 2 | Y |  |
-| AS_TARDANZAS | NUMBER | 22 | 6 | 2 | Y |  |
-| AS_HORDINARIAS | NUMBER | 22 | 2 |  | Y |  |
-| AS_HSOBRETIEMPO | NUMBER | 22 | 2 |  | Y |  |
-| AS_CERRADO | NUMBER | 22 | 2 |  | Y |  |
-| AS_ESTADO | NUMBER | 22 | 2 |  | Y |  |
-| AS_ELIMINADO | NUMBER | 22 | 2 |  | Y |  |
-| AS_USUREGISTRA | NUMBER | 22 | 2 |  | Y |  |
-| AS_FECREGISTRA | DATE | 7 |  |  | N |  |
-| AS_USUACTUALIZA | NUMBER | 22 | 2 |  | Y |  |
-| AS_FECACTUALIZA | DATE | 7 |  |  | Y |  |
-| AS_USUELIMINA | NUMBER | 22 | 2 |  | Y |  |
-| AS_FECELIMINA | DATE | 7 |  |  | Y |  |
-| AS_MINTARDANZAS | NUMBER | 22 | 3 |  | Y |  |
-
-### TA_ASISTENCIA_T2
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
@@ -20562,6 +23801,38 @@
 | HORA_SALIDA | VARCHAR2 | 40 |  |  | Y |  |
 | DEPENDENCIA | VARCHAR2 | 500 |  |  | Y |  |
 | SEDE | VARCHAR2 | 1 |  |  | Y |  |
+
+### TA_ASISTENCIA_T2
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDASISTENCIA | NUMBER | 22 | 8 |  | N |  |
+| AS_IDPERSONAL | NUMBER | 22 | 11 |  | Y |  |
+| AS_FECHA | DATE | 7 |  |  | Y |  |
+| AS_DMES | NUMBER | 22 | 2 |  | Y |  |
+| AS_DLABORABLES | NUMBER | 22 | 2 |  | Y |  |
+| AS_DFERIADOS | NUMBER | 22 | 2 |  | Y |  |
+| AS_DLABORADOS | NUMBER | 22 | 2 |  | Y |  |
+| AS_LCGH | NUMBER | 22 | 2 |  | Y |  |
+| AS_DSUBSIDIADOS | NUMBER | 22 | 2 |  | Y |  |
+| AS_VACACIONES | NUMBER | 22 | 2 |  | Y |  |
+| AS_LSGH | NUMBER | 22 | 2 |  | Y |  |
+| AS_DNLABORADOS | NUMBER | 22 | 2 |  | Y |  |
+| AS_FALTAS | NUMBER | 22 | 2 |  | Y |  |
+| AS_PERMISOS | NUMBER | 22 | 6 | 2 | Y |  |
+| AS_TARDANZAS | NUMBER | 22 | 6 | 2 | Y |  |
+| AS_HORDINARIAS | NUMBER | 22 | 2 |  | Y |  |
+| AS_HSOBRETIEMPO | NUMBER | 22 | 2 |  | Y |  |
+| AS_CERRADO | NUMBER | 22 | 2 |  | Y |  |
+| AS_ESTADO | NUMBER | 22 | 2 |  | Y |  |
+| AS_ELIMINADO | NUMBER | 22 | 2 |  | Y |  |
+| AS_USUREGISTRA | NUMBER | 22 | 2 |  | Y |  |
+| AS_FECREGISTRA | DATE | 7 |  |  | N |  |
+| AS_USUACTUALIZA | NUMBER | 22 | 2 |  | Y |  |
+| AS_FECACTUALIZA | DATE | 7 |  |  | Y |  |
+| AS_USUELIMINA | NUMBER | 22 | 2 |  | Y |  |
+| AS_FECELIMINA | DATE | 7 |  |  | Y |  |
+| AS_MINTARDANZAS | NUMBER | 22 | 3 |  | Y |  |
 
 ### TA_AUTORIZACION
 
@@ -20976,6 +24247,22 @@
 | VA_USUELIMINA | NUMBER | 22 | 12 |  | Y |  |
 | VA_FECELIMINA | DATE | 7 |  |  | Y |  |
 
+### TAWEBSERVICE
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDWS | NUMBER | 22 |  |  | N |  |
+| WSUSUARIO | VARCHAR2 | 10 |  |  | Y |  |
+| WSDNICONSULTA | VARCHAR2 | 8 |  |  | Y |  |
+| WSRENIEC | VARCHAR2 | 5 |  |  | Y |  |
+| WSJUDICIAL | VARCHAR2 | 5 |  |  | Y |  |
+| WSPOLICIAL | VARCHAR2 | 5 |  |  | Y |  |
+| WSPENAL | VARCHAR2 | 5 |  |  | Y |  |
+| WSSUNEDU | VARCHAR2 | 5 |  |  | Y |  |
+| WSSUNAT | VARCHAR2 | 5 |  |  | Y |  |
+| WSFCONSULTA | DATE | 7 |  |  | Y |  |
+| WSPCCONSULTA | VARCHAR2 | 20 |  |  | Y |  |
+
 ### TB_ACCESOS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -21321,412 +24608,6 @@
 | PERSEMANA | NUMBER | 22 | 10 |  | Y |  |
 | PERYEART | NUMBER | 22 | 10 |  | Y |  |
 
-### TGCARGO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDCARGO | NUMBER | 22 |  |  | N |  |
-| CARNOMBRE | VARCHAR2 | 400 |  |  | Y |  |
-| CARCODINTEGRIX | VARCHAR2 | 20 |  |  | Y |  |
-| CARESTADO | NUMBER | 22 |  |  | Y | 1 |
-| CARELIMINADO | NUMBER | 22 |  |  | Y | 0 |
-| CAR_COD_SISPER | VARCHAR2 | 8 |  |  | Y |  |
-| CAR_FLG_ELIMINO_TERM_SERVICIO | NUMBER | 22 | 1 |  | Y | 0 |
-| CAR_ABREVIATURA | VARCHAR2 | 100 |  |  | Y |  |
-| CAR_ANHO_CREACION | VARCHAR2 | 4 |  |  | Y |  |
-| CAR_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
-| CAR_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
-| CAR_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
-| CAR_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-| CAR_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
-| CAR_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
-| CAR_ID_UNIDAD_ORGANICA | NUMBER | 22 |  |  | Y |  |
-| CAR_COD_ESTATA | VARCHAR2 | 6 |  |  | Y |  |
-
-### TGCATALOGO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDCATALOGO | NUMBER | 22 | 11 |  | N |  |
-| CATGRUPO | NUMBER | 22 | 3 |  | N |  |
-| CATSUBGRUPO | NUMBER | 22 | 3 |  | N |  |
-| CATTIPO | NUMBER | 22 | 8 |  | N |  |
-| CATDESCRIPCION | VARCHAR2 | 500 |  |  | N |  |
-| CATESTADO | NUMBER | 22 | 1 |  | N |  |
-| CATUSUREGISTRA | NUMBER | 22 | 11 |  | N |  |
-| CATFECREGISTRA | DATE | 7 |  |  | N |  |
-| CATUSUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
-| CATFECACTUALIZA | DATE | 7 |  |  | Y |  |
-| CATUSUELIMINA | NUMBER | 22 | 11 |  | Y |  |
-| CATFECELIMINA | DATE | 7 |  |  | Y |  |
-| CATSISREGISTRA | NUMBER | 22 | 4 |  | Y |  |
-| CATSISACTUALIZA | NUMBER | 22 | 4 |  | Y |  |
-| CATELIMINADO | NUMBER | 22 | 1 |  | Y |  |
-| CATDESCRIPCIONINNER | VARCHAR2 | 150 |  |  | Y |  |
-| COD_INTEGRIX | VARCHAR2 | 15 |  |  | Y |  |
-| COD_SISPER | VARCHAR2 | 50 |  |  | Y |  |
-| CAT_COD_SIGA | VARCHAR2 | 50 |  |  | Y |  |
-| CAT_ABREVIATURA | VARCHAR2 | 50 |  |  | Y |  |
-| CAT_ORDEN | NUMBER | 22 |  |  | Y |  |
-| CAT_ID_CATALOGO_PADRE | NUMBER | 22 |  |  | Y |  |
-| CAT_CONTROL | VARCHAR2 | 1 |  |  | Y | NULL |
-| CAT_CATEGORIA | VARCHAR2 | 2 |  |  | Y | NULL |
-| CAT_COD_ESTATA | VARCHAR2 | 4 |  |  | Y |  |
-| CATABREVIATURA | VARCHAR2 | 15 |  |  | Y |  |
-
-### TGCATALOGO_2017
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDCATALOGO | NUMBER | 22 | 11 |  | N |  |
-| CATGRUPO | NUMBER | 22 | 2 |  | N |  |
-| CATSUBGRUPO | NUMBER | 22 | 2 |  | N |  |
-| CATTIPO | NUMBER | 22 | 4 |  | N |  |
-| CATDESCRIPCION | VARCHAR2 | 150 |  |  | N |  |
-| CATESTADO | NUMBER | 22 | 1 |  | N |  |
-| CATUSUREGISTRA | NUMBER | 22 | 11 |  | N |  |
-| CATFECREGISTRA | DATE | 7 |  |  | N |  |
-| CATUSUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
-| CATFECACTUALIZA | DATE | 7 |  |  | Y |  |
-| CATUSUELIMINA | NUMBER | 22 | 11 |  | Y |  |
-| CATFECELIMINA | DATE | 7 |  |  | Y |  |
-| CATSISREGISTRA | NUMBER | 22 | 4 |  | Y |  |
-| CATSISACTUALIZA | NUMBER | 22 | 4 |  | Y |  |
-| CATELIMINADO | NUMBER | 22 | 1 |  | Y |  |
-| CATDESCRIPCIONINNER | VARCHAR2 | 150 |  |  | Y |  |
-
-### TGCENTROATENCION
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDCENTROATENCION | NUMBER | 22 | 11 |  | N |  |
-| ATEUNIDADORGANICA | NUMBER | 22 | 11 |  | N |  |
-| ATEJERARQUIA | NCHAR | 18 |  |  | N |  |
-| ATENOMBRE | NVARCHAR2 | 240 |  |  | N |  |
-| ATEESTADISTICA | NVARCHAR2 | 12 |  |  | Y |  |
-| ATEDIRECTOR | NUMBER | 22 | 11 |  | Y |  |
-| ATEADMINISTRADOR | NUMBER | 22 | 11 |  | Y |  |
-| ATEUBIGEO | NCHAR | 12 |  |  | N |  |
-| ATEPOBLADO | NCHAR | 8 |  |  | N |  |
-| ATEDIRECCION | NVARCHAR2 | 240 |  |  | N |  |
-| ATEREFERENCIA | NVARCHAR2 | 240 |  |  | Y |  |
-| ATEFECCREACION | DATE | 7 |  |  | Y |  |
-| ATETELEFONO | NVARCHAR2 | 100 |  |  | Y |  |
-| ATECORREOELECTRONICO | NVARCHAR2 | 120 |  |  | Y |  |
-| ATECAPACIDAD | NUMBER | 22 | 6 |  | Y |  |
-| ATEEDADMINIMA | NUMBER | 22 | 4 |  | Y |  |
-| ATEEDADMAXIMA | NUMBER | 22 | 4 |  | Y |  |
-| ATEATIENDEHOMBRES | NUMBER | 22 | 4 |  | N |  |
-| ATEATIENDEMUJERES | NUMBER | 22 | 4 |  | N |  |
-| ATEPERFILPOBLACION | NUMBER | 22 | 11 |  | Y |  |
-| ATEPROGRAMA | NUMBER | 22 | 11 |  | N |  |
-| ATESUBPROGRAMA | NUMBER | 22 | 11 |  | N |  |
-| ATETIPOCENTRO | NUMBER | 22 | 11 |  | N |  |
-| ATESERVICIOS | NUMBER | 22 | 11 |  | N |  |
-| ATEESTADO | NUMBER | 22 | 4 |  | N |  |
-| ATEELIMINADOESTADISTICAS | NUMBER | 22 | 4 |  | N |  |
-| ATEELIMINADO | NUMBER | 22 | 4 |  | N |  |
-| ATEUSUREGISTRA | NUMBER | 22 | 11 |  | N |  |
-| ATEFECREGISTRA | DATE | 7 |  |  | N |  |
-| ATEUSUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
-| ATEFECACTUALIZA | DATE | 7 |  |  | Y |  |
-| ATEELIMINADOSISCENTROS | NUMBER | 22 | 4 |  | Y |  |
-| ATEIMAGENCENTRO | NVARCHAR2 | 400 |  |  | Y |  |
-| ATEARCHIVOCREACION | NVARCHAR2 | 400 |  |  | Y |  |
-| ATECODIGOCENTRO | NVARCHAR2 | 20 |  |  | Y |  |
-| ATECELULARDIRECTOR | NVARCHAR2 | 20 |  |  | Y |  |
-| ATECELULARADMINISTRADOR | NVARCHAR2 | 20 |  |  | Y |  |
-| ATECODDEPENDENCIA | NUMBER | 22 | 11 |  | Y |  |
-
-### TGESTRUCTURAFUNCIONAL
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDESTRUCTURAFUNCIONAL | NUMBER | 22 |  |  | Y |  |
-| ESFDESCRIPCION | VARCHAR2 | 50 |  |  | Y |  |
-| ESFJERARQUIA | VARCHAR2 | 10 |  |  | Y |  |
-| ESFESTADO | NUMBER | 22 |  |  | Y |  |
-| ESFELIMINADO | NUMBER | 22 |  |  | Y |  |
-| ESFIDPADRE | NUMBER | 22 |  |  | Y |  |
-| ESFICONO | VARCHAR2 | 200 |  |  | Y |  |
-| ESFESTRUCTURAORGANICA | NUMBER | 22 |  |  | Y |  |
-| ESFRESPONSABILIDAD | NUMBER | 22 |  |  | Y |  |
-| ESFORDEN | NUMBER | 22 |  |  | Y |  |
-
-### TGFERIADO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDFERIADO | NUMBER | 22 | 10 |  | N |  |
-| FERDESCRIPCION | VARCHAR2 | 255 |  |  | Y |  |
-| FEREJERCICIO | NUMBER | 22 | 10 |  | Y |  |
-| FERFECHAFERIADO | TIMESTAMP(6) | 11 |  | 6 | Y |  |
-| FERTIPOFERIADO | NUMBER | 22 | 10 |  | Y |  |
-| FERUBIGEO | VARCHAR2 | 255 |  |  | Y |  |
-
-### TGINSTITUCION
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDINSTITUCION | NUMBER | 22 |  |  | N |  |
-| INSNOMBRE | VARCHAR2 | 120 |  |  | N |  |
-| INSREPRESENTANTE | VARCHAR2 | 100 |  |  | Y | NULL |
-| INSRUC | CHAR | 11 |  |  | Y | NULL |
-| INSFICHAREGISTRAL | VARCHAR2 | 20 |  |  | Y | NULL |
-| INSCLASIFICACION | NUMBER | 22 |  |  | N |  |
-| INSCATEGORIA | NUMBER | 22 |  |  | N |  |
-| INSPAIS | NUMBER | 22 |  |  | N |  |
-| INSUBIGEO | VARCHAR2 | 6 |  |  | Y | NULL |
-| INSPOBLADO | CHAR | 4 |  |  | Y | NULL |
-| INSDIRECCION | VARCHAR2 | 500 |  |  | Y | NULL |
-| INSREFERENCIA | VARCHAR2 | 120 |  |  | Y | NULL |
-| INSCONTACTO | VARCHAR2 | 500 |  |  | Y | NULL |
-| INSTELEFONO1 | VARCHAR2 | 80 |  |  | Y | NULL |
-| INSTELEFONO2 | VARCHAR2 | 80 |  |  | Y | NULL |
-| INSTELEFONO3 | VARCHAR2 | 80 |  |  | Y | NULL |
-| INSCORREO | VARCHAR2 | 80 |  |  | Y | NULL |
-| INSPORTALWEB | VARCHAR2 | 200 |  |  | Y | NULL |
-| INSACREDITADOPOR | VARCHAR2 | 100 |  |  | Y | NULL |
-| INSOBSERVACION | VARCHAR2 | 255 |  |  | Y | NULL |
-| INSESTADO | NUMBER | 22 | 1 |  | N |  |
-| INSELIMINADO | NUMBER | 22 | 1 |  | N |  |
-| INSUSUREGISTRA | NUMBER | 22 |  |  | N |  |
-| INSFECREGISTRA | DATE | 7 |  |  | N |  |
-| INSUSUACTUALIZA | NUMBER | 22 |  |  | Y | NULL |
-| INSFECACTUALIZA | DATE | 7 |  |  | Y | NULL |
-| CATIDTIPO | NUMBER | 22 | 11 |  | Y | NULL |
-
-### TGPERIODO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDPERIODO | NUMBER | 22 | 11 |  | N |  |
-| PRIEJERCICIO | CHAR | 4 |  |  | N |  |
-| PRIPERIODO | VARCHAR2 | 20 |  |  | Y |  |
-| PRIFECINICIO | DATE | 7 |  |  | Y |  |
-| PRIFECFINAL | DATE | 7 |  |  | Y |  |
-| PRITIPO | NUMBER | 22 | 6 |  | Y |  |
-| PRIESTADO | NUMBER | 22 | 4 |  | Y |  |
-| PRIELIMINADO | NUMBER | 22 | 4 |  | Y |  |
-| PRIUSUREGISTRA | NUMBER | 22 | 11 |  | N |  |
-| PRIUSUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
-| PRIFECACTUALIZA | DATE | 7 |  |  | Y |  |
-| PRISISTEMA | NUMBER | 22 | 4 |  | N |  |
-| PRISISREGISTRA | NUMBER | 22 | 4 |  | N |  |
-| PRISISACTUALIZA | NUMBER | 22 | 4 |  | Y |  |
-| PRIFECREGISTRA | DATE | 7 |  |  | Y |  |
-| PRIHORAINICIO | VARCHAR2 | 8 |  |  | Y |  |
-| PRIHORAFIN | VARCHAR2 | 8 |  |  | Y |  |
-
-### TGPERIODO_2017
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDPERIODO | NUMBER | 22 | 11 |  | N |  |
-| PRIEJERCICIO | CHAR | 4 |  |  | N |  |
-| PRIPERIODO | VARCHAR2 | 20 |  |  | Y |  |
-| PRIFECINICIO | DATE | 7 |  |  | Y |  |
-| PRIFECFINAL | DATE | 7 |  |  | Y |  |
-| PRITIPO | NUMBER | 22 | 6 |  | Y |  |
-| PRIESTADO | NUMBER | 22 | 4 |  | Y |  |
-| PRIELIMINADO | NUMBER | 22 | 4 |  | Y |  |
-| PRIUSUREGISTRA | NUMBER | 22 | 11 |  | N |  |
-| PRIUSUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
-| PRIFECACTUALIZA | DATE | 7 |  |  | Y |  |
-| PRISISTEMA | NUMBER | 22 | 4 |  | N |  |
-| PRISISREGISTRA | NUMBER | 22 | 4 |  | N |  |
-| PRISISACTUALIZA | NUMBER | 22 | 4 |  | Y |  |
-| PRIFECREGISTRA | DATE | 7 |  |  | Y |  |
-| PRIHORAINICIO | VARCHAR2 | 8 |  |  | Y |  |
-| PRIHORAFIN | VARCHAR2 | 8 |  |  | Y |  |
-
-### TGPERSONA
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDPERSONA | NUMBER | 22 | 11 |  | N |  |
-| PERAPEPATERNO | VARCHAR2 | 30 |  |  | Y |  |
-| PERAPEMATERNO | VARCHAR2 | 30 |  |  | Y |  |
-| PERNOMBRE | VARCHAR2 | 40 |  |  | Y |  |
-| PERDOCUMENTO | NUMBER | 22 | 11 |  | N |  |
-| PERNRODOCUMENTO | VARCHAR2 | 12 |  |  | Y |  |
-| PERESTADOCIVIL | NUMBER | 22 | 11 |  | Y |  |
-| PERFECNACIMIENTO | DATE | 7 |  |  | Y |  |
-| PERFECNACPROBABLE | NUMBER | 22 | 1 |  | Y |  |
-| PERNACPAIS | NUMBER | 22 | 4 |  | Y |  |
-| PERNACUBIGEO | VARCHAR2 | 200 |  |  | Y |  |
-| PERNACPOBLADO | VARCHAR2 | 4 |  |  | Y |  |
-| PERFECDEFUNCION | DATE | 7 |  |  | Y |  |
-| PERDIRPAIS | NUMBER | 22 | 4 |  | Y |  |
-| PERDIRUBIGEO | VARCHAR2 | 6 |  |  | Y |  |
-| PERDIRPOBLADO | VARCHAR2 | 4 |  |  | Y |  |
-| PERDIRECCION | VARCHAR2 | 300 |  |  | Y |  |
-| PERREFERENCIA | VARCHAR2 | 120 |  |  | Y |  |
-| PERSEXO | NUMBER | 22 | 1 |  | N |  |
-| PERTELEFONO | VARCHAR2 | 30 |  |  | Y |  |
-| PERCORREO | VARCHAR2 | 60 |  |  | Y |  |
-| PERGRADOINSTRUCCION | NUMBER | 22 | 11 |  | Y |  |
-| PERPADRE | NUMBER | 22 | 11 |  | Y |  |
-| PERMADRE | NUMBER | 22 | 11 |  | Y |  |
-| PERESTADO | NUMBER | 22 | 1 |  | N | 1 |
-| PERUSUREGISTRA | NUMBER | 22 | 11 |  | Y |  |
-| PERFECHAREGISTRA | DATE | 7 |  |  | Y | SYSDATE |
-| PERUSUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
-| PERFECHAACTUALIZA | DATE | 7 |  |  | Y |  |
-| PERUSUELIMINA | NUMBER | 22 | 11 |  | Y |  |
-| PERFECHAELIMINA | DATE | 7 |  |  | Y |  |
-| PERIDENTIDADREPRESENTADA | NUMBER | 22 |  |  | Y |  |
-| PERDISCAPACIDAD | NUMBER | 22 |  |  | Y |  |
-| PER_RUC | VARCHAR2 | 11 |  |  | Y |  |
-| PER_GENERO | NUMBER | 22 | 11 |  | Y |  |
-| PER_CAT_BREVETE | NUMBER | 22 | 11 |  | Y |  |
-| PER_BREVETE | VARCHAR2 | 100 |  |  | Y |  |
-| PER_TELEFONO_2 | VARCHAR2 | 100 |  |  | Y |  |
-| PER_CIUDAD_ORIGEN | VARCHAR2 | 100 |  |  | Y |  |
-| PER_INST_FFAA | NUMBER | 22 | 11 |  | Y |  |
-| PER_RESERVA_FFAA | NUMBER | 22 | 11 |  | Y |  |
-| PER_PLANA_FFAA | NUMBER | 22 | 11 |  | Y |  |
-| PER_REGIMEN_PENSIONARIO | NUMBER | 22 | 11 |  | Y |  |
-| PER_AFP | NUMBER | 22 | 11 |  | Y |  |
-| PER_CUSSP | VARCHAR2 | 100 |  |  | Y |  |
-| PER_TIPO_COMISION | NUMBER | 22 | 11 |  | Y |  |
-| PER_LEGAJO_ACTIVO | NUMBER | 22 | 1 |  | Y | 1 |
-| PER_COD_MAESTRO_INTEGRIX | VARCHAR2 | 10 |  |  | Y |  |
-| PER_TELEFONO_FIJO | VARCHAR2 | 11 |  |  | Y |  |
-| PER_DNI_DIG_VERIFICADOR | VARCHAR2 | 255 |  |  | Y |  |
-| PER_DNI_FEC_EMISION | DATE | 7 |  |  | Y |  |
-| PER_FLG_SOLICITA_ACT | NUMBER | 22 | 1 |  | Y | 1 |
-| PER_PRIMER_NOM_PAT_MAT_APOD | VARCHAR2 | 50 |  |  | Y |  |
-| PER_FLG_SOLICITA_FICHA | NUMBER | 22 | 1 |  | Y | 0 |
-| PER_FOTO | BLOB | 4000 |  |  | Y |  |
-| PER_FOTO_MEDIATYPE | VARCHAR2 | 20 |  |  | Y |  |
-| PER_DIRECCION_RENIEC | VARCHAR2 | 120 |  |  | Y |  |
-| PER_DIRECCION_REFERENCIA | VARCHAR2 | 150 |  |  | Y |  |
-| PER_REF_TEL_EMERGENCIA | VARCHAR2 | 200 |  |  | Y |  |
-| PER_NAC_UBIGEO | VARCHAR2 | 6 |  |  | Y |  |
-| PER_DIR_UBIGEO | VARCHAR2 | 6 |  |  | Y |  |
-| PER_DOCUMENTO_ALT | NUMBER | 22 |  |  | Y |  |
-| PER_NRO_DOCUMENTO_ALT | VARCHAR2 | 15 |  |  | Y |  |
-| PER_CAMBIOS | VARCHAR2 | 4000 |  |  | Y |  |
-| PER_OCUPACION | VARCHAR2 | 100 |  |  | Y | NULL |
-| PER_DOCUMENTOOTRO | VARCHAR2 | 100 |  |  | Y | NULL |
-
-### TGPERSONAL_DIRECTORIO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID | NUMBER | 22 |  |  | N |  |
-| PARENT | VARCHAR2 | 30 |  |  | Y |  |
-| NOMBRE | VARCHAR2 | 50 |  |  | Y |  |
-| CARGO | VARCHAR2 | 40 |  |  | Y |  |
-| ICON | VARCHAR2 | 100 |  |  | Y |  |
-| CORREO | VARCHAR2 | 100 |  |  | Y |  |
-
-### TGSEDE
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDSEDE | NUMBER | 22 |  |  | N |  |
-| SEDNOMBRE | VARCHAR2 | 500 |  |  | Y |  |
-| SEDESTADO | NUMBER | 22 |  |  | Y |  |
-| SEDELIMINADO | NUMBER | 22 |  |  | Y |  |
-| SEDUSUREGISTRA | NUMBER | 22 |  |  | Y |  |
-| SEDFECREGISTRA | DATE | 7 |  |  | Y |  |
-| SEDUSUACTUALIZA | NUMBER | 22 |  |  | Y |  |
-| SEDFECACTUALIZA | DATE | 7 |  |  | Y |  |
-| SEDUSUELIMINA | NUMBER | 22 |  |  | Y |  |
-| SEDFECELIMINA | DATE | 7 |  |  | Y |  |
-
-### TGUBIGEO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDUBIGEO | CHAR | 6 |  |  | N |  |
-| UBIDEPARTAMENTO | CHAR | 2 |  |  | Y |  |
-| UBIPROVINCIA | CHAR | 2 |  |  | Y |  |
-| UBIDISTRITO | CHAR | 2 |  |  | Y |  |
-| UBILOCALIDAD | VARCHAR2 | 50 |  |  | Y |  |
-| UBIESTADO | CHAR | 1 |  |  | Y |  |
-| UBIELIMINADO | CHAR | 1 |  |  | Y |  |
-| UBIUSUREGISTRA | NUMBER | 22 | 11 |  | Y |  |
-| UBIFECREGISTRA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
-| UBIUSUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
-| UBIFECACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
-| UBISISREGISTRA | NUMBER | 22 | 4 |  | Y |  |
-| UBISISACTUALIZA | NUMBER | 22 | 4 |  | Y |  |
-
-### TGUNIDADORGANICA
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDUNIDADORGANICA | NUMBER | 22 | 11 |  | N |  |
-| UORJERARQUIA | NCHAR | 20 |  |  | Y |  |
-| UORNOMBRE | NVARCHAR2 | 240 |  |  | N |  |
-| UORABREVIATURA | NVARCHAR2 | 100 |  |  | Y |  |
-| UORESTADO | NUMBER | 22 | 4 |  | N | 1 |
-| UORELIMINADO | NUMBER | 22 | 4 |  | N | 0 |
-| UORUSUREGISTRA | NUMBER | 22 | 11 |  | Y |  |
-| UORFECREGISTRA | DATE | 7 |  |  | Y |  |
-| UORUSUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
-| UORFECACTUALIZA | DATE | 7 |  |  | Y |  |
-| UORSISCENTROSELIMINADO | NUMBER | 22 | 4 |  | Y |  |
-| UORCODDEPENDENCIA | NVARCHAR2 | 40 |  |  | Y |  |
-| UORUSUELIMINA | NUMBER | 22 |  |  | Y |  |
-| UORFECELIMINA | DATE | 7 |  |  | Y |  |
-| UORIDESTRUCTURAFUNCIONAL | NUMBER | 22 |  |  | Y |  |
-| UORTELEFONO | VARCHAR2 | 50 |  |  | Y |  |
-| UORSEDE | NUMBER | 22 |  |  | Y |  |
-| UORDIRECCION | VARCHAR2 | 500 |  |  | Y |  |
-| UOR_UNIDAD_PADRE | NUMBER | 22 | 11 |  | Y |  |
-| UOR_UBIGEO | VARCHAR2 | 6 |  |  | Y |  |
-| UOR_POBLADO | VARCHAR2 | 4 |  |  | Y |  |
-| UOR_DIRECCION | VARCHAR2 | 120 |  |  | Y |  |
-| UOR_REFERENCIA | VARCHAR2 | 120 |  |  | Y |  |
-| UOR_CORREO_ELECTRONICO | VARCHAR2 | 80 |  |  | Y |  |
-| UOR_CAPACIDAD | NUMBER | 22 | 6 |  | Y |  |
-| UOR_EDAD_MINIMA | NUMBER | 22 | 3 |  | Y |  |
-| UOR_EDAD_MAXIMA | NUMBER | 22 | 3 |  | Y |  |
-| UOR_ATIENDE_HOMBRES | NUMBER | 22 | 1 |  | Y |  |
-| UOR_ATIENDE_MUJERES | NUMBER | 22 | 1 |  | Y |  |
-| UOR_PERFIL_POBLACION | NUMBER | 22 | 11 |  | Y |  |
-| UOR_PROGRAMA | NUMBER | 22 | 11 |  | Y |  |
-| UOR_SUBPROGRAMA | NUMBER | 22 | 11 |  | Y |  |
-| UOR_TIPO_CENTRO | NUMBER | 22 | 11 |  | Y |  |
-| UOR_SERVICIOS | NUMBER | 22 | 11 |  | Y |  |
-| UOR_DIRECTOR | NUMBER | 22 | 11 |  | Y |  |
-| UOR_ADMINISTRADOR | NUMBER | 22 | 11 |  | Y |  |
-| UOR_CENTRO_POBLADO | VARCHAR2 | 10 |  |  | Y |  |
-| UOR_CAPACIDAD_REAL | NUMBER | 22 |  |  | Y |  |
-| UOR_CODIGO_CENTRO | VARCHAR2 | 10 |  |  | Y |  |
-| UOR_CODIGO_BCKP | VARCHAR2 | 10 |  |  | Y |  |
-| UOR_DIRECTOR_TEL | VARCHAR2 | 25 |  |  | Y |  |
-| UOR_ADMINISTRADOR_TEL | VARCHAR2 | 25 |  |  | Y |  |
-| UOR_LATITUD | VARCHAR2 | 50 |  |  | Y |  |
-| UOR_LONGITUD | VARCHAR2 | 50 |  |  | Y |  |
-| UOR_PROVEEDOR | NUMBER | 22 |  |  | Y |  |
-| UOR_TIPO_INTERNET | NUMBER | 22 |  |  | Y |  |
-| UOR_PROVEEDOR_INTERNET | NUMBER | 22 |  |  | Y |  |
-| UOR_TIPO_CONECTIVIDAD | NUMBER | 22 |  |  | Y |  |
-| UOR_ANCHO_BANDA | VARCHAR2 | 15 |  |  | Y |  |
-| UOR_NIVEL_INTERNET | NUMBER | 22 |  |  | Y |  |
-| UOR_TIENE_COBERTURA | NUMBER | 22 |  |  | Y |  |
-| UOR_CONDICION | NUMBER | 22 |  |  | Y |  |
-| UOR_OBSERVACION | VARCHAR2 | 150 |  |  | Y |  |
-| UOR_PUBLICADO | NUMBER | 22 |  |  | Y | 0 |
-| UOR_NIVEL | NUMBER | 22 | 1 |  | Y |  |
-| UOR_FLG_INVENTARIO | NUMBER | 22 | 1 |  | Y | 1 |
-| UOR_SIGLA_CORTA | VARCHAR2 | 15 |  |  | Y |  |
-| UOR_ID_AREA_ZKTECO | NUMBER | 22 |  |  | Y |  |
-| UOR_SGD_ID_DEPENDENCIA | VARCHAR2 | 5 |  |  | Y |  |
-| UOR_ID_DEPT_ZKTECO | NUMBER | 22 |  |  | Y |  |
-| UOR_NUM_CAMARAS | NUMBER | 22 |  |  | Y | 0 |
-| UOR_PERFIL_POBLACION_SISGEO | NUMBER | 22 |  |  | Y | NULL |
-| UOR_SERVICIO_PADRE | NUMBER | 22 |  |  | Y |  |
-| ZO_ID_ZONA | NUMBER | 22 |  |  | Y |  |
-| UOR_SI_ACREDITACION | NUMBER | 22 | 1 |  | Y | 0 |
-| UOR_NRO_RESOLUCION_ACREDITACION | VARCHAR2 | 40 |  |  | Y |  |
-| UOR_ESTATA_COD_DEP | VARCHAR2 | 12 |  |  | Y |  |
-
 ### TG_ACCESOS
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -21796,6 +24677,28 @@
 | ARC_ESTADO | NUMBER | 22 | 1 |  | Y | 1 |
 | ID_ARCHIVO | NUMBER | 22 |  |  | Y |  |
 
+### TGCARGO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDCARGO | NUMBER | 22 |  |  | N |  |
+| CARNOMBRE | VARCHAR2 | 400 |  |  | Y |  |
+| CARCODINTEGRIX | VARCHAR2 | 20 |  |  | Y |  |
+| CARESTADO | NUMBER | 22 |  |  | Y | 1 |
+| CARELIMINADO | NUMBER | 22 |  |  | Y | 0 |
+| CAR_COD_SISPER | VARCHAR2 | 8 |  |  | Y |  |
+| CAR_FLG_ELIMINO_TERM_SERVICIO | NUMBER | 22 | 1 |  | Y | 0 |
+| CAR_ABREVIATURA | VARCHAR2 | 100 |  |  | Y |  |
+| CAR_ANHO_CREACION | VARCHAR2 | 4 |  |  | Y |  |
+| CAR_USU_REGISTRA | NUMBER | 22 |  |  | Y |  |
+| CAR_FEC_REGISTRA | DATE | 7 |  |  | Y |  |
+| CAR_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| CAR_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| CAR_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
+| CAR_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
+| CAR_ID_UNIDAD_ORGANICA | NUMBER | 22 |  |  | Y |  |
+| CAR_COD_ESTATA | VARCHAR2 | 6 |  |  | Y |  |
+
 ### TG_CARRERA_PROFESIONAL
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -21832,6 +24735,103 @@
 | CAT_ELIMINADO | NUMBER | 22 | 1 |  | Y | 0 |
 | CAT_ABREVIATURA | VARCHAR2 | 50 |  |  | Y |  |
 | CAT_ORDEN | NUMBER | 22 |  |  | Y |  |
+
+### TGCATALOGO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDCATALOGO | NUMBER | 22 | 11 |  | N |  |
+| CATGRUPO | NUMBER | 22 | 3 |  | N |  |
+| CATSUBGRUPO | NUMBER | 22 | 3 |  | N |  |
+| CATTIPO | NUMBER | 22 | 8 |  | N |  |
+| CATDESCRIPCION | VARCHAR2 | 500 |  |  | N |  |
+| CATESTADO | NUMBER | 22 | 1 |  | N |  |
+| CATUSUREGISTRA | NUMBER | 22 | 11 |  | N |  |
+| CATFECREGISTRA | DATE | 7 |  |  | N |  |
+| CATUSUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
+| CATFECACTUALIZA | DATE | 7 |  |  | Y |  |
+| CATUSUELIMINA | NUMBER | 22 | 11 |  | Y |  |
+| CATFECELIMINA | DATE | 7 |  |  | Y |  |
+| CATSISREGISTRA | NUMBER | 22 | 4 |  | Y |  |
+| CATSISACTUALIZA | NUMBER | 22 | 4 |  | Y |  |
+| CATELIMINADO | NUMBER | 22 | 1 |  | Y |  |
+| CATDESCRIPCIONINNER | VARCHAR2 | 150 |  |  | Y |  |
+| COD_INTEGRIX | VARCHAR2 | 15 |  |  | Y |  |
+| COD_SISPER | VARCHAR2 | 50 |  |  | Y |  |
+| CAT_COD_SIGA | VARCHAR2 | 50 |  |  | Y |  |
+| CAT_ABREVIATURA | VARCHAR2 | 50 |  |  | Y |  |
+| CAT_ORDEN | NUMBER | 22 |  |  | Y |  |
+| CAT_ID_CATALOGO_PADRE | NUMBER | 22 |  |  | Y |  |
+| CAT_CONTROL | VARCHAR2 | 1 |  |  | Y | NULL |
+| CAT_CATEGORIA | VARCHAR2 | 2 |  |  | Y | NULL |
+| CAT_COD_ESTATA | VARCHAR2 | 4 |  |  | Y |  |
+| CATABREVIATURA | VARCHAR2 | 15 |  |  | Y |  |
+| CAT_DATO_ADICIONAL_1 | VARCHAR2 | 500 |  |  | Y |  |
+| CAT_DATO_ADICIONAL_2 | VARCHAR2 | 500 |  |  | Y |  |
+
+### TGCATALOGO_2017
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDCATALOGO | NUMBER | 22 | 11 |  | N |  |
+| CATGRUPO | NUMBER | 22 | 2 |  | N |  |
+| CATSUBGRUPO | NUMBER | 22 | 2 |  | N |  |
+| CATTIPO | NUMBER | 22 | 4 |  | N |  |
+| CATDESCRIPCION | VARCHAR2 | 150 |  |  | N |  |
+| CATESTADO | NUMBER | 22 | 1 |  | N |  |
+| CATUSUREGISTRA | NUMBER | 22 | 11 |  | N |  |
+| CATFECREGISTRA | DATE | 7 |  |  | N |  |
+| CATUSUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
+| CATFECACTUALIZA | DATE | 7 |  |  | Y |  |
+| CATUSUELIMINA | NUMBER | 22 | 11 |  | Y |  |
+| CATFECELIMINA | DATE | 7 |  |  | Y |  |
+| CATSISREGISTRA | NUMBER | 22 | 4 |  | Y |  |
+| CATSISACTUALIZA | NUMBER | 22 | 4 |  | Y |  |
+| CATELIMINADO | NUMBER | 22 | 1 |  | Y |  |
+| CATDESCRIPCIONINNER | VARCHAR2 | 150 |  |  | Y |  |
+
+### TGCENTROATENCION
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDCENTROATENCION | NUMBER | 22 | 11 |  | N |  |
+| ATEUNIDADORGANICA | NUMBER | 22 | 11 |  | N |  |
+| ATEJERARQUIA | NCHAR | 18 |  |  | N |  |
+| ATENOMBRE | NVARCHAR2 | 240 |  |  | N |  |
+| ATEESTADISTICA | NVARCHAR2 | 12 |  |  | Y |  |
+| ATEDIRECTOR | NUMBER | 22 | 11 |  | Y |  |
+| ATEADMINISTRADOR | NUMBER | 22 | 11 |  | Y |  |
+| ATEUBIGEO | NCHAR | 12 |  |  | N |  |
+| ATEPOBLADO | NCHAR | 8 |  |  | N |  |
+| ATEDIRECCION | NVARCHAR2 | 240 |  |  | N |  |
+| ATEREFERENCIA | NVARCHAR2 | 240 |  |  | Y |  |
+| ATEFECCREACION | DATE | 7 |  |  | Y |  |
+| ATETELEFONO | NVARCHAR2 | 100 |  |  | Y |  |
+| ATECORREOELECTRONICO | NVARCHAR2 | 120 |  |  | Y |  |
+| ATECAPACIDAD | NUMBER | 22 | 6 |  | Y |  |
+| ATEEDADMINIMA | NUMBER | 22 | 4 |  | Y |  |
+| ATEEDADMAXIMA | NUMBER | 22 | 4 |  | Y |  |
+| ATEATIENDEHOMBRES | NUMBER | 22 | 4 |  | N |  |
+| ATEATIENDEMUJERES | NUMBER | 22 | 4 |  | N |  |
+| ATEPERFILPOBLACION | NUMBER | 22 | 11 |  | Y |  |
+| ATEPROGRAMA | NUMBER | 22 | 11 |  | N |  |
+| ATESUBPROGRAMA | NUMBER | 22 | 11 |  | N |  |
+| ATETIPOCENTRO | NUMBER | 22 | 11 |  | N |  |
+| ATESERVICIOS | NUMBER | 22 | 11 |  | N |  |
+| ATEESTADO | NUMBER | 22 | 4 |  | N |  |
+| ATEELIMINADOESTADISTICAS | NUMBER | 22 | 4 |  | N |  |
+| ATEELIMINADO | NUMBER | 22 | 4 |  | N |  |
+| ATEUSUREGISTRA | NUMBER | 22 | 11 |  | N |  |
+| ATEFECREGISTRA | DATE | 7 |  |  | N |  |
+| ATEUSUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
+| ATEFECACTUALIZA | DATE | 7 |  |  | Y |  |
+| ATEELIMINADOSISCENTROS | NUMBER | 22 | 4 |  | Y |  |
+| ATEIMAGENCENTRO | NVARCHAR2 | 400 |  |  | Y |  |
+| ATEARCHIVOCREACION | NVARCHAR2 | 400 |  |  | Y |  |
+| ATECODIGOCENTRO | NVARCHAR2 | 20 |  |  | Y |  |
+| ATECELULARDIRECTOR | NVARCHAR2 | 20 |  |  | Y |  |
+| ATECELULARADMINISTRADOR | NVARCHAR2 | 20 |  |  | Y |  |
+| ATECODDEPENDENCIA | NUMBER | 22 | 11 |  | Y |  |
 
 ### TG_COORDINADOR
 
@@ -22001,6 +25001,32 @@
 | ES_SESELIMINA | NUMBER | 22 | 6 |  | Y |  |
 | ES_FECELIMINA | DATE | 7 |  |  | Y |  |
 
+### TGESTRUCTURAFUNCIONAL
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDESTRUCTURAFUNCIONAL | NUMBER | 22 |  |  | Y |  |
+| ESFDESCRIPCION | VARCHAR2 | 50 |  |  | Y |  |
+| ESFJERARQUIA | VARCHAR2 | 10 |  |  | Y |  |
+| ESFESTADO | NUMBER | 22 |  |  | Y |  |
+| ESFELIMINADO | NUMBER | 22 |  |  | Y |  |
+| ESFIDPADRE | NUMBER | 22 |  |  | Y |  |
+| ESFICONO | VARCHAR2 | 200 |  |  | Y |  |
+| ESFESTRUCTURAORGANICA | NUMBER | 22 |  |  | Y |  |
+| ESFRESPONSABILIDAD | NUMBER | 22 |  |  | Y |  |
+| ESFORDEN | NUMBER | 22 |  |  | Y |  |
+
+### TGFERIADO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDFERIADO | NUMBER | 22 | 10 |  | N |  |
+| FERDESCRIPCION | VARCHAR2 | 255 |  |  | Y |  |
+| FEREJERCICIO | NUMBER | 22 | 10 |  | Y |  |
+| FERFECHAFERIADO | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| FERTIPOFERIADO | NUMBER | 22 | 10 |  | Y |  |
+| FERUBIGEO | VARCHAR2 | 255 |  |  | Y |  |
+
 ### TG_FUNCIONARIO
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -22047,6 +25073,38 @@
 | ING_IP | VARCHAR2 | 15 |  |  | Y |  |
 | ING_NAVEGADOR | VARCHAR2 | 50 |  |  | Y |  |
 | ING_FEC_REGISTRO | DATE | 7 |  |  | N | SYSDATE |
+
+### TGINSTITUCION
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDINSTITUCION | NUMBER | 22 |  |  | N |  |
+| INSNOMBRE | VARCHAR2 | 120 |  |  | N |  |
+| INSREPRESENTANTE | VARCHAR2 | 100 |  |  | Y | NULL |
+| INSRUC | CHAR | 11 |  |  | Y | NULL |
+| INSFICHAREGISTRAL | VARCHAR2 | 20 |  |  | Y | NULL |
+| INSCLASIFICACION | NUMBER | 22 |  |  | N |  |
+| INSCATEGORIA | NUMBER | 22 |  |  | N |  |
+| INSPAIS | NUMBER | 22 |  |  | N |  |
+| INSUBIGEO | VARCHAR2 | 6 |  |  | Y | NULL |
+| INSPOBLADO | CHAR | 4 |  |  | Y | NULL |
+| INSDIRECCION | VARCHAR2 | 500 |  |  | Y | NULL |
+| INSREFERENCIA | VARCHAR2 | 120 |  |  | Y | NULL |
+| INSCONTACTO | VARCHAR2 | 500 |  |  | Y | NULL |
+| INSTELEFONO1 | VARCHAR2 | 80 |  |  | Y | NULL |
+| INSTELEFONO2 | VARCHAR2 | 80 |  |  | Y | NULL |
+| INSTELEFONO3 | VARCHAR2 | 80 |  |  | Y | NULL |
+| INSCORREO | VARCHAR2 | 80 |  |  | Y | NULL |
+| INSPORTALWEB | VARCHAR2 | 200 |  |  | Y | NULL |
+| INSACREDITADOPOR | VARCHAR2 | 100 |  |  | Y | NULL |
+| INSOBSERVACION | VARCHAR2 | 255 |  |  | Y | NULL |
+| INSESTADO | NUMBER | 22 | 1 |  | N |  |
+| INSELIMINADO | NUMBER | 22 | 1 |  | N |  |
+| INSUSUREGISTRA | NUMBER | 22 |  |  | N |  |
+| INSFECREGISTRA | DATE | 7 |  |  | N |  |
+| INSUSUACTUALIZA | NUMBER | 22 |  |  | Y | NULL |
+| INSFECACTUALIZA | DATE | 7 |  |  | Y | NULL |
+| CATIDTIPO | NUMBER | 22 | 11 |  | Y | NULL |
 
 ### TG_INSTITUCION_CARRERA
 
@@ -22186,6 +25244,147 @@
 | PA_NACIONALIDAD | VARCHAR2 | 100 |  |  | Y | NULL |
 | PA_COD_ESTATA | NUMBER | 22 | 6 |  | Y |  |
 
+### TGPERIODO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDPERIODO | NUMBER | 22 | 11 |  | N |  |
+| PRIEJERCICIO | CHAR | 4 |  |  | N |  |
+| PRIPERIODO | VARCHAR2 | 20 |  |  | Y |  |
+| PRIFECINICIO | DATE | 7 |  |  | Y |  |
+| PRIFECFINAL | DATE | 7 |  |  | Y |  |
+| PRITIPO | NUMBER | 22 | 6 |  | Y |  |
+| PRIESTADO | NUMBER | 22 | 4 |  | Y |  |
+| PRIELIMINADO | NUMBER | 22 | 4 |  | Y |  |
+| PRIUSUREGISTRA | NUMBER | 22 | 11 |  | N |  |
+| PRIUSUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
+| PRIFECACTUALIZA | DATE | 7 |  |  | Y |  |
+| PRISISTEMA | NUMBER | 22 | 4 |  | N |  |
+| PRISISREGISTRA | NUMBER | 22 | 4 |  | N |  |
+| PRISISACTUALIZA | NUMBER | 22 | 4 |  | Y |  |
+| PRIFECREGISTRA | DATE | 7 |  |  | Y |  |
+| PRIHORAINICIO | VARCHAR2 | 8 |  |  | Y |  |
+| PRIHORAFIN | VARCHAR2 | 8 |  |  | Y |  |
+
+### TGPERIODO_2017
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDPERIODO | NUMBER | 22 | 11 |  | N |  |
+| PRIEJERCICIO | CHAR | 4 |  |  | N |  |
+| PRIPERIODO | VARCHAR2 | 20 |  |  | Y |  |
+| PRIFECINICIO | DATE | 7 |  |  | Y |  |
+| PRIFECFINAL | DATE | 7 |  |  | Y |  |
+| PRITIPO | NUMBER | 22 | 6 |  | Y |  |
+| PRIESTADO | NUMBER | 22 | 4 |  | Y |  |
+| PRIELIMINADO | NUMBER | 22 | 4 |  | Y |  |
+| PRIUSUREGISTRA | NUMBER | 22 | 11 |  | N |  |
+| PRIUSUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
+| PRIFECACTUALIZA | DATE | 7 |  |  | Y |  |
+| PRISISTEMA | NUMBER | 22 | 4 |  | N |  |
+| PRISISREGISTRA | NUMBER | 22 | 4 |  | N |  |
+| PRISISACTUALIZA | NUMBER | 22 | 4 |  | Y |  |
+| PRIFECREGISTRA | DATE | 7 |  |  | Y |  |
+| PRIHORAINICIO | VARCHAR2 | 8 |  |  | Y |  |
+| PRIHORAFIN | VARCHAR2 | 8 |  |  | Y |  |
+
+### TGPERSONA
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDPERSONA | NUMBER | 22 | 11 |  | N |  |
+| PERAPEPATERNO | VARCHAR2 | 30 |  |  | Y |  |
+| PERAPEMATERNO | VARCHAR2 | 30 |  |  | Y |  |
+| PERNOMBRE | VARCHAR2 | 40 |  |  | Y |  |
+| PERDOCUMENTO | NUMBER | 22 | 11 |  | N |  |
+| PERNRODOCUMENTO | VARCHAR2 | 12 |  |  | Y |  |
+| PERESTADOCIVIL | NUMBER | 22 | 11 |  | Y |  |
+| PERFECNACIMIENTO | DATE | 7 |  |  | Y |  |
+| PERFECNACPROBABLE | NUMBER | 22 | 1 |  | Y |  |
+| PERNACPAIS | NUMBER | 22 | 4 |  | Y |  |
+| PERNACUBIGEO | VARCHAR2 | 200 |  |  | Y |  |
+| PERNACPOBLADO | VARCHAR2 | 4 |  |  | Y |  |
+| PERFECDEFUNCION | DATE | 7 |  |  | Y |  |
+| PERDIRPAIS | NUMBER | 22 | 4 |  | Y |  |
+| PERDIRUBIGEO | VARCHAR2 | 6 |  |  | Y |  |
+| PERDIRPOBLADO | VARCHAR2 | 4 |  |  | Y |  |
+| PERDIRECCION | VARCHAR2 | 300 |  |  | Y |  |
+| PERREFERENCIA | VARCHAR2 | 120 |  |  | Y |  |
+| PERSEXO | NUMBER | 22 | 1 |  | N |  |
+| PERTELEFONO | VARCHAR2 | 30 |  |  | Y |  |
+| PERCORREO | VARCHAR2 | 60 |  |  | Y |  |
+| PERGRADOINSTRUCCION | NUMBER | 22 | 11 |  | Y |  |
+| PERPADRE | NUMBER | 22 | 11 |  | Y |  |
+| PERMADRE | NUMBER | 22 | 11 |  | Y |  |
+| PERESTADO | NUMBER | 22 | 1 |  | N | 1 |
+| PERUSUREGISTRA | NUMBER | 22 | 11 |  | Y |  |
+| PERFECHAREGISTRA | DATE | 7 |  |  | Y | SYSDATE |
+| PERUSUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
+| PERFECHAACTUALIZA | DATE | 7 |  |  | Y |  |
+| PERUSUELIMINA | NUMBER | 22 | 11 |  | Y |  |
+| PERFECHAELIMINA | DATE | 7 |  |  | Y |  |
+| PERIDENTIDADREPRESENTADA | NUMBER | 22 |  |  | Y |  |
+| PERDISCAPACIDAD | NUMBER | 22 |  |  | Y |  |
+| PER_RUC | VARCHAR2 | 11 |  |  | Y |  |
+| PER_GENERO | NUMBER | 22 | 11 |  | Y |  |
+| PER_CAT_BREVETE | NUMBER | 22 | 11 |  | Y |  |
+| PER_BREVETE | VARCHAR2 | 100 |  |  | Y |  |
+| PER_TELEFONO_2 | VARCHAR2 | 100 |  |  | Y |  |
+| PER_CIUDAD_ORIGEN | VARCHAR2 | 100 |  |  | Y |  |
+| PER_INST_FFAA | NUMBER | 22 | 11 |  | Y |  |
+| PER_RESERVA_FFAA | NUMBER | 22 | 11 |  | Y |  |
+| PER_PLANA_FFAA | NUMBER | 22 | 11 |  | Y |  |
+| PER_REGIMEN_PENSIONARIO | NUMBER | 22 | 11 |  | Y |  |
+| PER_AFP | NUMBER | 22 | 11 |  | Y |  |
+| PER_CUSSP | VARCHAR2 | 100 |  |  | Y |  |
+| PER_TIPO_COMISION | NUMBER | 22 | 11 |  | Y |  |
+| PER_LEGAJO_ACTIVO | NUMBER | 22 | 1 |  | Y | 1 |
+| PER_COD_MAESTRO_INTEGRIX | VARCHAR2 | 10 |  |  | Y |  |
+| PER_TELEFONO_FIJO | VARCHAR2 | 11 |  |  | Y |  |
+| PER_DNI_DIG_VERIFICADOR | VARCHAR2 | 255 |  |  | Y |  |
+| PER_DNI_FEC_EMISION | DATE | 7 |  |  | Y |  |
+| PER_FLG_SOLICITA_ACT | NUMBER | 22 | 1 |  | Y | 1 |
+| PER_PRIMER_NOM_PAT_MAT_APOD | VARCHAR2 | 50 |  |  | Y |  |
+| PER_FLG_SOLICITA_FICHA | NUMBER | 22 | 1 |  | Y | 0 |
+| PER_FOTO | BLOB | 4000 |  |  | Y |  |
+| PER_FOTO_MEDIATYPE | VARCHAR2 | 20 |  |  | Y |  |
+| PER_DIRECCION_RENIEC | VARCHAR2 | 120 |  |  | Y |  |
+| PER_DIRECCION_REFERENCIA | VARCHAR2 | 150 |  |  | Y |  |
+| PER_REF_TEL_EMERGENCIA | VARCHAR2 | 200 |  |  | Y |  |
+| PER_NAC_UBIGEO | VARCHAR2 | 6 |  |  | Y |  |
+| PER_DIR_UBIGEO | VARCHAR2 | 6 |  |  | Y |  |
+| PER_DOCUMENTO_ALT | NUMBER | 22 |  |  | Y |  |
+| PER_NRO_DOCUMENTO_ALT | VARCHAR2 | 15 |  |  | Y |  |
+| PER_CAMBIOS | VARCHAR2 | 4000 |  |  | Y |  |
+| PER_OCUPACION | VARCHAR2 | 100 |  |  | Y | NULL |
+| PER_DOCUMENTOOTRO | VARCHAR2 | 100 |  |  | Y | NULL |
+
+### TGPERSONAL_DIRECTORIO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 |  |  | N |  |
+| PARENT | VARCHAR2 | 30 |  |  | Y |  |
+| NOMBRE | VARCHAR2 | 50 |  |  | Y |  |
+| CARGO | VARCHAR2 | 40 |  |  | Y |  |
+| ICON | VARCHAR2 | 100 |  |  | Y |  |
+| CORREO | VARCHAR2 | 100 |  |  | Y |  |
+
+### TGSEDE
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDSEDE | NUMBER | 22 |  |  | N |  |
+| SEDNOMBRE | VARCHAR2 | 500 |  |  | Y |  |
+| SEDESTADO | NUMBER | 22 |  |  | Y |  |
+| SEDELIMINADO | NUMBER | 22 |  |  | Y |  |
+| SEDUSUREGISTRA | NUMBER | 22 |  |  | Y |  |
+| SEDFECREGISTRA | DATE | 7 |  |  | Y |  |
+| SEDUSUACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| SEDFECACTUALIZA | DATE | 7 |  |  | Y |  |
+| SEDUSUELIMINA | NUMBER | 22 |  |  | Y |  |
+| SEDFECELIMINA | DATE | 7 |  |  | Y |  |
+
 ### TG_TIPO_RESOLUCION
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -22212,6 +25411,24 @@
 | UBI_FEC_ACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
 | UBI_SIS_REGISTRA | NUMBER | 22 | 4 |  | Y |  |
 | UBI_SIS_ACTUALIZA | NUMBER | 22 | 4 |  | Y |  |
+
+### TGUBIGEO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDUBIGEO | CHAR | 6 |  |  | N |  |
+| UBIDEPARTAMENTO | CHAR | 2 |  |  | Y |  |
+| UBIPROVINCIA | CHAR | 2 |  |  | Y |  |
+| UBIDISTRITO | CHAR | 2 |  |  | Y |  |
+| UBILOCALIDAD | VARCHAR2 | 50 |  |  | Y |  |
+| UBIESTADO | CHAR | 1 |  |  | Y |  |
+| UBIELIMINADO | CHAR | 1 |  |  | Y |  |
+| UBIUSUREGISTRA | NUMBER | 22 | 11 |  | Y |  |
+| UBIFECREGISTRA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| UBIUSUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
+| UBIFECACTUALIZA | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| UBISISREGISTRA | NUMBER | 22 | 4 |  | Y |  |
+| UBISISACTUALIZA | NUMBER | 22 | 4 |  | Y |  |
 
 ### TG_UNIDAD_AMBIENTE
 
@@ -22264,6 +25481,80 @@
 | UOR_NATURALEZA | VARCHAR2 | 50 |  |  | Y |  |
 | UOR_TIPO | VARCHAR2 | 50 |  |  | Y |  |
 
+### TGUNIDADORGANICA
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDUNIDADORGANICA | NUMBER | 22 | 11 |  | N |  |
+| UORJERARQUIA | NCHAR | 20 |  |  | Y |  |
+| UORNOMBRE | NVARCHAR2 | 240 |  |  | N |  |
+| UORABREVIATURA | NVARCHAR2 | 100 |  |  | Y |  |
+| UORESTADO | NUMBER | 22 | 4 |  | N | 1 |
+| UORELIMINADO | NUMBER | 22 | 4 |  | N | 0 |
+| UORUSUREGISTRA | NUMBER | 22 | 11 |  | Y |  |
+| UORFECREGISTRA | DATE | 7 |  |  | Y |  |
+| UORUSUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
+| UORFECACTUALIZA | DATE | 7 |  |  | Y |  |
+| UORSISCENTROSELIMINADO | NUMBER | 22 | 4 |  | Y |  |
+| UORCODDEPENDENCIA | NVARCHAR2 | 40 |  |  | Y |  |
+| UORUSUELIMINA | NUMBER | 22 |  |  | Y |  |
+| UORFECELIMINA | DATE | 7 |  |  | Y |  |
+| UORIDESTRUCTURAFUNCIONAL | NUMBER | 22 |  |  | Y |  |
+| UORTELEFONO | VARCHAR2 | 50 |  |  | Y |  |
+| UORSEDE | NUMBER | 22 |  |  | Y |  |
+| UORDIRECCION | VARCHAR2 | 500 |  |  | Y |  |
+| UOR_UNIDAD_PADRE | NUMBER | 22 | 11 |  | Y |  |
+| UOR_UBIGEO | VARCHAR2 | 6 |  |  | Y |  |
+| UOR_POBLADO | VARCHAR2 | 4 |  |  | Y |  |
+| UOR_DIRECCION | VARCHAR2 | 120 |  |  | Y |  |
+| UOR_REFERENCIA | VARCHAR2 | 120 |  |  | Y |  |
+| UOR_CORREO_ELECTRONICO | VARCHAR2 | 80 |  |  | Y |  |
+| UOR_CAPACIDAD | NUMBER | 22 | 6 |  | Y |  |
+| UOR_EDAD_MINIMA | NUMBER | 22 | 3 |  | Y |  |
+| UOR_EDAD_MAXIMA | NUMBER | 22 | 3 |  | Y |  |
+| UOR_ATIENDE_HOMBRES | NUMBER | 22 | 1 |  | Y |  |
+| UOR_ATIENDE_MUJERES | NUMBER | 22 | 1 |  | Y |  |
+| UOR_PERFIL_POBLACION | NUMBER | 22 | 11 |  | Y |  |
+| UOR_PROGRAMA | NUMBER | 22 | 11 |  | Y |  |
+| UOR_SUBPROGRAMA | NUMBER | 22 | 11 |  | Y |  |
+| UOR_TIPO_CENTRO | NUMBER | 22 | 11 |  | Y |  |
+| UOR_SERVICIOS | NUMBER | 22 | 11 |  | Y |  |
+| UOR_DIRECTOR | NUMBER | 22 | 11 |  | Y |  |
+| UOR_ADMINISTRADOR | NUMBER | 22 | 11 |  | Y |  |
+| UOR_CENTRO_POBLADO | VARCHAR2 | 10 |  |  | Y |  |
+| UOR_CAPACIDAD_REAL | NUMBER | 22 |  |  | Y |  |
+| UOR_CODIGO_CENTRO | VARCHAR2 | 10 |  |  | Y |  |
+| UOR_CODIGO_BCKP | VARCHAR2 | 10 |  |  | Y |  |
+| UOR_DIRECTOR_TEL | VARCHAR2 | 25 |  |  | Y |  |
+| UOR_ADMINISTRADOR_TEL | VARCHAR2 | 25 |  |  | Y |  |
+| UOR_LATITUD | VARCHAR2 | 50 |  |  | Y |  |
+| UOR_LONGITUD | VARCHAR2 | 50 |  |  | Y |  |
+| UOR_PROVEEDOR | NUMBER | 22 |  |  | Y |  |
+| UOR_TIPO_INTERNET | NUMBER | 22 |  |  | Y |  |
+| UOR_PROVEEDOR_INTERNET | NUMBER | 22 |  |  | Y |  |
+| UOR_TIPO_CONECTIVIDAD | NUMBER | 22 |  |  | Y |  |
+| UOR_ANCHO_BANDA | VARCHAR2 | 15 |  |  | Y |  |
+| UOR_NIVEL_INTERNET | NUMBER | 22 |  |  | Y |  |
+| UOR_TIENE_COBERTURA | NUMBER | 22 |  |  | Y |  |
+| UOR_CONDICION | NUMBER | 22 |  |  | Y |  |
+| UOR_OBSERVACION | VARCHAR2 | 150 |  |  | Y |  |
+| UOR_PUBLICADO | NUMBER | 22 |  |  | Y | 0 |
+| UOR_NIVEL | NUMBER | 22 | 1 |  | Y |  |
+| UOR_FLG_INVENTARIO | NUMBER | 22 | 1 |  | Y | 1 |
+| UOR_SIGLA_CORTA | VARCHAR2 | 15 |  |  | Y |  |
+| UOR_ID_AREA_ZKTECO | NUMBER | 22 |  |  | Y |  |
+| UOR_SGD_ID_DEPENDENCIA | VARCHAR2 | 5 |  |  | Y |  |
+| UOR_ID_DEPT_ZKTECO | NUMBER | 22 |  |  | Y |  |
+| UOR_NUM_CAMARAS | NUMBER | 22 |  |  | Y | 0 |
+| UOR_PERFIL_POBLACION_SISGEO | NUMBER | 22 |  |  | Y | NULL |
+| UOR_SERVICIO_PADRE | NUMBER | 22 |  |  | Y |  |
+| ZO_ID_ZONA | NUMBER | 22 |  |  | Y |  |
+| UOR_SI_ACREDITACION | NUMBER | 22 | 1 |  | Y | 0 |
+| UOR_NRO_RESOLUCION_ACREDITACION | VARCHAR2 | 40 |  |  | Y |  |
+| UOR_ESTATA_COD_DEP | VARCHAR2 | 12 |  |  | Y |  |
+| UOR_EDAD_MINIMA_MESES | NUMBER | 22 | 3 |  | Y | NULL |
+| UOR_EDAD_MAXIMA_MESES | NUMBER | 22 | 3 |  | Y | NULL |
+
 ### TG_UNIDAD_ORGANICA_GRUPO
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -22301,7 +25592,7 @@
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
-| ID_UNIDAD_ORGANICA_SIGA_EQUIV | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_196225".nextval |
+| ID_UNIDAD_ORGANICA_SIGA_EQUIV | NUMBER | 22 |  |  | N | "USRSEGURIDAD"."ISEQ$$_83378".nextval |
 | UO_ID_UNIDAD_ORGANICA | NUMBER | 22 |  |  | Y |  |
 | UO_ANO_EJE | VARCHAR2 | 4 |  |  | Y |  |
 | UO_CENTRO_COSTO | VARCHAR2 | 15 |  |  | Y |  |
@@ -22440,31 +25731,6 @@
 | ID | NUMBER | 22 |  |  | Y |  |
 | NOMBRE | VARCHAR2 | 200 |  |  | Y |  |
 | ORDEN | NUMBER | 22 |  |  | Y |  |
-
-### TMP5
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| COD_TRAB | VARCHAR2 | 6 |  |  | Y |  |
-| DNI | VARCHAR2 | 8 |  |  | Y |  |
-| META | VARCHAR2 | 4 |  |  | Y |  |
-| NOMBRE | VARCHAR2 | 70 |  |  | Y |  |
-| ABREV_DEPENDENCIA | VARCHAR2 | 20 |  |  | Y |  |
-| CONTRAPRESTACION | NUMBER | 22 | 20 | 2 | Y |  |
-| CUOTA_PATRONAL | NUMBER | 22 | 20 | 2 | Y |  |
-| FEC_COPIA | DATE | 7 |  |  | Y | SYSDATE |
-
-### TMP6
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| COD_TRAB | VARCHAR2 | 6 |  |  | Y |  |
-| DNI | VARCHAR2 | 8 |  |  | Y |  |
-| META | VARCHAR2 | 4 |  |  | Y |  |
-| NOMBRE | VARCHAR2 | 70 |  |  | Y |  |
-| ABREV_DEPENDENCIA | VARCHAR2 | 20 |  |  | Y |  |
-| CONTRAPRESTACION | NUMBER | 22 | 20 | 2 | Y |  |
-| CUOTA_PATRONAL | NUMBER | 22 | 20 | 2 | Y |  |
 
 ### TMP_ADENDA
 
@@ -23001,6 +26267,36 @@
 | UNIDAD | VARCHAR2 | 200 |  |  | Y |  |
 
 ### TMP_ADENDA_DIC_2025
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| APE_PAT | VARCHAR2 | 100 |  |  | Y |  |
+| APE_MAT | VARCHAR2 | 100 |  |  | Y |  |
+| NOMBRES | VARCHAR2 | 50 |  |  | Y |  |
+| SEXO | VARCHAR2 | 10 |  |  | Y |  |
+| RUC | VARCHAR2 | 11 |  |  | Y |  |
+| DOC_IDENTIDAD | VARCHAR2 | 11 |  |  | Y |  |
+| TIPO_DOC_IDENTIDAD | VARCHAR2 | 50 |  |  | Y |  |
+| DIRECCION | VARCHAR2 | 300 |  |  | Y |  |
+| DISTRITO | VARCHAR2 | 200 |  |  | Y |  |
+| PROVINCIA | VARCHAR2 | 200 |  |  | Y |  |
+| DEPARTAMENTO | VARCHAR2 | 200 |  |  | Y |  |
+| DEPENDENCIA | VARCHAR2 | 200 |  |  | Y |  |
+| DEPENDENCIA_DESTAQUE | VARCHAR2 | 200 |  |  | Y |  |
+| REMUNERACION | NUMBER | 22 |  |  | Y |  |
+| NUM_CONTRATO | VARCHAR2 | 20 |  |  | Y |  |
+| FEC_INICIO_CONTRATO | DATE | 7 |  |  | Y |  |
+| FEC_FIN_CONTRATO | VARCHAR2 | 200 |  |  | Y |  |
+| FEC_SUSCRIPCION_CONTRATO | DATE | 7 |  |  | Y |  |
+| NUM_ADENDA | VARCHAR2 | 20 |  |  | Y |  |
+| FEC_INICIO_ULT_ADENDA | DATE | 7 |  |  | Y |  |
+| FEC_FIN_ULT_ADENDA | DATE | 7 |  |  | Y |  |
+| FEC_SUSCRIPCION_ADENDA | DATE | 7 |  |  | Y |  |
+| FLG_CESADO | VARCHAR2 | 1 |  |  | Y |  |
+| OBSERVACIONES | VARCHAR2 | 200 |  |  | Y |  |
+| UNIDAD | VARCHAR2 | 200 |  |  | Y |  |
+
+### TMP_ADENDA_DIC_2026
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
@@ -24226,6 +27522,36 @@
 | OBSERVACIONES | VARCHAR2 | 200 |  |  | Y |  |
 | UNIDAD | VARCHAR2 | 200 |  |  | Y |  |
 
+### TMP_ADENDA_NOV_2026
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| APE_PAT | VARCHAR2 | 100 |  |  | Y |  |
+| APE_MAT | VARCHAR2 | 100 |  |  | Y |  |
+| NOMBRES | VARCHAR2 | 50 |  |  | Y |  |
+| SEXO | VARCHAR2 | 10 |  |  | Y |  |
+| RUC | VARCHAR2 | 11 |  |  | Y |  |
+| DOC_IDENTIDAD | VARCHAR2 | 11 |  |  | Y |  |
+| TIPO_DOC_IDENTIDAD | VARCHAR2 | 50 |  |  | Y |  |
+| DIRECCION | VARCHAR2 | 300 |  |  | Y |  |
+| DISTRITO | VARCHAR2 | 200 |  |  | Y |  |
+| PROVINCIA | VARCHAR2 | 200 |  |  | Y |  |
+| DEPARTAMENTO | VARCHAR2 | 200 |  |  | Y |  |
+| DEPENDENCIA | VARCHAR2 | 200 |  |  | Y |  |
+| DEPENDENCIA_DESTAQUE | VARCHAR2 | 200 |  |  | Y |  |
+| REMUNERACION | NUMBER | 22 |  |  | Y |  |
+| NUM_CONTRATO | VARCHAR2 | 20 |  |  | Y |  |
+| FEC_INICIO_CONTRATO | DATE | 7 |  |  | Y |  |
+| FEC_FIN_CONTRATO | VARCHAR2 | 200 |  |  | Y |  |
+| FEC_SUSCRIPCION_CONTRATO | DATE | 7 |  |  | Y |  |
+| NUM_ADENDA | VARCHAR2 | 20 |  |  | Y |  |
+| FEC_INICIO_ULT_ADENDA | DATE | 7 |  |  | Y |  |
+| FEC_FIN_ULT_ADENDA | DATE | 7 |  |  | Y |  |
+| FEC_SUSCRIPCION_ADENDA | DATE | 7 |  |  | Y |  |
+| FLG_CESADO | VARCHAR2 | 1 |  |  | Y |  |
+| OBSERVACIONES | VARCHAR2 | 200 |  |  | Y |  |
+| UNIDAD | VARCHAR2 | 200 |  |  | Y |  |
+
 ### TMP_ADENDA_OCT_2021_1
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -24346,6 +27672,36 @@
 | UNIDAD | VARCHAR2 | 200 |  |  | Y |  |
 
 ### TMP_ADENDA_OCT_2025
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| APE_PAT | VARCHAR2 | 100 |  |  | Y |  |
+| APE_MAT | VARCHAR2 | 100 |  |  | Y |  |
+| NOMBRES | VARCHAR2 | 50 |  |  | Y |  |
+| SEXO | VARCHAR2 | 10 |  |  | Y |  |
+| RUC | VARCHAR2 | 11 |  |  | Y |  |
+| DOC_IDENTIDAD | VARCHAR2 | 11 |  |  | Y |  |
+| TIPO_DOC_IDENTIDAD | VARCHAR2 | 50 |  |  | Y |  |
+| DIRECCION | VARCHAR2 | 300 |  |  | Y |  |
+| DISTRITO | VARCHAR2 | 200 |  |  | Y |  |
+| PROVINCIA | VARCHAR2 | 200 |  |  | Y |  |
+| DEPARTAMENTO | VARCHAR2 | 200 |  |  | Y |  |
+| DEPENDENCIA | VARCHAR2 | 200 |  |  | Y |  |
+| DEPENDENCIA_DESTAQUE | VARCHAR2 | 200 |  |  | Y |  |
+| REMUNERACION | NUMBER | 22 |  |  | Y |  |
+| NUM_CONTRATO | VARCHAR2 | 20 |  |  | Y |  |
+| FEC_INICIO_CONTRATO | DATE | 7 |  |  | Y |  |
+| FEC_FIN_CONTRATO | VARCHAR2 | 200 |  |  | Y |  |
+| FEC_SUSCRIPCION_CONTRATO | DATE | 7 |  |  | Y |  |
+| NUM_ADENDA | VARCHAR2 | 20 |  |  | Y |  |
+| FEC_INICIO_ULT_ADENDA | DATE | 7 |  |  | Y |  |
+| FEC_FIN_ULT_ADENDA | DATE | 7 |  |  | Y |  |
+| FEC_SUSCRIPCION_ADENDA | DATE | 7 |  |  | Y |  |
+| FLG_CESADO | VARCHAR2 | 1 |  |  | Y |  |
+| OBSERVACIONES | VARCHAR2 | 200 |  |  | Y |  |
+| UNIDAD | VARCHAR2 | 200 |  |  | Y |  |
+
+### TMP_ADENDA_OCT_2026
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
 |---|---|---:|---:|---:|---|---|
@@ -24587,6 +27943,224 @@
 | JOR | VARCHAR2 | 20 |  |  | Y |  |
 | DIAST | NUMBER | 22 | 2 |  | Y |  |
 | DISAL | NUMBER | 22 | 2 |  | Y |  |
+
+### TMP_ASISTENCIA_CAP
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 11 |  | Y |  |
+| MES | VARCHAR2 | 2 |  |  | Y |  |
+| ANHO | VARCHAR2 | 4 |  |  | Y |  |
+| DNI | VARCHAR2 | 15 |  |  | Y |  |
+| GR | VARCHAR2 | 2 |  |  | Y |  |
+| NOMBRES | VARCHAR2 | 200 |  |  | Y |  |
+| FECHA_INICIO | VARCHAR2 | 10 |  |  | Y |  |
+| SEXO | VARCHAR2 | 10 |  |  | Y |  |
+| REGIMEN | VARCHAR2 | 3 |  |  | Y |  |
+| CAMBIO | VARCHAR2 | 150 |  |  | Y |  |
+| CENTRO | VARCHAR2 | 150 |  |  | Y |  |
+| ROTA | VARCHAR2 | 150 |  |  | Y |  |
+| ORIGEN | VARCHAR2 | 150 |  |  | Y |  |
+| UNIDAD | VARCHAR2 | 10 |  |  | Y |  |
+| TURNO | VARCHAR2 | 15 |  |  | Y |  |
+| D01 | VARCHAR2 | 15 |  |  | Y |  |
+| D02 | VARCHAR2 | 15 |  |  | Y |  |
+| D03 | VARCHAR2 | 15 |  |  | Y |  |
+| D04 | VARCHAR2 | 15 |  |  | Y |  |
+| D05 | VARCHAR2 | 15 |  |  | Y |  |
+| D06 | VARCHAR2 | 15 |  |  | Y |  |
+| D07 | VARCHAR2 | 15 |  |  | Y |  |
+| D08 | VARCHAR2 | 15 |  |  | Y |  |
+| D09 | VARCHAR2 | 15 |  |  | Y |  |
+| D10 | VARCHAR2 | 15 |  |  | Y |  |
+| D11 | VARCHAR2 | 15 |  |  | Y |  |
+| D12 | VARCHAR2 | 15 |  |  | Y |  |
+| D13 | VARCHAR2 | 15 |  |  | Y |  |
+| D14 | VARCHAR2 | 15 |  |  | Y |  |
+| D15 | VARCHAR2 | 15 |  |  | Y |  |
+| D16 | VARCHAR2 | 15 |  |  | Y |  |
+| D17 | VARCHAR2 | 15 |  |  | Y |  |
+| D18 | VARCHAR2 | 15 |  |  | Y |  |
+| D19 | VARCHAR2 | 15 |  |  | Y |  |
+| D20 | VARCHAR2 | 15 |  |  | Y |  |
+| D21 | VARCHAR2 | 15 |  |  | Y |  |
+| D22 | VARCHAR2 | 15 |  |  | Y |  |
+| D23 | VARCHAR2 | 15 |  |  | Y |  |
+| D24 | VARCHAR2 | 15 |  |  | Y |  |
+| D25 | VARCHAR2 | 15 |  |  | Y |  |
+| D26 | VARCHAR2 | 15 |  |  | Y |  |
+| D27 | VARCHAR2 | 15 |  |  | Y |  |
+| D28 | VARCHAR2 | 15 |  |  | Y |  |
+| D29 | VARCHAR2 | 15 |  |  | Y |  |
+| D30 | VARCHAR2 | 15 |  |  | Y |  |
+| D31 | VARCHAR2 | 15 |  |  | Y |  |
+| MODALIDAD | VARCHAR2 | 10 |  |  | Y |  |
+| F | VARCHAR2 | 15 |  |  | Y |  |
+| T | VARCHAR2 | 15 |  |  | Y |  |
+| PH | VARCHAR2 | 15 |  |  | Y |  |
+| LSGH | VARCHAR2 | 15 |  |  | Y |  |
+| D | VARCHAR2 | 15 |  |  | Y |  |
+| FN | VARCHAR2 | 15 |  |  | Y |  |
+| V | VARCHAR2 | 15 |  |  | Y |  |
+| LE | VARCHAR2 | 15 |  |  | Y |  |
+| LM | VARCHAR2 | 15 |  |  | Y |  |
+| LL | VARCHAR2 | 15 |  |  | Y |  |
+| LP | VARCHAR2 | 15 |  |  | Y |  |
+| X | VARCHAR2 | 15 |  |  | Y |  |
+| CSD | VARCHAR2 | 15 |  |  | Y |  |
+| CSH | VARCHAR2 | 15 |  |  | Y |  |
+| S | VARCHAR2 | 15 |  |  | Y |  |
+| O | VARCHAR2 | 15 |  |  | Y |  |
+| AM | VARCHAR2 | 15 |  |  | Y |  |
+| CXD | VARCHAR2 | 15 |  |  | Y |  |
+| CXH | VARCHAR2 | 15 |  |  | Y |  |
+| LCGH | VARCHAR2 | 15 |  |  | Y |  |
+| MC | VARCHAR2 | 15 |  |  | Y |  |
+| TP | VARCHAR2 | 15 |  |  | Y |  |
+| TR | VARCHAR2 | 15 |  |  | Y |  |
+| TPI | VARCHAR2 | 15 |  |  | Y |  |
+| DC | VARCHAR2 | 15 |  |  | Y |  |
+| FALL | VARCHAR2 | 15 |  |  | Y |  |
+| FNC | VARCHAR2 | 15 |  |  | Y |  |
+| OTRO | VARCHAR2 | 15 |  |  | Y |  |
+| MODALIDAD2 | VARCHAR2 | 20 |  |  | Y |  |
+| TOTAL | VARCHAR2 | 15 |  |  | Y |  |
+| ESTADO | VARCHAR2 | 2 |  |  | Y |  |
+| IDPERSONA | NUMBER | 22 | 11 |  | Y |  |
+| IDASISTENCIA | NUMBER | 22 | 11 |  | Y |  |
+| IDPERSONAL | NUMBER | 22 | 11 |  | Y |  |
+| JOR | VARCHAR2 | 20 |  |  | Y |  |
+| DIAST | NUMBER | 22 | 2 |  | Y |  |
+| DISAL | NUMBER | 22 | 2 |  | Y |  |
+
+### TMP_ASISTENCIA_CAS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID | NUMBER | 22 | 11 |  | Y |  |
+| MES | VARCHAR2 | 2 |  |  | Y |  |
+| ANHO | VARCHAR2 | 4 |  |  | Y |  |
+| REGIMEN | VARCHAR2 | 3 |  |  | Y |  |
+| NOMBRES | VARCHAR2 | 200 |  |  | Y |  |
+| DNI | VARCHAR2 | 15 |  |  | Y |  |
+| CENTRO | VARCHAR2 | 150 |  |  | Y |  |
+| FECHA_INICIO | VARCHAR2 | 10 |  |  | Y |  |
+| TURNO | VARCHAR2 | 15 |  |  | Y |  |
+| D01 | VARCHAR2 | 15 |  |  | Y |  |
+| D02 | VARCHAR2 | 15 |  |  | Y |  |
+| D03 | VARCHAR2 | 15 |  |  | Y |  |
+| D04 | VARCHAR2 | 15 |  |  | Y |  |
+| D05 | VARCHAR2 | 15 |  |  | Y |  |
+| D06 | VARCHAR2 | 15 |  |  | Y |  |
+| D07 | VARCHAR2 | 15 |  |  | Y |  |
+| D08 | VARCHAR2 | 15 |  |  | Y |  |
+| D09 | VARCHAR2 | 15 |  |  | Y |  |
+| D10 | VARCHAR2 | 15 |  |  | Y |  |
+| D11 | VARCHAR2 | 15 |  |  | Y |  |
+| D12 | VARCHAR2 | 15 |  |  | Y |  |
+| D13 | VARCHAR2 | 15 |  |  | Y |  |
+| D14 | VARCHAR2 | 15 |  |  | Y |  |
+| D15 | VARCHAR2 | 15 |  |  | Y |  |
+| D16 | VARCHAR2 | 15 |  |  | Y |  |
+| D17 | VARCHAR2 | 15 |  |  | Y |  |
+| D18 | VARCHAR2 | 15 |  |  | Y |  |
+| D19 | VARCHAR2 | 15 |  |  | Y |  |
+| D20 | VARCHAR2 | 15 |  |  | Y |  |
+| D21 | VARCHAR2 | 15 |  |  | Y |  |
+| D22 | VARCHAR2 | 15 |  |  | Y |  |
+| D23 | VARCHAR2 | 15 |  |  | Y |  |
+| D24 | VARCHAR2 | 15 |  |  | Y |  |
+| D25 | VARCHAR2 | 15 |  |  | Y |  |
+| D26 | VARCHAR2 | 15 |  |  | Y |  |
+| D27 | VARCHAR2 | 15 |  |  | Y |  |
+| D28 | VARCHAR2 | 15 |  |  | Y |  |
+| D29 | VARCHAR2 | 15 |  |  | Y |  |
+| D30 | VARCHAR2 | 15 |  |  | Y |  |
+| D31 | VARCHAR2 | 15 |  |  | Y |  |
+| FECHA_CESE | VARCHAR2 | 10 |  |  | Y |  |
+| F | VARCHAR2 | 15 |  |  | Y |  |
+| V | VARCHAR2 | 15 |  |  | Y |  |
+| TP | VARCHAR2 | 15 |  |  | Y |  |
+| TPI | VARCHAR2 | 15 |  |  | Y |  |
+| D | VARCHAR2 | 15 |  |  | Y |  |
+| DC | VARCHAR2 | 15 |  |  | Y |  |
+| TR | VARCHAR2 | 15 |  |  | Y |  |
+| LCGH | VARCHAR2 | 15 |  |  | Y |  |
+| LE | VARCHAR2 | 15 |  |  | Y |  |
+| LSGH | VARCHAR2 | 15 |  |  | Y |  |
+| CXD | VARCHAR2 | 15 |  |  | Y |  |
+| CXH | VARCHAR2 | 15 |  |  | Y |  |
+| CSD | VARCHAR2 | 15 |  |  | Y |  |
+| LM | VARCHAR2 | 15 |  |  | Y |  |
+| LL | VARCHAR2 | 15 |  |  | Y |  |
+| LP | VARCHAR2 | 15 |  |  | Y |  |
+| MC | VARCHAR2 | 15 |  |  | Y |  |
+| O | VARCHAR2 | 15 |  |  | Y |  |
+| AM | VARCHAR2 | 15 |  |  | Y |  |
+| PH | VARCHAR2 | 15 |  |  | Y |  |
+| S | VARCHAR2 | 15 |  |  | Y |  |
+| FR | VARCHAR2 | 15 |  |  | Y |  |
+| FN | VARCHAR2 | 15 |  |  | Y |  |
+| TOTAL | VARCHAR2 | 15 |  |  | Y |  |
+| MODALIDAD | VARCHAR2 | 20 |  |  | Y |  |
+| ESTADO | VARCHAR2 | 2 |  |  | Y |  |
+| IDPERSONA | NUMBER | 22 | 11 |  | Y |  |
+| IDASISTENCIA | NUMBER | 22 | 11 |  | Y |  |
+| IDPERSONAL | NUMBER | 22 | 11 |  | Y |  |
+| JOR | VARCHAR2 | 20 |  |  | Y |  |
+| DIAST | NUMBER | 22 | 2 |  | Y |  |
+| DISAL | NUMBER | 22 | 2 |  | Y |  |
+
+### TMP_ASISTENCIA_INTEGEREGRIX
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| DOC_IDENTIDAD | VARCHAR2 | 20 |  |  | Y |  |
+| CODIGO_MAESTRO | VARCHAR2 | 10 |  |  | Y |  |
+| DIAS_MES | NUMBER | 22 |  |  | Y |  |
+| DIAS_LABORABLES | NUMBER | 22 |  |  | Y |  |
+| DIAS_LABORADOS | NUMBER | 22 |  |  | Y |  |
+| DIAS_SUBSIDIADOS | NUMBER | 22 |  |  | Y |  |
+| DIAS_NOLABORADOS | NUMBER | 22 |  |  | Y |  |
+| HORAS_ORDINARIAS | NUMBER | 22 | 9 | 2 | Y |  |
+| MINUTOS_ORDINARIAS | NUMBER | 22 |  |  | Y |  |
+| HORAS_SOBRETIEMPO | NUMBER | 22 | 9 | 2 | Y |  |
+| MINUTOS_SOBRETIEMPO | NUMBER | 22 |  |  | Y |  |
+| FERIADOS | NUMBER | 22 |  |  | Y |  |
+| FALTAS | NUMBER | 22 |  |  | Y |  |
+| TARDANZAS | NUMBER | 22 |  |  | Y |  |
+| TARDANZAS_HORAS | NUMBER | 22 | 9 | 2 | Y |  |
+| LICENCIAS_SGH | NUMBER | 22 |  |  | Y |  |
+| PERMISOS_HORAS | NUMBER | 22 | 9 | 2 | Y |  |
+| LICENCIAS | NUMBER | 22 |  |  | Y |  |
+| LICENCIAS_LAB | NUMBER | 22 |  |  | Y |  |
+| VACACIONES | NUMBER | 22 |  |  | Y |  |
+| VACACIONES_LAB | NUMBER | 22 |  |  | Y |  |
+| PERMISOS_JUSTI | NUMBER | 22 | 9 | 2 | Y |  |
+| EJERCICIO_D | CHAR | 4 |  |  | Y |  |
+| INGRESO_D | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| SALIDA_D | TIMESTAMP(6) | 11 |  | 6 | Y |  |
+| OBS_INGRESO_D | VARCHAR2 | 255 |  |  | Y |  |
+| OCURRENCIA_D | VARCHAR2 | 3 |  |  | Y |  |
+| NUM_FILA_D | NUMBER | 22 | 5 |  | Y |  |
+| CODIGO_AREA_D | VARCHAR2 | 3 |  |  | Y |  |
+| CODIGO_INGRESO_D | VARCHAR2 | 3 |  |  | Y |  |
+| DIA_FERIADO_D | NUMBER | 22 |  |  | Y |  |
+| FALTA_D | NUMBER | 22 |  |  | Y |  |
+| TARDANZA_D | NUMBER | 22 |  |  | Y |  |
+| TARDANZA_HORAS_D | NUMBER | 22 | 9 | 2 | Y |  |
+| LICENCIA_SGH_D | NUMBER | 22 |  |  | Y |  |
+| PERMISO_HORAS_D | NUMBER | 22 | 9 | 2 | Y |  |
+| CODIGO_ESCALA_D | CHAR | 3 |  |  | Y |  |
+| CODIGO_DEPENDENCIA_D | VARCHAR2 | 10 |  |  | Y |  |
+| HORAS_EXCESO_D | NUMBER | 22 | 5 | 2 | Y |  |
+| VACACIONES_D | NUMBER | 22 |  |  | Y |  |
+| VACACIONES_LAB_D | NUMBER | 22 |  |  | Y |  |
+| LICENCIA_D | NUMBER | 22 |  |  | Y |  |
+| LICENCIA_LAB_D | NUMBER | 22 |  |  | Y |  |
+| HORAS_ORDINARIAS_D | NUMBER | 22 | 9 | 2 | Y |  |
+| PERMISO_JUSTI_D | NUMBER | 22 | 9 | 2 | Y |  |
+| SUBSIDIO_D | NUMBER | 22 |  |  | Y |  |
 
 ### TMP_ASISTENCIA2
 
@@ -24861,224 +28435,6 @@
 | IDPERSONAL | NUMBER | 22 |  |  | Y |  |
 | DIAST | NUMBER | 22 | 2 |  | Y |  |
 | REGIMEN | VARCHAR2 | 5 |  |  | Y |  |
-
-### TMP_ASISTENCIA_CAP
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID | NUMBER | 22 | 11 |  | Y |  |
-| MES | VARCHAR2 | 2 |  |  | Y |  |
-| ANHO | VARCHAR2 | 4 |  |  | Y |  |
-| DNI | VARCHAR2 | 15 |  |  | Y |  |
-| GR | VARCHAR2 | 2 |  |  | Y |  |
-| NOMBRES | VARCHAR2 | 200 |  |  | Y |  |
-| FECHA_INICIO | VARCHAR2 | 10 |  |  | Y |  |
-| SEXO | VARCHAR2 | 10 |  |  | Y |  |
-| REGIMEN | VARCHAR2 | 3 |  |  | Y |  |
-| CAMBIO | VARCHAR2 | 150 |  |  | Y |  |
-| CENTRO | VARCHAR2 | 150 |  |  | Y |  |
-| ROTA | VARCHAR2 | 150 |  |  | Y |  |
-| ORIGEN | VARCHAR2 | 150 |  |  | Y |  |
-| UNIDAD | VARCHAR2 | 10 |  |  | Y |  |
-| TURNO | VARCHAR2 | 15 |  |  | Y |  |
-| D01 | VARCHAR2 | 15 |  |  | Y |  |
-| D02 | VARCHAR2 | 15 |  |  | Y |  |
-| D03 | VARCHAR2 | 15 |  |  | Y |  |
-| D04 | VARCHAR2 | 15 |  |  | Y |  |
-| D05 | VARCHAR2 | 15 |  |  | Y |  |
-| D06 | VARCHAR2 | 15 |  |  | Y |  |
-| D07 | VARCHAR2 | 15 |  |  | Y |  |
-| D08 | VARCHAR2 | 15 |  |  | Y |  |
-| D09 | VARCHAR2 | 15 |  |  | Y |  |
-| D10 | VARCHAR2 | 15 |  |  | Y |  |
-| D11 | VARCHAR2 | 15 |  |  | Y |  |
-| D12 | VARCHAR2 | 15 |  |  | Y |  |
-| D13 | VARCHAR2 | 15 |  |  | Y |  |
-| D14 | VARCHAR2 | 15 |  |  | Y |  |
-| D15 | VARCHAR2 | 15 |  |  | Y |  |
-| D16 | VARCHAR2 | 15 |  |  | Y |  |
-| D17 | VARCHAR2 | 15 |  |  | Y |  |
-| D18 | VARCHAR2 | 15 |  |  | Y |  |
-| D19 | VARCHAR2 | 15 |  |  | Y |  |
-| D20 | VARCHAR2 | 15 |  |  | Y |  |
-| D21 | VARCHAR2 | 15 |  |  | Y |  |
-| D22 | VARCHAR2 | 15 |  |  | Y |  |
-| D23 | VARCHAR2 | 15 |  |  | Y |  |
-| D24 | VARCHAR2 | 15 |  |  | Y |  |
-| D25 | VARCHAR2 | 15 |  |  | Y |  |
-| D26 | VARCHAR2 | 15 |  |  | Y |  |
-| D27 | VARCHAR2 | 15 |  |  | Y |  |
-| D28 | VARCHAR2 | 15 |  |  | Y |  |
-| D29 | VARCHAR2 | 15 |  |  | Y |  |
-| D30 | VARCHAR2 | 15 |  |  | Y |  |
-| D31 | VARCHAR2 | 15 |  |  | Y |  |
-| MODALIDAD | VARCHAR2 | 10 |  |  | Y |  |
-| F | VARCHAR2 | 15 |  |  | Y |  |
-| T | VARCHAR2 | 15 |  |  | Y |  |
-| PH | VARCHAR2 | 15 |  |  | Y |  |
-| LSGH | VARCHAR2 | 15 |  |  | Y |  |
-| D | VARCHAR2 | 15 |  |  | Y |  |
-| FN | VARCHAR2 | 15 |  |  | Y |  |
-| V | VARCHAR2 | 15 |  |  | Y |  |
-| LE | VARCHAR2 | 15 |  |  | Y |  |
-| LM | VARCHAR2 | 15 |  |  | Y |  |
-| LL | VARCHAR2 | 15 |  |  | Y |  |
-| LP | VARCHAR2 | 15 |  |  | Y |  |
-| X | VARCHAR2 | 15 |  |  | Y |  |
-| CSD | VARCHAR2 | 15 |  |  | Y |  |
-| CSH | VARCHAR2 | 15 |  |  | Y |  |
-| S | VARCHAR2 | 15 |  |  | Y |  |
-| O | VARCHAR2 | 15 |  |  | Y |  |
-| AM | VARCHAR2 | 15 |  |  | Y |  |
-| CXD | VARCHAR2 | 15 |  |  | Y |  |
-| CXH | VARCHAR2 | 15 |  |  | Y |  |
-| LCGH | VARCHAR2 | 15 |  |  | Y |  |
-| MC | VARCHAR2 | 15 |  |  | Y |  |
-| TP | VARCHAR2 | 15 |  |  | Y |  |
-| TR | VARCHAR2 | 15 |  |  | Y |  |
-| TPI | VARCHAR2 | 15 |  |  | Y |  |
-| DC | VARCHAR2 | 15 |  |  | Y |  |
-| FALL | VARCHAR2 | 15 |  |  | Y |  |
-| FNC | VARCHAR2 | 15 |  |  | Y |  |
-| OTRO | VARCHAR2 | 15 |  |  | Y |  |
-| MODALIDAD2 | VARCHAR2 | 20 |  |  | Y |  |
-| TOTAL | VARCHAR2 | 15 |  |  | Y |  |
-| ESTADO | VARCHAR2 | 2 |  |  | Y |  |
-| IDPERSONA | NUMBER | 22 | 11 |  | Y |  |
-| IDASISTENCIA | NUMBER | 22 | 11 |  | Y |  |
-| IDPERSONAL | NUMBER | 22 | 11 |  | Y |  |
-| JOR | VARCHAR2 | 20 |  |  | Y |  |
-| DIAST | NUMBER | 22 | 2 |  | Y |  |
-| DISAL | NUMBER | 22 | 2 |  | Y |  |
-
-### TMP_ASISTENCIA_CAS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID | NUMBER | 22 | 11 |  | Y |  |
-| MES | VARCHAR2 | 2 |  |  | Y |  |
-| ANHO | VARCHAR2 | 4 |  |  | Y |  |
-| REGIMEN | VARCHAR2 | 3 |  |  | Y |  |
-| NOMBRES | VARCHAR2 | 200 |  |  | Y |  |
-| DNI | VARCHAR2 | 15 |  |  | Y |  |
-| CENTRO | VARCHAR2 | 150 |  |  | Y |  |
-| FECHA_INICIO | VARCHAR2 | 10 |  |  | Y |  |
-| TURNO | VARCHAR2 | 15 |  |  | Y |  |
-| D01 | VARCHAR2 | 15 |  |  | Y |  |
-| D02 | VARCHAR2 | 15 |  |  | Y |  |
-| D03 | VARCHAR2 | 15 |  |  | Y |  |
-| D04 | VARCHAR2 | 15 |  |  | Y |  |
-| D05 | VARCHAR2 | 15 |  |  | Y |  |
-| D06 | VARCHAR2 | 15 |  |  | Y |  |
-| D07 | VARCHAR2 | 15 |  |  | Y |  |
-| D08 | VARCHAR2 | 15 |  |  | Y |  |
-| D09 | VARCHAR2 | 15 |  |  | Y |  |
-| D10 | VARCHAR2 | 15 |  |  | Y |  |
-| D11 | VARCHAR2 | 15 |  |  | Y |  |
-| D12 | VARCHAR2 | 15 |  |  | Y |  |
-| D13 | VARCHAR2 | 15 |  |  | Y |  |
-| D14 | VARCHAR2 | 15 |  |  | Y |  |
-| D15 | VARCHAR2 | 15 |  |  | Y |  |
-| D16 | VARCHAR2 | 15 |  |  | Y |  |
-| D17 | VARCHAR2 | 15 |  |  | Y |  |
-| D18 | VARCHAR2 | 15 |  |  | Y |  |
-| D19 | VARCHAR2 | 15 |  |  | Y |  |
-| D20 | VARCHAR2 | 15 |  |  | Y |  |
-| D21 | VARCHAR2 | 15 |  |  | Y |  |
-| D22 | VARCHAR2 | 15 |  |  | Y |  |
-| D23 | VARCHAR2 | 15 |  |  | Y |  |
-| D24 | VARCHAR2 | 15 |  |  | Y |  |
-| D25 | VARCHAR2 | 15 |  |  | Y |  |
-| D26 | VARCHAR2 | 15 |  |  | Y |  |
-| D27 | VARCHAR2 | 15 |  |  | Y |  |
-| D28 | VARCHAR2 | 15 |  |  | Y |  |
-| D29 | VARCHAR2 | 15 |  |  | Y |  |
-| D30 | VARCHAR2 | 15 |  |  | Y |  |
-| D31 | VARCHAR2 | 15 |  |  | Y |  |
-| FECHA_CESE | VARCHAR2 | 10 |  |  | Y |  |
-| F | VARCHAR2 | 15 |  |  | Y |  |
-| V | VARCHAR2 | 15 |  |  | Y |  |
-| TP | VARCHAR2 | 15 |  |  | Y |  |
-| TPI | VARCHAR2 | 15 |  |  | Y |  |
-| D | VARCHAR2 | 15 |  |  | Y |  |
-| DC | VARCHAR2 | 15 |  |  | Y |  |
-| TR | VARCHAR2 | 15 |  |  | Y |  |
-| LCGH | VARCHAR2 | 15 |  |  | Y |  |
-| LE | VARCHAR2 | 15 |  |  | Y |  |
-| LSGH | VARCHAR2 | 15 |  |  | Y |  |
-| CXD | VARCHAR2 | 15 |  |  | Y |  |
-| CXH | VARCHAR2 | 15 |  |  | Y |  |
-| CSD | VARCHAR2 | 15 |  |  | Y |  |
-| LM | VARCHAR2 | 15 |  |  | Y |  |
-| LL | VARCHAR2 | 15 |  |  | Y |  |
-| LP | VARCHAR2 | 15 |  |  | Y |  |
-| MC | VARCHAR2 | 15 |  |  | Y |  |
-| O | VARCHAR2 | 15 |  |  | Y |  |
-| AM | VARCHAR2 | 15 |  |  | Y |  |
-| PH | VARCHAR2 | 15 |  |  | Y |  |
-| S | VARCHAR2 | 15 |  |  | Y |  |
-| FR | VARCHAR2 | 15 |  |  | Y |  |
-| FN | VARCHAR2 | 15 |  |  | Y |  |
-| TOTAL | VARCHAR2 | 15 |  |  | Y |  |
-| MODALIDAD | VARCHAR2 | 20 |  |  | Y |  |
-| ESTADO | VARCHAR2 | 2 |  |  | Y |  |
-| IDPERSONA | NUMBER | 22 | 11 |  | Y |  |
-| IDASISTENCIA | NUMBER | 22 | 11 |  | Y |  |
-| IDPERSONAL | NUMBER | 22 | 11 |  | Y |  |
-| JOR | VARCHAR2 | 20 |  |  | Y |  |
-| DIAST | NUMBER | 22 | 2 |  | Y |  |
-| DISAL | NUMBER | 22 | 2 |  | Y |  |
-
-### TMP_ASISTENCIA_INTEGEREGRIX
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| DOC_IDENTIDAD | VARCHAR2 | 20 |  |  | Y |  |
-| CODIGO_MAESTRO | VARCHAR2 | 10 |  |  | Y |  |
-| DIAS_MES | NUMBER | 22 |  |  | Y |  |
-| DIAS_LABORABLES | NUMBER | 22 |  |  | Y |  |
-| DIAS_LABORADOS | NUMBER | 22 |  |  | Y |  |
-| DIAS_SUBSIDIADOS | NUMBER | 22 |  |  | Y |  |
-| DIAS_NOLABORADOS | NUMBER | 22 |  |  | Y |  |
-| HORAS_ORDINARIAS | NUMBER | 22 | 9 | 2 | Y |  |
-| MINUTOS_ORDINARIAS | NUMBER | 22 |  |  | Y |  |
-| HORAS_SOBRETIEMPO | NUMBER | 22 | 9 | 2 | Y |  |
-| MINUTOS_SOBRETIEMPO | NUMBER | 22 |  |  | Y |  |
-| FERIADOS | NUMBER | 22 |  |  | Y |  |
-| FALTAS | NUMBER | 22 |  |  | Y |  |
-| TARDANZAS | NUMBER | 22 |  |  | Y |  |
-| TARDANZAS_HORAS | NUMBER | 22 | 9 | 2 | Y |  |
-| LICENCIAS_SGH | NUMBER | 22 |  |  | Y |  |
-| PERMISOS_HORAS | NUMBER | 22 | 9 | 2 | Y |  |
-| LICENCIAS | NUMBER | 22 |  |  | Y |  |
-| LICENCIAS_LAB | NUMBER | 22 |  |  | Y |  |
-| VACACIONES | NUMBER | 22 |  |  | Y |  |
-| VACACIONES_LAB | NUMBER | 22 |  |  | Y |  |
-| PERMISOS_JUSTI | NUMBER | 22 | 9 | 2 | Y |  |
-| EJERCICIO_D | CHAR | 4 |  |  | Y |  |
-| INGRESO_D | TIMESTAMP(6) | 11 |  | 6 | Y |  |
-| SALIDA_D | TIMESTAMP(6) | 11 |  | 6 | Y |  |
-| OBS_INGRESO_D | VARCHAR2 | 255 |  |  | Y |  |
-| OCURRENCIA_D | VARCHAR2 | 3 |  |  | Y |  |
-| NUM_FILA_D | NUMBER | 22 | 5 |  | Y |  |
-| CODIGO_AREA_D | VARCHAR2 | 3 |  |  | Y |  |
-| CODIGO_INGRESO_D | VARCHAR2 | 3 |  |  | Y |  |
-| DIA_FERIADO_D | NUMBER | 22 |  |  | Y |  |
-| FALTA_D | NUMBER | 22 |  |  | Y |  |
-| TARDANZA_D | NUMBER | 22 |  |  | Y |  |
-| TARDANZA_HORAS_D | NUMBER | 22 | 9 | 2 | Y |  |
-| LICENCIA_SGH_D | NUMBER | 22 |  |  | Y |  |
-| PERMISO_HORAS_D | NUMBER | 22 | 9 | 2 | Y |  |
-| CODIGO_ESCALA_D | CHAR | 3 |  |  | Y |  |
-| CODIGO_DEPENDENCIA_D | VARCHAR2 | 10 |  |  | Y |  |
-| HORAS_EXCESO_D | NUMBER | 22 | 5 | 2 | Y |  |
-| VACACIONES_D | NUMBER | 22 |  |  | Y |  |
-| VACACIONES_LAB_D | NUMBER | 22 |  |  | Y |  |
-| LICENCIA_D | NUMBER | 22 |  |  | Y |  |
-| LICENCIA_LAB_D | NUMBER | 22 |  |  | Y |  |
-| HORAS_ORDINARIAS_D | NUMBER | 22 | 9 | 2 | Y |  |
-| PERMISO_JUSTI_D | NUMBER | 22 | 9 | 2 | Y |  |
-| SUBSIDIO_D | NUMBER | 22 |  |  | Y |  |
 
 ### TMP_CENTROR
 
@@ -25427,6 +28783,31 @@
 | CORREO | VARCHAR2 | 50 |  |  | Y |  |
 | OCUPACION | VARCHAR2 | 100 |  |  | Y |  |
 | CLAVE | VARCHAR2 | 100 |  |  | Y |  |
+
+### TMP5
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| COD_TRAB | VARCHAR2 | 6 |  |  | Y |  |
+| DNI | VARCHAR2 | 8 |  |  | Y |  |
+| META | VARCHAR2 | 4 |  |  | Y |  |
+| NOMBRE | VARCHAR2 | 70 |  |  | Y |  |
+| ABREV_DEPENDENCIA | VARCHAR2 | 20 |  |  | Y |  |
+| CONTRAPRESTACION | NUMBER | 22 | 20 | 2 | Y |  |
+| CUOTA_PATRONAL | NUMBER | 22 | 20 | 2 | Y |  |
+| FEC_COPIA | DATE | 7 |  |  | Y | SYSDATE |
+
+### TMP6
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| COD_TRAB | VARCHAR2 | 6 |  |  | Y |  |
+| DNI | VARCHAR2 | 8 |  |  | Y |  |
+| META | VARCHAR2 | 4 |  |  | Y |  |
+| NOMBRE | VARCHAR2 | 70 |  |  | Y |  |
+| ABREV_DEPENDENCIA | VARCHAR2 | 20 |  |  | Y |  |
+| CONTRAPRESTACION | NUMBER | 22 | 20 | 2 | Y |  |
+| CUOTA_PATRONAL | NUMBER | 22 | 20 | 2 | Y |  |
 
 ### TNADMISION
 
@@ -25867,6 +29248,60 @@
 | TRIOBSERVACION | VARCHAR2 | 1000 |  |  | Y |  |
 | TRIPARENTESCO | NUMBER | 22 |  |  | N |  |
 
+### TP_AMPLIACION
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_AMPLIACION | NUMBER | 22 | 11 |  | N |  |
+| FECHA_DOCUMENTO | DATE | 7 |  |  | Y |  |
+| NUMERO_DOCUMENTO | VARCHAR2 | 50 |  |  | Y |  |
+| CANTIDAD_DIAS | NUMBER | 22 | 11 |  | Y |  |
+| ACEPTACION | NUMBER | 22 | 11 |  | Y |  |
+| ELIMINADO | NUMBER | 22 | 11 |  | Y | 0 |
+| USU_REGISTRA | NUMBER | 22 | 11 |  | Y |  |
+| FEC_REGISTRA | DATE | 7 |  |  | Y |  |
+| USU_ACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
+| FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| ID_INSTRUCTIVA | NUMBER | 22 | 11 |  | N |  |
+
+### TP_DESCARGO
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| ID_DESCARGO | NUMBER | 22 | 11 |  | N |  |
+| FECHA_DOCUMENTO | DATE | 7 |  |  | Y |  |
+| NUMERO_DOCUMENTO | VARCHAR2 | 50 |  |  | Y |  |
+| TIPO | NUMBER | 22 | 11 |  | Y |  |
+| ELIMINADO | NUMBER | 22 | 11 |  | Y | 0 |
+| FEC_REGISTRA | DATE | 7 |  |  | Y |  |
+| USU_REGISTRA | NUMBER | 22 | 11 |  | Y |  |
+| FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
+| USU_ACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
+| ID_INSTRUCTIVA | NUMBER | 22 | 11 |  | N |  |
+
+### TP_EVENTOS
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDEVENTOS | NUMBER | 22 | 12 |  | N |  |
+| EV_NOMBRE | VARCHAR2 | 200 |  |  | Y |  |
+| EV_DESCRIPCION | VARCHAR2 | 500 |  |  | Y |  |
+| EV_RUTA | VARCHAR2 | 300 |  |  | Y |  |
+| EV_IMGPORTADA | VARCHAR2 | 200 |  |  | Y |  |
+| EV_POPUP | NUMBER | 22 | 1 |  | Y |  |
+| EV_ANCHOP | NUMBER | 22 | 4 |  | Y |  |
+| EV_LARGOP | NUMBER | 22 | 4 |  | Y |  |
+| EV_ANCHOPP | NUMBER | 22 | 4 |  | Y |  |
+| EV_LARGOPP | NUMBER | 22 | 4 |  | Y |  |
+| EV_ESTADO | NUMBER | 22 | 1 |  | Y |  |
+| EV_ELIMINADO | NUMBER | 22 | 1 |  | Y |  |
+| EV_USUREGISTRA | NUMBER | 22 | 6 |  | Y |  |
+| EV_FECREGISTRA | DATE | 7 |  |  | Y |  |
+| EV_USUACTUALIZA | NUMBER | 22 | 6 |  | Y |  |
+| EV_FECACTUALIZA | DATE | 7 |  |  | Y |  |
+| EV_USUELIMINA | NUMBER | 22 | 6 |  | Y |  |
+| EV_FECELIMINA | DATE | 7 |  |  | Y |  |
+
 ### TPEXPEDIENTE
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -26038,60 +29473,6 @@
 | STFECREGISTRA | DATE | 7 |  |  | Y |  |
 | STUSUACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
 | STFECACTUALIZA | DATE | 7 |  |  | Y |  |
-
-### TP_AMPLIACION
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_AMPLIACION | NUMBER | 22 | 11 |  | N |  |
-| FECHA_DOCUMENTO | DATE | 7 |  |  | Y |  |
-| NUMERO_DOCUMENTO | VARCHAR2 | 50 |  |  | Y |  |
-| CANTIDAD_DIAS | NUMBER | 22 | 11 |  | Y |  |
-| ACEPTACION | NUMBER | 22 | 11 |  | Y |  |
-| ELIMINADO | NUMBER | 22 | 11 |  | Y | 0 |
-| USU_REGISTRA | NUMBER | 22 | 11 |  | Y |  |
-| FEC_REGISTRA | DATE | 7 |  |  | Y |  |
-| USU_ACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
-| FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-| ID_INSTRUCTIVA | NUMBER | 22 | 11 |  | N |  |
-
-### TP_DESCARGO
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| ID_DESCARGO | NUMBER | 22 | 11 |  | N |  |
-| FECHA_DOCUMENTO | DATE | 7 |  |  | Y |  |
-| NUMERO_DOCUMENTO | VARCHAR2 | 50 |  |  | Y |  |
-| TIPO | NUMBER | 22 | 11 |  | Y |  |
-| ELIMINADO | NUMBER | 22 | 11 |  | Y | 0 |
-| FEC_REGISTRA | DATE | 7 |  |  | Y |  |
-| USU_REGISTRA | NUMBER | 22 | 11 |  | Y |  |
-| FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-| USU_ACTUALIZA | NUMBER | 22 | 11 |  | Y |  |
-| ID_INSTRUCTIVA | NUMBER | 22 | 11 |  | N |  |
-
-### TP_EVENTOS
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDEVENTOS | NUMBER | 22 | 12 |  | N |  |
-| EV_NOMBRE | VARCHAR2 | 200 |  |  | Y |  |
-| EV_DESCRIPCION | VARCHAR2 | 500 |  |  | Y |  |
-| EV_RUTA | VARCHAR2 | 300 |  |  | Y |  |
-| EV_IMGPORTADA | VARCHAR2 | 200 |  |  | Y |  |
-| EV_POPUP | NUMBER | 22 | 1 |  | Y |  |
-| EV_ANCHOP | NUMBER | 22 | 4 |  | Y |  |
-| EV_LARGOP | NUMBER | 22 | 4 |  | Y |  |
-| EV_ANCHOPP | NUMBER | 22 | 4 |  | Y |  |
-| EV_LARGOPP | NUMBER | 22 | 4 |  | Y |  |
-| EV_ESTADO | NUMBER | 22 | 1 |  | Y |  |
-| EV_ELIMINADO | NUMBER | 22 | 1 |  | Y |  |
-| EV_USUREGISTRA | NUMBER | 22 | 6 |  | Y |  |
-| EV_FECREGISTRA | DATE | 7 |  |  | Y |  |
-| EV_USUACTUALIZA | NUMBER | 22 | 6 |  | Y |  |
-| EV_FECACTUALIZA | DATE | 7 |  |  | Y |  |
-| EV_USUELIMINA | NUMBER | 22 | 6 |  | Y |  |
-| EV_FECELIMINA | DATE | 7 |  |  | Y |  |
 
 ### TRAN_SOLICITUD_INFO_PUBLICA
 
@@ -26464,6 +29845,8 @@
 | SIS_ORDEN | NUMBER | 22 |  |  | Y |  |
 | SIS_ICONO | VARCHAR2 | 20 |  |  | Y |  |
 | SIS_ID_AREA_USUARIA_PRINCIPAL | NUMBER | 22 | 6 |  | Y |  |
+| SIS_GATEWAY_HABILITADO | NUMBER | 22 | 1 |  | N | 0 |
+| SIS_URL_BACKEND | VARCHAR2 | 200 |  |  | Y |  |
 
 ### TSUSUARIO
 
@@ -26498,28 +29881,6 @@
 | UPSFECELIMINA | DATE | 7 |  |  | Y |  |
 | IDUSUPERFIL | NUMBER | 22 | 11 |  | N |  |
 
-### TSUSUCAR
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| IDUSUCAR | NUMBER | 22 |  |  | N |  |
-| IDUSUARIO | NUMBER | 22 |  |  | N |  |
-| IDCENTRO | NUMBER | 22 |  |  | N |  |
-| CAP_CAS2 | NUMBER | 22 | 2 |  | N | 0 |
-| ESTADO | NUMBER | 22 | 2 |  | N | 1 |
-| ELIMINADO | NUMBER | 22 | 2 |  | N | 0 |
-| USUREGISTRA | NUMBER | 22 | 6 |  | N | 3089 |
-| FECREGISTRA | DATE | 7 |  |  | N | SYSDATE |
-| USUELIMINA | NUMBER | 22 | 6 |  | Y |  |
-| FECELIMINA | DATE | 7 |  |  | Y |  |
-| CENTRO_NOMBRE | VARCHAR2 | 200 |  |  | Y |  |
-| IDSISTEMA | NUMBER | 22 |  |  | Y |  |
-| IDUSUARIO_A | NUMBER | 22 |  |  | Y |  |
-| IDOPCION | NUMBER | 22 |  |  | Y |  |
-| FLG_CENTRO_POR_DEFECTO | NUMBER | 22 |  |  | Y | 0 |
-| UC_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
-| UC_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
-
 ### TS_USUARIO_PERMISO
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -26545,6 +29906,28 @@
 | UP_USU_ELIMINA | NUMBER | 22 |  |  | Y |  |
 | UP_FEC_ELIMINA | DATE | 7 |  |  | Y |  |
 | UP_HISTORIAL_ACCESO | VARCHAR2 | 2000 |  |  | Y |  |
+
+### TSUSUCAR
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| IDUSUCAR | NUMBER | 22 |  |  | N |  |
+| IDUSUARIO | NUMBER | 22 |  |  | N |  |
+| IDCENTRO | NUMBER | 22 |  |  | N |  |
+| CAP_CAS2 | NUMBER | 22 | 2 |  | N | 0 |
+| ESTADO | NUMBER | 22 | 2 |  | N | 1 |
+| ELIMINADO | NUMBER | 22 | 2 |  | N | 0 |
+| USUREGISTRA | NUMBER | 22 | 6 |  | N | 3089 |
+| FECREGISTRA | DATE | 7 |  |  | N | SYSDATE |
+| USUELIMINA | NUMBER | 22 | 6 |  | Y |  |
+| FECELIMINA | DATE | 7 |  |  | Y |  |
+| CENTRO_NOMBRE | VARCHAR2 | 200 |  |  | Y |  |
+| IDSISTEMA | NUMBER | 22 |  |  | Y |  |
+| IDUSUARIO_A | NUMBER | 22 |  |  | Y |  |
+| IDOPCION | NUMBER | 22 |  |  | Y |  |
+| FLG_CENTRO_POR_DEFECTO | NUMBER | 22 |  |  | Y | 0 |
+| UC_USU_ACTUALIZA | NUMBER | 22 |  |  | Y |  |
+| UC_FEC_ACTUALIZA | DATE | 7 |  |  | Y |  |
 
 ### TTORGANIZACION
 
@@ -26646,6 +30029,18 @@
 | LRUSUELIMINA | NUMBER | 22 |  |  | Y |  |
 | LRFECELIMINA | DATE | 7 |  |  | Y |  |
 
+### TV_PERMISO_OPERACION
+
+| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
+|---|---|---:|---:|---:|---|---|
+| V_ALIAS_USU | VARCHAR2 | 20 |  |  | Y |  |
+| V_COD_APL | VARCHAR2 | 20 |  |  | Y |  |
+| V_COD_DEP | VARCHAR2 | 20 |  |  | Y |  |
+| V_FLAG_INGRESO | VARCHAR2 | 1 |  |  | Y |  |
+| V_FLAG_SALIDA | VARCHAR2 | 1 |  |  | Y |  |
+| V_FLAG_FIN_REUNION | VARCHAR2 | 1 |  |  | Y |  |
+| V_FLAG_CAN_REUNION | VARCHAR2 | 1 |  |  | Y |  |
+
 ### TVVISITA
 
 | Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
@@ -26669,18 +30064,6 @@
 | VISIDCARGO | NUMBER | 22 |  |  | Y |  |
 | VISIDPERSONALREASIGNA | NUMBER | 22 |  |  | Y |  |
 | VISFLGREGRECEPCION | VARCHAR2 | 1 |  |  | Y | 0 |
-
-### TV_PERMISO_OPERACION
-
-| Columna | Tipo | Longitud | Precision | Scale | Nullable | Default |
-|---|---|---:|---:|---:|---|---|
-| V_ALIAS_USU | VARCHAR2 | 20 |  |  | Y |  |
-| V_COD_APL | VARCHAR2 | 20 |  |  | Y |  |
-| V_COD_DEP | VARCHAR2 | 20 |  |  | Y |  |
-| V_FLAG_INGRESO | VARCHAR2 | 1 |  |  | Y |  |
-| V_FLAG_SALIDA | VARCHAR2 | 1 |  |  | Y |  |
-| V_FLAG_FIN_REUNION | VARCHAR2 | 1 |  |  | Y |  |
-| V_FLAG_CAN_REUNION | VARCHAR2 | 1 |  |  | Y |  |
 
 ### TXBIEN
 

@@ -96,7 +96,8 @@ WHERE dp.DP_ELIMINADO = 1
          ON pf.PF_ID_FAMILIA = pa.PF_ID_FAMILIA
       WHERE pa.PA_ID_PATFAM = dp.PA_ID_PATFAM
          AND pf.SI_ID_SERVICIO = 2
-         AND pf.ZO_ID_ZONA = 371 -- 371 | [CALLAO]
+         -- AND pf.ZO_ID_ZONA = 371 -- 371 | [CALLAO]
+         AND pf.ZO_ID_ZONA = 376 -- 376	[LIMA NORTE]
          AND EXISTS (
             SELECT 1
             FROM SSI_PROG_TALLER_FAMILIAS ptf
